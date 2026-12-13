@@ -2,9 +2,9 @@ import React from 'react';
 import { CAPABILITY_GROUPS } from '../../data/portfolioData';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
-import styles from './CapabilitiesCardView.module.css';
+import styles from './ServiceCardView.module.css';
 
-export const CapabilitiesCardView: React.FC = () => {
+export const ServiceCardView: React.FC = () => {
   return (
     <div className={primitives.sectionLayout}>
       <div className={primitives.sectionHeading}>

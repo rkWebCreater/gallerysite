@@ -1,9 +1,9 @@
 import React, { useId } from 'react';
-import type { WorkItem } from '../data/portfolioData';
-import primitives from '../styles/primitives.module.css';
-import { cx } from '../utils/classNames';
-import { WorkArtwork } from './artwork';
-import { ModalDialog } from './ui/ModalDialog';
+import type { WorkItem } from '../../data/portfolioData';
+import primitives from '../../styles/primitives.module.css';
+import { cx } from '../../utils/classNames';
+import { WorkArtwork } from '../artwork';
+import { ModalDialog } from '../ui/ModalDialog';
 import styles from './WorkDetailDialog.module.css';
 
 interface WorkDetailDialogProps {

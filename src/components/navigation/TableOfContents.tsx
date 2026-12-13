@@ -1,6 +1,6 @@
 import React from 'react';
-import type { DeckSectionMeta } from '../data/portfolioData';
-import { cx } from '../utils/classNames';
+import type { DeckSectionMeta } from '../../data/portfolioData';
+import { cx } from '../../utils/classNames';
 import styles from './TableOfContents.module.css';
 
 interface TableOfContentsProps {

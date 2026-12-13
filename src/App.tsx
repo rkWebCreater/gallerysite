@@ -2,15 +2,15 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './App.module.css';
 import {
   AboutCardView,
-  CapabilitiesCardView,
   ContactCardView,
   GalleryCardView,
   IntroCardView,
+  ServiceCardView,
+  WorkDetailDialog,
   WorksCardView,
 } from './components/cards';
 import { CardDeck } from './components/deck';
-import { TableOfContents } from './components/TableOfContents';
-import { WorkDetailDialog } from './components/WorkDetailDialog';
+import { TableOfContents } from './components/navigation';
 import {
   DECK_SECTIONS,
   PORTFOLIO_PROFILE,
@@ -105,7 +105,7 @@ export const App: React.FC = () => {
         case 'about':
           return <AboutCardView />;
         case 'capabilities':
-          return <CapabilitiesCardView />;
+          return <ServiceCardView />;
         case 'contact':
           return <ContactCardView />;
       }
