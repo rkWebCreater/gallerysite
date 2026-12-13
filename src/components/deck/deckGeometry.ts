@@ -1,0 +1,47 @@
+export const DRAG_LOCK_THRESHOLD = 6;
+export const SWIPE_DISTANCE_THRESHOLD = 76;
+export const SWIPE_VELOCITY_THRESHOLD = 0.42; // px/ms
+export const MAX_VISIBLE_STACK = 4;
+export const DRAG_PILL_THRESHOLD = 26;
+export const DRAG_ROTATION_FACTOR = 0.032;
+export const DRAG_Y_DAMPING = 0.16;
+export const OUTGOING_DURATION_MS = 320;
+export const WHEEL_COOLDOWN_MS = 560;
+
+export interface StackGeometry {
+  x: number;
+  y: number;
+  scale: number;
+  rotate: number;
+  opacity: number;
+}
+
+export function getStackGeometry(depth: number): StackGeometry {
+  switch (depth) {
+    case 0:
+      return { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 };
+    case 1:
+      return { x: 14, y: 12, scale: 0.972, rotate: 1.05, opacity: 1 };
+    case 2:
+      return { x: 27, y: 23, scale: 0.944, rotate: 1.95, opacity: 0.94 };
+    case 3:
+      return { x: 38, y: 33, scale: 0.916, rotate: 2.7, opacity: 0.72 };
+    default:
+      return { x: 44, y: 38, scale: 0.89, rotate: 3.1, opacity: 0 };
+  }
+}
+
+export function formatCardTransform(x: number, y: number, scale: number, rotate: number): string {
+  return `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(
+    4
+  )}) rotate(${rotate.toFixed(2)}deg)`;
+}
+
+export function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+export function wrapIndex(index: number, count: number): number {
+  if (count <= 0) return 0;
+  return ((index % count) + count) % count;
+}

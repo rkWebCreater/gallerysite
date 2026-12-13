@@ -1,0 +1,70 @@
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  line-height: 1.65;
+  text-align: start;
+  overflow-x: hidden;
+  background:
+    radial-gradient(640px circle at 84% 12%, rgb(var(--accent-blue-rgb) / 0.065) 0%, transparent 65%),
+    radial-gradient(
+      1100px circle at 50% 24%,
+      var(--card-surface-1) 0%,
+      var(--bg-canvas) 62%,
+      var(--bg-canvas-edge) 100%
+    );
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2, h3) {
+  margin: 0;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+:where(ul, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+:where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out,
+    box-shadow 160ms ease-out,
+    scale 140ms ease-out;
+}
+
+/* フォーカス・ホバー・押下時の標準フィードバック */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+:where(button):active:not(:disabled) {
+  scale: 0.98;
+}

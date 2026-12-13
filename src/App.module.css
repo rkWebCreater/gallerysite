@@ -1,0 +1,111 @@
+@layer components {
+  .pageShell {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(0.85rem, 1.8vw, 1.4rem);
+    padding-inline: clamp(0.9rem, 2.8vw, 2.5rem);
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  }
+
+  .siteHeader {
+    inline-size: 100%;
+    max-inline-size: 73rem;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid rgb(var(--ink-rgb) / 0.08);
+  }
+
+  .siteBrand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .siteBrandMark {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.75rem;
+    min-block-size: 1.75rem;
+    padding-inline: 0.35rem;
+    border-radius: 0.45rem;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-deep) 100%);
+    color: #ffffff;
+    font-family: var(--font-serif-en);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    box-shadow: 0 3px 10px rgb(var(--accent-blue-rgb) / 0.26);
+  }
+
+  .siteBrandTitle {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .siteBrandSep {
+    color: var(--ink-muted);
+  }
+
+  .siteMeta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .siteMetaRole {
+    color: inherit;
+  }
+
+  .siteMetaEdition {
+    letter-spacing: 0.1em;
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgb(var(--ink-rgb) / 0.12);
+    background: rgb(255 255 255 / 0.45);
+  }
+
+  .workspaceGrid {
+    flex: 1;
+    inline-size: 100%;
+    max-inline-size: 73rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 11.25rem minmax(0, 54.5rem);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .deckStage {
+    min-inline-size: 0;
+  }
+
+  .deckStage:focus-visible {
+    outline: none;
+  }
+
+  @media (max-width: 1023px) {
+    .workspaceGrid {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 0.9rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .siteMetaRole {
+      display: none;
+    }
+  }
+}

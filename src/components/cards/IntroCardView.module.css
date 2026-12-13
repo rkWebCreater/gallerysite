@@ -1,0 +1,120 @@
+@layer components {
+  .introLayout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(14rem, 0.92fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+
+  .introCopy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .introVisual {
+    min-inline-size: 0;
+  }
+
+  .introBadge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+  }
+
+  .introBadgeDot {
+    inline-size: 0.42rem;
+    block-size: 0.42rem;
+    border-radius: 50%;
+    background: var(--accent-sky);
+  }
+
+  .introRole {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .introName {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .introNameEn {
+    font-family: var(--font-serif-en);
+    font-size: clamp(2rem, 1.25rem + 2.4vw, 3.15rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .introNameJa {
+    font-family: var(--font-serif-ja);
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    color: var(--ink-secondary);
+  }
+
+  .introHeadline {
+    font-family: var(--font-serif-ja);
+    font-size: clamp(1.05rem, 0.92rem + 0.5vw, 1.28rem);
+    line-height: 1.62;
+    color: var(--ink-primary);
+    max-inline-size: 36ch;
+    word-break: auto-phrase;
+  }
+
+  .introLead {
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--ink-secondary);
+    max-inline-size: 46ch;
+  }
+
+  .introActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-block-start: 0.35rem;
+  }
+
+  .introColophon {
+    margin-block-start: 0.5rem;
+    padding-block-start: 0.9rem;
+    border-block-start: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .introColophon dt {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+  }
+
+  .introColophon dd {
+    font-size: 0.8125rem;
+    color: var(--ink-primary);
+    margin-block-start: 0.15rem;
+  }
+
+  @media (max-width: 720px) {
+    .introLayout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .introVisual {
+      order: -1;
+    }
+  }
+}

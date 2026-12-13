@@ -1,0 +1,297 @@
+@layer components {
+  .deckWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .dragPill {
+    position: absolute;
+    inset-block-start: -0.65rem;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -6px);
+    z-index: 80;
+    padding: 0.32rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: #ffffff;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 140ms ease-out,
+      transform 140ms ease-out;
+    box-shadow: 0 6px 18px rgb(var(--backdrop-rgb) / 0.16);
+  }
+
+  .dragPillVisible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .deckStack {
+    position: relative;
+    margin-inline-end: 2.6rem;
+    margin-block-end: 2.1rem;
+  }
+
+  .deckCard {
+    border-radius: var(--radius-card);
+    background: var(--card-surface-0);
+    border: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    transform-origin: 50% 88%;
+    backface-visibility: hidden;
+    contain: style;
+    will-change: transform, opacity;
+    transition:
+      transform 400ms ease-out,
+      opacity 300ms ease-out,
+      background-color 300ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .deckCard {
+      transition:
+        transform 470ms linear(0, 0.44 14%, 0.88 33%, 1.028 54%, 0.996 76%, 1),
+        opacity 300ms ease-out,
+        background-color 300ms ease-out;
+    }
+  }
+
+  /* ドラッグ中は1クラス切り替えのみで全カードのtransition停止＆内部ホバー再計算を抑止 */
+  .deckStackDragging .deckCard {
+    transition: none;
+  }
+
+  .deckStackDragging .cardBody {
+    pointer-events: none;
+  }
+
+  .deckCardActive {
+    position: relative;
+    min-block-size: clamp(29.5rem, 66dvh, 37.5rem);
+    touch-action: pan-y;
+    cursor: grab;
+    box-shadow:
+      0 1px 2px rgb(var(--ink-rgb) / 0.04),
+      0 16px 36px -12px rgb(var(--ink-rgb) / 0.09),
+      0 38px 76px -24px rgb(var(--ink-rgb) / 0.08);
+  }
+
+  .isDragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .deckCardStacked {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-color: var(--border-stack);
+    box-shadow: 0 10px 26px -12px rgb(var(--ink-rgb) / 0.075);
+  }
+
+  .deckCard[data-depth='1'] {
+    background: var(--card-surface-1);
+  }
+
+  .deckCard[data-depth='2'] {
+    background: var(--card-surface-2);
+  }
+
+  .deckCard[data-depth='3'] {
+    background: var(--card-surface-3);
+  }
+
+  .deckPeekTrigger {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: -2.45rem;
+    inline-size: 2.45rem;
+    block-size: calc(100% - 0.5rem);
+    z-index: 35;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: e-resize;
+  }
+
+  .deckPeekTrigger:hover {
+    box-shadow: none;
+  }
+
+  .deckCardOutgoing {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    pointer-events: none;
+    box-shadow: 0 24px 54px -14px rgb(var(--ink-rgb) / 0.14);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .isDealingIn {
+      animation: cardDealIn 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+  }
+
+  @keyframes cardDealIn {
+    from {
+      transform: translate3d(-48%, -10px, 0) rotate(-4.5deg);
+      opacity: 0.35;
+    }
+    to {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deckCard {
+      transition: opacity 160ms ease-out;
+    }
+  }
+
+  .cardChrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem clamp(1.25rem, 3vw, 2.25rem);
+    border-block-end: 1px solid var(--border-hairline);
+    user-select: none;
+  }
+
+  .cardChromeMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .cardChromeIndex {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+  }
+
+  .cardChromeDivider {
+    color: rgb(var(--ink-rgb) / 0.25);
+  }
+
+  .cardChromeKicker {
+    letter-spacing: 0.13em;
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+  }
+
+  .cardChromeLabel {
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+    padding: 0.16rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+  }
+
+  .cardBody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+  }
+
+  .deckControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline-end: 2.6rem;
+  }
+
+  .deckNavBtn {
+    min-block-size: 2.4rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgb(var(--ink-rgb) / 0.13);
+    background: rgb(255 255 255 / 0.72);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .deckNavBtn:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: var(--border-strong);
+    box-shadow: 0 3px 10px rgb(var(--ink-rgb) / 0.08);
+  }
+
+  .deckNavBtnPrimary {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: #ffffff;
+  }
+
+  .deckNavBtnPrimary:hover:not(:disabled) {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgb(var(--accent-blue-rgb) / 0.22);
+  }
+
+  .deckDots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .deckDot {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: var(--radius-pill);
+    background: rgb(var(--ink-rgb) / 0.22);
+    transition:
+      inline-size 220ms ease-out,
+      background-color 220ms ease-out;
+  }
+
+  .deckDotActive {
+    inline-size: 1.25rem;
+    background: var(--accent-blue);
+  }
+
+  @media (max-width: 1023px) {
+    .deckStack {
+      margin-inline-end: 1.5rem;
+      margin-block-end: 1.65rem;
+    }
+
+    .deckControls {
+      padding-inline-end: 1.5rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .deckStack {
+      margin-inline-end: 0.95rem;
+      margin-block-end: 1.35rem;
+    }
+
+    .deckControls {
+      padding-inline-end: 0.95rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .deckNavBtn {
+      min-block-size: 2.75rem;
+    }
+  }
+}

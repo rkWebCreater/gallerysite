@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="card-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3d63ff" />
+      <stop offset="100%" stop-color="#1f46e5" />
+    </linearGradient>
+    <linearGradient id="card-navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2a52" />
+      <stop offset="100%" stop-color="#141d38" />
+    </linearGradient>
+  </defs>
+
+  <!-- 奥に重なるコバルトブルーのカード（カードデッキのモチーフ） -->
+  <rect
+    x="11"
+    y="10"
+    width="48"
+    height="48"
+    rx="12"
+    transform="rotate(7 35 34)"
+    fill="url(#card-blue)"
+  />
+
+  <!-- 前面のミッドナイトインディゴカード -->
+  <rect
+    x="4"
+    y="4"
+    width="50"
+    height="50"
+    rx="12"
+    fill="url(#card-navy)"
+    stroke="#9db4ff"
+    stroke-opacity="0.28"
+    stroke-width="1.2"
+  />
+
+  <!-- RK モノグラム（フォント依存を避けるためベクターパスで描画） -->
+  <g
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- R -->
+    <path d="M13.5 16.5 V37.5" />
+    <path d="M13.5 17 H20.2 C23.8 17 25.8 19 25.8 22 C25.8 25 23.8 27 20.2 27 H13.5" />
+    <path d="M20 27 L26.2 37.5" />
+    <!-- K -->
+    <path d="M32.5 16.5 V37.5" />
+    <path d="M44.5 16.5 L33 27.2" />
+    <path d="M36.3 24.2 L44.8 37.5" />
+  </g>
+
+  <!-- コバルトブルーのアクセントライン＆温かな紙色のドット -->
+  <line
+    x1="13.5"
+    y1="43.5"
+    x2="26.5"
+    y2="43.5"
+    stroke="#7c98ff"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <circle cx="43.5" cy="43.5" r="1.6" fill="#faf8f3" />
+</svg>

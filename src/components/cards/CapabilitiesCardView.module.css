@@ -1,0 +1,60 @@
+@layer components {
+  .capabilitiesList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .capabilityRow {
+    padding: 0.95rem 1.1rem;
+    border-radius: var(--radius-inner);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.95fr) minmax(0, 1.2fr);
+    gap: 0.65rem 1.25rem;
+    align-items: start;
+  }
+
+  .capabilityHead {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .capabilityNum {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .capabilityTitleEn {
+    font-family: var(--font-serif-en);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .capabilityTitleJa {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-block-start: 0.1rem;
+  }
+
+  .capabilityDesc {
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+  }
+
+  .capabilityTags {
+    grid-column: 1 / -1;
+    padding-block-start: 0.2rem;
+  }
+
+  @media (max-width: 720px) {
+    .capabilityRow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

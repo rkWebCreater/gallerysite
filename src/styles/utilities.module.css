@@ -1,0 +1,27 @@
+@layer utilities {
+  /* @layer utilities の最上位優先度により !important なしで確実に視覚非表示化 */
+  .visuallyHidden:where(:not(:focus-within, :active)) {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .skipLink:is(:focus, :focus-visible) {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 200;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    text-decoration: none;
+  }
+}

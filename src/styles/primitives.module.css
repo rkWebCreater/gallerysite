@@ -1,0 +1,187 @@
+@layer primitives {
+  /* 共通ボタン */
+  .button {
+    min-block-size: 2.5rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .buttonSolid {
+    border: 1px solid var(--ink-primary);
+    background: var(--ink-primary);
+    color: #ffffff;
+  }
+
+  .buttonSolid:hover:not(:disabled) {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    box-shadow: 0 4px 14px rgb(var(--accent-blue-rgb) / 0.24);
+  }
+
+  .buttonGhost {
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--ink-primary);
+  }
+
+  .buttonGhost:hover:not(:disabled) {
+    background: var(--surface-subtle);
+    box-shadow: 0 2px 8px rgb(var(--ink-rgb) / 0.06);
+  }
+
+  .buttonSmall {
+    min-block-size: 2.15rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  /* 共通タグリスト */
+  .tagList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tagChip {
+    padding: 0.22rem 0.62rem;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    font-size: 0.75rem;
+    color: var(--ink-primary);
+  }
+
+  /* カード内の共通セクション骨格・見出し */
+  .sectionLayout {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sectionHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block-end: 0.85rem;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+
+  .sectionTitle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .sectionTitleEn {
+    font-family: var(--font-serif-en);
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+
+  .sectionTitleJa {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .sectionCaption {
+    font-size: 0.8125rem;
+    color: var(--ink-secondary);
+    max-inline-size: 38ch;
+  }
+
+  .subEyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+  }
+
+  /* ネイティブ <dialog> モーダル共通枠 */
+  .dialog {
+    inline-size: min(42rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2.5rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-hairline);
+    border-radius: 1.25rem;
+    background: #ffffff;
+    color: var(--ink-primary);
+    box-shadow: 0 28px 80px -16px rgb(var(--backdrop-rgb) / 0.28);
+  }
+
+  .dialog::backdrop {
+    background: rgb(var(--backdrop-rgb) / 0.42);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialogHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dialogMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .dialogClose {
+    min-block-size: 2.15rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .dialogClose:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: var(--border-strong);
+  }
+
+  /* 共通インラインコード表示 */
+  .inlineCode {
+    font-size: 0.75rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  /* 共通ストライププレースホルダー */
+  .stripedPlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.75rem;
+    color: var(--ink-muted);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--media-stripe-light),
+      var(--media-stripe-light) 10px,
+      var(--media-stripe-dark) 10px,
+      var(--media-stripe-dark) 20px
+    );
+    text-align: center;
+  }
+}
