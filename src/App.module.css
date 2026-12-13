@@ -105,6 +105,10 @@
   }
 
   @media (max-width: 720px) {
+    .pageShell {
+      padding-block-end: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
     .siteMetaRole {
       display: none;
     }
