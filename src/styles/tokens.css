@@ -1,30 +1,30 @@
 :root {
-  /* Atelier Cobalt × Warm Paper */
-  --bg-canvas: #eceae3;
-  --bg-canvas-edge: #dfdcd3;
+  /* Clear Cobalt × Ice Blue */
+  --bg-canvas: #e7eff9;
+  --bg-canvas-edge: #d4e2f4;
   --card-surface-0: #ffffff;
-  --card-surface-1: #faf8f3;
-  --card-surface-2: #f3f0e8;
-  --card-surface-3: #eae6dc;
-  --surface-subtle: #f6f4ee;
-  --ink-primary: #141d38;
-  --ink-secondary: #444d66;
-  --ink-muted: #6d7489;
-  --ink-rgb: 20 29 56;
-  --border-hairline: rgb(var(--ink-rgb) / 0.1);
-  --border-stack: rgb(var(--ink-rgb) / 0.14);
-  --border-strong: rgb(var(--ink-rgb) / 0.24);
-  --accent-blue: #1f46e5;
-  --accent-blue-rgb: 31 70 229;
-  --accent-blue-soft: #9db4ff;
-  --accent-blue-deep: #1633b8;
-  --accent-blue-dark: #0f2385;
-  --accent-sky: #0e9488;
-  --ink-primary-hover: #1f2e59;
-  --backdrop-rgb: 14 20 38;
-  --media-surface: #eeeae0;
-  --media-stripe-light: #f7f5ef;
-  --media-stripe-dark: #ece8de;
+  --card-surface-1: #f4f8fe;
+  --card-surface-2: #e9f1fc;
+  --card-surface-3: #dbe8f8;
+  --surface-subtle: #f1f6fd;
+  --ink-primary: #0f2347;
+  --ink-secondary: #344d75;
+  --ink-muted: #5d769e;
+  --ink-rgb: 15 35 71;
+  --border-hairline: rgb(var(--ink-rgb) / 0.11);
+  --border-stack: rgb(var(--ink-rgb) / 0.16);
+  --border-strong: rgb(var(--ink-rgb) / 0.26);
+  --accent-blue: #2563eb;
+  --accent-blue-rgb: 37 99 235;
+  --accent-blue-soft: #93c5fd;
+  --accent-blue-deep: #1d4ed8;
+  --accent-blue-dark: #1e3a8a;
+  --accent-sky: #0284c7;
+  --ink-primary-hover: #1a376b;
+  --backdrop-rgb: 10 24 52;
+  --media-surface: #e2ecf8;
+  --media-stripe-light: #f2f7fe;
+  --media-stripe-dark: #e4eefb;
 
   --font-sans: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
   --font-serif-en: 'Cormorant Garamond', 'Georgia', serif;

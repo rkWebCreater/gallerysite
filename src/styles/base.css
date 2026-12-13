@@ -18,11 +18,12 @@ body {
   text-align: start;
   overflow-x: clip;
   background:
-    radial-gradient(640px circle at 84% 12%, rgb(var(--accent-blue-rgb) / 0.065) 0%, transparent 65%),
+    radial-gradient(680px circle at 84% 12%, rgb(var(--accent-blue-rgb) / 0.11) 0%, transparent 65%),
+    radial-gradient(560px circle at 14% 86%, rgb(2 132 199 / 0.08) 0%, transparent 62%),
     radial-gradient(
       1100px circle at 50% 24%,
       var(--card-surface-1) 0%,
-      var(--bg-canvas) 62%,
+      var(--bg-canvas) 60%,
       var(--bg-canvas-edge) 100%
     );
 }
