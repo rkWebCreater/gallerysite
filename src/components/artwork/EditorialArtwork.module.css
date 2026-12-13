@@ -19,6 +19,147 @@
     block-size: 100%;
   }
 
+  /* 1. ブループリント線画ドローイング */
+  .blueprintLine {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: blueprintDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .blueprintAccent {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: blueprintDraw 1100ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
+  }
+
+  /* 2. 外側の破線リング＋衛星ドットの時計回り回転 */
+  .orbitRingGroup {
+    transform-origin: 212px 184px;
+    animation: orbitSpin 28s linear infinite;
+  }
+
+  /* 3. ミニカード・スワイプ連動の呼吸モーション */
+  .miniCardFront {
+    transform-origin: 146px 268px;
+    animation: miniCardFrontSway 6.8s ease-in-out infinite;
+  }
+
+  .miniCardBack1 {
+    transform-origin: 146px 268px;
+    animation: miniCardBack1Sway 6.8s ease-in-out infinite;
+  }
+
+  .miniCardBack2 {
+    transform-origin: 146px 268px;
+    animation: miniCardBack2Sway 6.8s ease-in-out infinite;
+  }
+
+  /* 4. 定期的なライトスキャン（静かに斜め横断） */
+  .lightScanBeam {
+    opacity: 0;
+    animation: lightScanSweep 7.6s cubic-bezier(0.4, 0, 0.2, 1) 1.1s infinite;
+  }
+
+  @keyframes blueprintDraw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes orbitSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes miniCardFrontSway {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    38% {
+      transform: translate3d(-7px, -3px, 0) rotate(-2.4deg);
+    }
+    64% {
+      transform: translate3d(2px, 0, 0) rotate(0.6deg);
+    }
+  }
+
+  @keyframes miniCardBack1Sway {
+    0%,
+    100% {
+      transform: translate3d(7px, 5px, 0) rotate(2.6deg);
+    }
+    38% {
+      transform: translate3d(13px, 7px, 0) rotate(5.2deg);
+    }
+    64% {
+      transform: translate3d(5px, 4px, 0) rotate(1.8deg);
+    }
+  }
+
+  @keyframes miniCardBack2Sway {
+    0%,
+    100% {
+      transform: translate3d(14px, 10px, 0) rotate(5.4deg);
+    }
+    38% {
+      transform: translate3d(21px, 13px, 0) rotate(8.8deg);
+    }
+    64% {
+      transform: translate3d(11px, 8px, 0) rotate(4.1deg);
+    }
+  }
+
+  @keyframes lightScanSweep {
+    0% {
+      transform: translate3d(-60px, 0, 0);
+      opacity: 0;
+    }
+    6% {
+      opacity: 1;
+    }
+    26% {
+      transform: translate3d(490px, 0, 0);
+      opacity: 1;
+    }
+    32%,
+    100% {
+      transform: translate3d(490px, 0, 0);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blueprintLine,
+    .blueprintAccent {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+
+    .orbitRingGroup,
+    .miniCardFront,
+    .miniCardBack1,
+    .miniCardBack2 {
+      animation: none;
+    }
+
+    .miniCardBack1 {
+      transform: translate3d(7px, 5px, 0) rotate(2.6deg);
+    }
+
+    .miniCardBack2 {
+      transform: translate3d(14px, 10px, 0) rotate(5.4deg);
+    }
+
+    .lightScanBeam {
+      display: none;
+    }
+  }
+
   @media (max-width: 720px) {
     .coverPlate {
       max-inline-size: 14.5rem;
