@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { DeckSectionMeta } from '../../data/portfolioData';
 import { cx } from '../../utils/classNames';
 import { prefersReducedMotion } from '../../utils/motion';
@@ -6,6 +6,7 @@ import styles from './CardDeck.module.css';
 import { DeckCardFrame } from './DeckCardFrame';
 import { DeckControls } from './DeckControls';
 import {
+  COMPACT_DECK_MEDIA_QUERY,
   DRAG_ROTATION_FACTOR,
   OUTGOING_DURATION_MS,
   formatCardTransform,
@@ -103,6 +104,21 @@ export const CardDeck: React.FC<CardDeckProps> = ({
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const dragPillRef = useRef<HTMLDivElement | null>(null);
 
+  const [isCompact, setIsCompact] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(COMPACT_DECK_MEDIA_QUERY).matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia(COMPACT_DECK_MEDIA_QUERY);
+    const update = () => setIsCompact(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   const { outgoing, dealInKey, triggerSwipeOutgoing, finishOutgoing, clearDealIn } =
     useDeckTransitions({ activeIndex, count });
 
@@ -116,6 +132,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
   } = useDeckGestures({
     sections,
     activeIndex,
+    isCompact,
     isModalOpen,
     onNavigate,
     onDragStart: clearDealIn,
@@ -144,7 +161,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
         {orderedIndices.map(({ depth, sectionIndex }) => {
           const section = sections[sectionIndex];
           const isActive = depth === 0;
-          const geo = getStackGeometry(depth);
+          const geo = getStackGeometry(depth, isCompact);
 
           const cardStyle: React.CSSProperties = {
             transform: formatCardTransform(geo.x, geo.y, geo.scale, geo.rotate),

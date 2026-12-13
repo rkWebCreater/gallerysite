@@ -62,6 +62,7 @@ function isEditableElement(target: EventTarget | null): boolean {
 interface UseDeckGesturesOptions {
   sections: DeckSectionMeta[];
   activeIndex: number;
+  isCompact: boolean;
   isModalOpen: boolean;
   onNavigate: (nextIndex: number) => void;
   onDragStart?: () => void;
@@ -80,6 +81,7 @@ interface UseDeckGesturesOptions {
 export function useDeckGestures({
   sections,
   activeIndex,
+  isCompact,
   isModalOpen,
   onNavigate,
   onDragStart,
@@ -126,8 +128,8 @@ export function useDeckGestures({
       if (!el) continue;
 
       const isActive = depth === 0;
-      const currentGeo = getStackGeometry(depth);
-      const promotedGeo = getStackGeometry(Math.max(depth - 1, 0));
+      const currentGeo = getStackGeometry(depth, isCompact);
+      const promotedGeo = getStackGeometry(Math.max(depth - 1, 0), isCompact);
 
       const tx = isActive ? dx : lerp(currentGeo.x, promotedGeo.x, dragProgress);
       const ty = isActive ? dy : lerp(currentGeo.y, promotedGeo.y, dragProgress);
@@ -160,7 +162,7 @@ export function useDeckGestures({
         }
       }
     }
-  }, [activeIndex, cardRefs, count, dragPillRef, nextSection, prevSection, sections]);
+  }, [activeIndex, cardRefs, count, dragPillRef, isCompact, nextSection, prevSection, sections]);
 
   const scheduleDragFrame = useCallback(() => {
     if (dragRafRef.current === null) {
@@ -180,7 +182,7 @@ export function useDeckGestures({
       // 右スワイプ確定時は旧depth 0がそのままdepth 1に下がるため、
       // transition解除前に裏の定位置へ即時スナップして二重表示の残像を防ぐ
       if (mode === 'commit-right' && activeEl) {
-        const backingGeo = getStackGeometry(1);
+        const backingGeo = getStackGeometry(1, isCompact);
         activeEl.style.transform = formatCardTransform(
           backingGeo.x,
           backingGeo.y,
@@ -200,13 +202,22 @@ export function useDeckGestures({
           const el = cardRefs.current.get(section.id);
           if (!el) continue;
 
-          const geo = getStackGeometry(depth);
+          const geo = getStackGeometry(depth, isCompact);
           el.style.transform = formatCardTransform(geo.x, geo.y, geo.scale, geo.rotate);
           el.style.opacity = String(geo.opacity);
         }
       }
     },
-    [activeIndex, cancelScheduledFrame, cardRefs, count, deckStackRef, hideDragPill, sections]
+    [
+      activeIndex,
+      cancelScheduledFrame,
+      cardRefs,
+      count,
+      deckStackRef,
+      hideDragPill,
+      isCompact,
+      sections,
+    ]
   );
 
   // ドラッグ中にモーダルが開いた場合や外部からactiveIndexが変わった場合にスタイル残留を防ぐ

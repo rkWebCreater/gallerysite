@@ -273,6 +273,11 @@
       margin-block-end: 1.65rem;
     }
 
+    .deckPeekTrigger {
+      inset-inline-end: -1.5rem;
+      inline-size: 1.5rem;
+    }
+
     .deckControls {
       padding-inline-end: 1.5rem;
     }
@@ -280,12 +285,16 @@
 
   @media (max-width: 720px) {
     .deckStack {
-      margin-inline-end: 0.95rem;
-      margin-block-end: 1.35rem;
+      margin-inline-end: 0;
+      margin-block-end: 1.65rem;
+    }
+
+    .deckPeekTrigger {
+      display: none;
     }
 
     .deckControls {
-      padding-inline-end: 0.95rem;
+      padding-inline-end: 0;
     }
   }
 

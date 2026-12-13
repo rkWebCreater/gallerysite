@@ -16,7 +16,25 @@ export interface StackGeometry {
   opacity: number;
 }
 
-export function getStackGeometry(depth: number): StackGeometry {
+export const COMPACT_DECK_MEDIA_QUERY = '(max-width: 720px)';
+
+export function getStackGeometry(depth: number, compact = false): StackGeometry {
+  if (compact) {
+    // スマホ幅では左右にはみ出さず、真下方向へ控えめに重なるスタックにする
+    switch (depth) {
+      case 0:
+        return { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 };
+      case 1:
+        return { x: 0, y: 9, scale: 0.968, rotate: 0, opacity: 1 };
+      case 2:
+        return { x: 0, y: 17, scale: 0.936, rotate: 0, opacity: 0.92 };
+      case 3:
+        return { x: 0, y: 24, scale: 0.904, rotate: 0, opacity: 0.68 };
+      default:
+        return { x: 0, y: 28, scale: 0.88, rotate: 0, opacity: 0 };
+    }
+  }
+
   switch (depth) {
     case 0:
       return { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1 };

@@ -3,6 +3,7 @@
     min-block-size: 100dvh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
     padding-block: clamp(0.85rem, 1.8vw, 1.4rem);
     padding-inline: clamp(0.9rem, 2.8vw, 2.5rem);
     gap: clamp(0.75rem, 1.6vw, 1.25rem);
