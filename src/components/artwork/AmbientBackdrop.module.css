@@ -1,0 +1,169 @@
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* 極薄のドット方眼 */
+  .dotGrid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle,
+      rgb(var(--ink-rgb) / 0.13) 1px,
+      transparent 1px
+    );
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, rgb(0 0 0 / 0.55) 0%, #000000 100%);
+    -webkit-mask-image: radial-gradient(
+      ellipse 92% 92% at 50% 50%,
+      rgb(0 0 0 / 0.55) 0%,
+      #000000 100%
+    );
+  }
+
+  /* 四隅のレジストレーションマーク（+） */
+  .crosshair {
+    position: absolute;
+    inline-size: 14px;
+    block-size: 14px;
+    opacity: 0.42;
+  }
+
+  .crosshair::before,
+  .crosshair::after {
+    content: '';
+    position: absolute;
+    background: rgb(var(--accent-blue-rgb) / 0.72);
+  }
+
+  .crosshair::before {
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: 1px;
+    transform: translateY(-50%);
+  }
+
+  .crosshair::after {
+    inset-inline-start: 50%;
+    inset-block: 0;
+    inline-size: 1px;
+    transform: translateX(-50%);
+  }
+
+  .crossTL {
+    inset-block-start: 1.25rem;
+    inset-inline-start: 1.25rem;
+  }
+
+  .crossTR {
+    inset-block-start: 1.25rem;
+    inset-inline-end: 1.25rem;
+  }
+
+  .crossBL {
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1.25rem;
+  }
+
+  .crossBR {
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+  }
+
+  /* 斜めタイポ帯 */
+  .bandWrapper {
+    position: absolute;
+    inset-block-start: 52%;
+    inset-inline-start: 50%;
+    inline-size: 135vw;
+    transform: translate(-50%, -50%) rotate(-7deg);
+  }
+
+  .band {
+    padding-block: clamp(0.45rem, 1vw, 0.85rem);
+    border-block: 1px solid rgb(var(--ink-rgb) / 0.065);
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.16) 0%,
+      rgb(var(--accent-blue-rgb) / 0.025) 100%
+    );
+    overflow: hidden;
+  }
+
+  .marqueeTrack {
+    display: flex;
+    align-items: baseline;
+    inline-size: max-content;
+    will-change: transform;
+    animation: backdropMarquee 56s linear infinite;
+  }
+
+  .marqueeGroup {
+    display: inline-flex;
+    align-items: baseline;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    padding-inline-end: clamp(1.25rem, 2.5vw, 2.25rem);
+    font-family: var(--font-serif-en);
+    font-size: clamp(3rem, 5.8vw, 5.75rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .wordFilled {
+    color: rgb(var(--ink-rgb) / 0.065);
+  }
+
+  .wordOutline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(var(--accent-blue-rgb) / 0.19);
+  }
+
+  .separator {
+    color: rgb(var(--accent-blue-rgb) / 0.22);
+    font-weight: 400;
+  }
+
+  @keyframes backdropMarquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marqueeTrack {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dotGrid {
+      background-size: 22px 22px;
+      opacity: 0.8;
+    }
+
+    .crosshair {
+      inline-size: 10px;
+      block-size: 10px;
+      opacity: 0.3;
+    }
+
+    .bandWrapper {
+      inline-size: 165vw;
+      transform: translate(-50%, -50%) rotate(-6deg);
+    }
+
+    .marqueeGroup {
+      font-size: 2.35rem;
+    }
+  }
+}

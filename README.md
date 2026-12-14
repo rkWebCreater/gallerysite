@@ -126,9 +126,10 @@ git push
 | `DevGalleryEditorDialog.tsx` / `.module.css` | ローカル開発専用（`import.meta.env.DEV`）のアップロード＆説明文編集ダイアログ |
 | `index.ts` | フォルダの外部公開用エントリ |
 
-### `src/components/artwork/`（SVGアートワーク）
+### `src/components/artwork/`（SVGアートワーク・背景演出）
 | パス | 役割 |
 | --- | --- |
+| `AmbientBackdrop.tsx` / `.module.css` | ページ全体の背景演出（極薄ドット方眼・四隅 `+` マーク・斜め英字マーキー） |
 | `CoverPlateArtwork.tsx` | 表紙カード右側の動くSVG（ブループリント描画・ライトスキャン・回転リング・ミニカード） |
 | `NomadCafeArtwork.tsx` | 「Nomad Cafe Info」用のSVGプレビューイラスト |
 | `WorkArtwork.tsx` | 実績ごとのアートワーク切り替えラッパー |

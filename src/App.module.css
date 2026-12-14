@@ -10,6 +10,8 @@
   }
 
   .siteHeader {
+    position: relative;
+    z-index: 1;
     inline-size: 100%;
     max-inline-size: 73rem;
     margin-inline: auto;
@@ -77,6 +79,8 @@
   }
 
   .workspaceGrid {
+    position: relative;
+    z-index: 1;
     flex: 1;
     inline-size: 100%;
     max-inline-size: 73rem;

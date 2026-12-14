@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './App.module.css';
+import { AmbientBackdrop } from './components/artwork';
 import {
   AboutCardView,
   ContactCardView,
@@ -115,6 +116,8 @@ export const App: React.FC = () => {
 
   return (
     <div className={styles.pageShell}>
+      <AmbientBackdrop />
+
       <a href="#main-deck" className={cx(utilities.skipLink, utilities.visuallyHidden)}>
         メインカードへスキップ
       </a>
