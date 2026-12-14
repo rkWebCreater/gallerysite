@@ -182,29 +182,39 @@ const TEMPLATE_PREVIEW_SLOTS: GalleryItem[] = [
   },
 ];
 
+/**
+ * ファイル名を正規化する
+ */
+function getAssetKey(item: GalleryItem): string {
+  return item.assetFilename?.toLowerCase() ?? '';
+}
+
+/**
+ * pinned の優先順位を取得する
+ */
+function getPinnedOrder(item: GalleryItem): number {
+  return pinnedOrderMap.get(getAssetKey(item)) ?? Number.MAX_SAFE_INTEGER;
+}
+
+/**
+ * ギャラリー作品を取得する
+ */
 export function getGalleryItems(): GalleryItem[] {
   const realItems = [...CUSTOM_GALLERY_ITEMS, ...autoDiscoveredItems];
+
   if (realItems.length === 0) {
-    return TEMPLATE_PREVIEW_SLOTS;
+    return [...TEMPLATE_PREVIEW_SLOTS];
   }
 
   const pinned: GalleryItem[] = [];
   const rest: GalleryItem[] = [];
 
   for (const item of realItems) {
-    const key = item.assetFilename?.toLowerCase() ?? '';
-    if (pinnedOrderMap.has(key)) {
-      pinned.push(item);
-    } else {
-      rest.push(item);
-    }
+    const isPinned = pinnedOrderMap.has(getAssetKey(item));
+    (isPinned ? pinned : rest).push(item);
   }
 
-  pinned.sort(
-    (a, b) =>
-      (pinnedOrderMap.get(a.assetFilename?.toLowerCase() ?? '') ?? 0) -
-      (pinnedOrderMap.get(b.assetFilename?.toLowerCase() ?? '') ?? 0)
-  );
+  pinned.sort((a, b) => getPinnedOrder(a) - getPinnedOrder(b));
 
   return [...pinned, ...shuffleItems(rest)];
 }
