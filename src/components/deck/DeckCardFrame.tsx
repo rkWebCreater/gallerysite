@@ -14,18 +14,26 @@ export const DeckCardFrame: React.FC<DeckCardFrameProps> = ({ section, children 
     <>
       <header className={styles.cardChrome}>
         <div className={styles.cardChromeMeta}>
-          <span className={styles.cardChromeIndex}>{section.index}</span>
-          <span className={styles.cardChromeDivider} aria-hidden="true">
-            /
-          </span>
           {isCover ? (
-            <span className={styles.cardChromeLogo} lang="en" aria-label="RK Portfolio">
-              {PORTFOLIO_PROFILE.monogram}
-            </span>
+            <>
+              <span className={styles.cardChromeLogo} lang="en" aria-label="RK Portfolio">
+                {PORTFOLIO_PROFILE.monogram}
+              </span>
+              <span className={styles.cardChromeDivider} aria-hidden="true">
+                /
+              </span>
+              <span className={styles.cardChromeIndex}>{section.index}</span>
+            </>
           ) : (
-            <span className={styles.cardChromeKicker} lang="en">
-              {section.kicker}
-            </span>
+            <>
+              <span className={styles.cardChromeIndex}>{section.index}</span>
+              <span className={styles.cardChromeDivider} aria-hidden="true">
+                /
+              </span>
+              <span className={styles.cardChromeKicker} lang="en">
+                {section.kicker}
+              </span>
+            </>
           )}
         </div>
 
