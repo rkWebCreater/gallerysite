@@ -26,7 +26,7 @@ export const GalleryCardView: React.FC<GalleryCardViewProps> = ({
           </h2>
         </div>
         <p className={primitives.sectionCaption}>
-          画像・動画を切り替えて閲覧でき、クリックすると拡大・再生プレイヤーが開きます。
+          これまでの制作物から厳選したデザイン画像・動画を紹介しています。クリックで拡大表示・再生できます。
         </p>
       </div>
 
