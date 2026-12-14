@@ -1,5 +1,5 @@
 import React from 'react';
-import { CAPABILITY_GROUPS } from '../../../data/portfolioData';
+import { SERVICE_GROUPS } from '../../../data/portfolioData';
 import primitives from '../../../styles/primitives.module.css';
 import { cx } from '../../../utils/classNames';
 import styles from './ServiceCardView.module.css';
@@ -19,26 +19,26 @@ export const ServiceCardView: React.FC = () => {
         </p>
       </div>
 
-      <div className={styles.capabilitiesList}>
-        {CAPABILITY_GROUPS.map((group) => (
-          <section key={group.id} className={styles.capabilityRow}>
-            <div className={styles.capabilityHead}>
-              <span className={styles.capabilityNum} lang="en">
+      <div className={styles.serviceList}>
+        {SERVICE_GROUPS.map((group) => (
+          <section key={group.id} className={styles.serviceRow}>
+            <div className={styles.serviceHead}>
+              <span className={styles.serviceNum} lang="en">
                 {group.index}
               </span>
               <div>
-                <h3 className={styles.capabilityTitleEn} lang="en">
+                <h3 className={styles.serviceTitleEn} lang="en">
                   {group.titleEn}
                 </h3>
-                <p className={styles.capabilityTitleJa}>{group.titleJa}</p>
+                <p className={styles.serviceTitleJa}>{group.titleJa}</p>
               </div>
             </div>
 
-            <p className={styles.capabilityDesc}>{group.description}</p>
+            <p className={styles.serviceDesc}>{group.description}</p>
 
-            <ul className={cx(primitives.tagList, styles.capabilityTags)} role="list">
+            <ul className={cx(primitives.tagList, styles.serviceTags)} role="list">
               {group.items.map((skill) => (
-                <li key={skill} className={cx(primitives.tagChip, styles.capabilityTag)} lang="en">
+                <li key={skill} className={cx(primitives.tagChip, styles.serviceTag)} lang="en">
                   {skill}
                 </li>
               ))}

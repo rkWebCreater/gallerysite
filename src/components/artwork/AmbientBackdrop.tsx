@@ -1,5 +1,8 @@
 import React from 'react';
+import { cx } from '../../utils/classNames';
 import styles from './AmbientBackdrop.module.css';
+
+const CROSSHAIR_CORNERS = [styles.crossTL, styles.crossTR, styles.crossBL, styles.crossBR] as const;
 
 interface MarqueeSegment {
   text: string;
@@ -33,10 +36,9 @@ export const AmbientBackdrop: React.FC = () => {
       <div className={styles.dotGrid} />
 
       {/* 建築図面風の四隅レジストレーションマーク（+） */}
-      <span className={`${styles.crosshair} ${styles.crossTL}`} />
-      <span className={`${styles.crosshair} ${styles.crossTR}`} />
-      <span className={`${styles.crosshair} ${styles.crossBL}`} />
-      <span className={`${styles.crosshair} ${styles.crossBR}`} />
+      {CROSSHAIR_CORNERS.map((cornerClass) => (
+        <span key={cornerClass} className={cx(styles.crosshair, cornerClass)} />
+      ))}
 
       {/* -7deg 斜めタイポ帯の無限マーキー */}
       <div className={styles.bandWrapper}>

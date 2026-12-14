@@ -2,6 +2,15 @@ import React from 'react';
 import styles from './EditorialArtwork.module.css';
 import { useSvgIdPrefix } from './useSvgIdPrefix';
 
+const BLUEPRINT_LINES = [
+  { x1: 48, y1: 28, x2: 48, y2: 392, delay: '0ms' },
+  { x1: 180, y1: 28, x2: 180, y2: 392, delay: '90ms' },
+  { x1: 312, y1: 28, x2: 312, y2: 392, delay: '180ms' },
+  { x1: 28, y1: 76, x2: 332, y2: 76, delay: '120ms' },
+  { x1: 28, y1: 210, x2: 332, y2: 210, delay: '210ms' },
+  { x1: 28, y1: 344, x2: 332, y2: 344, delay: '300ms' },
+] as const;
+
 export const CoverPlateArtwork: React.FC = () => {
   const uid = useSvgIdPrefix('cover');
   const paperGradId = `${uid}-paper`;
@@ -46,60 +55,18 @@ export const CoverPlateArtwork: React.FC = () => {
 
           {/* ブループリント描画：建築図面風のグリッド線がスッと描かれる */}
           <g stroke="var(--ink-primary)" strokeOpacity="0.1" strokeWidth="1" fill="none">
-            <line
-              x1="48"
-              y1="28"
-              x2="48"
-              y2="392"
-              pathLength={1}
-              className={styles.blueprintLine}
-              style={{ animationDelay: '0ms' }}
-            />
-            <line
-              x1="180"
-              y1="28"
-              x2="180"
-              y2="392"
-              pathLength={1}
-              className={styles.blueprintLine}
-              style={{ animationDelay: '90ms' }}
-            />
-            <line
-              x1="312"
-              y1="28"
-              x2="312"
-              y2="392"
-              pathLength={1}
-              className={styles.blueprintLine}
-              style={{ animationDelay: '180ms' }}
-            />
-            <line
-              x1="28"
-              y1="76"
-              x2="332"
-              y2="76"
-              pathLength={1}
-              className={styles.blueprintLine}
-              style={{ animationDelay: '120ms' }}
-            />
-            <line
-              x1="28"
-              y1="210"
-              x2="332"
-              y2="210"
-              pathLength={1}
-              className={styles.blueprintLine}
-              style={{ animationDelay: '210ms' }}
-            />
-            <line
-              x1="28"
-              y1="344"
-              x2="332"
-              y2="344"
-              pathLength={1}
-              className={styles.blueprintLine}
-              style={{ animationDelay: '300ms' }}
-            />
+            {BLUEPRINT_LINES.map((line) => (
+              <line
+                key={`${line.x1}-${line.y1}-${line.x2}-${line.y2}`}
+                x1={line.x1}
+                y1={line.y1}
+                x2={line.x2}
+                y2={line.y2}
+                pathLength={1}
+                className={styles.blueprintLine}
+                style={{ animationDelay: line.delay }}
+              />
+            ))}
           </g>
 
           <circle cx="198" cy="186" r="132" fill={`url(#${glowGradId})`} />

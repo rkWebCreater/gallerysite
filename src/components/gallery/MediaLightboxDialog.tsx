@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { GalleryItem } from '../../data/galleryData';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
@@ -82,6 +82,40 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
     }
   }, [activeIndex]);
 
+  const resetStageScroll = useCallback(() => {
+    if (stageRef.current) {
+      stageRef.current.scrollTop = 0;
+      stageRef.current.scrollLeft = 0;
+    }
+  }, []);
+
+  const handleFit = useCallback(() => {
+    setViewMode('fit');
+    setZoomScale(1);
+    resetStageScroll();
+  }, [resetStageScroll]);
+
+  const handleFitWidth = useCallback(() => {
+    setViewMode('width');
+    setZoomScale(1);
+    resetStageScroll();
+  }, [resetStageScroll]);
+
+  const handleZoomIn = useCallback(() => {
+    const next = ZOOM_STEPS.find((step) => step > zoomScale) ?? ZOOM_STEPS[ZOOM_STEPS.length - 1];
+    setZoomScale(next);
+    setViewMode(next > 1 ? 'zoom' : 'fit');
+  }, [zoomScale]);
+
+  const handleZoomOut = useCallback(() => {
+    const prev = [...ZOOM_STEPS].reverse().find((step) => step < zoomScale) ?? 1;
+    setZoomScale(prev);
+    setViewMode(prev > 1 ? 'zoom' : 'fit');
+    if (prev === 1) {
+      resetStageScroll();
+    }
+  }, [resetStageScroll, zoomScale]);
+
   useEffect(() => {
     if (activeIndex === null || !item) return;
 
@@ -114,71 +148,20 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
       if (item.type === 'image' && item.src && !mediaError && !e.ctrlKey && !e.metaKey && !e.altKey) {
         if (e.key === '+' || e.key === '=') {
           e.preventDefault();
-          setZoomScale((curr) => {
-            const next = ZOOM_STEPS.find((step) => step > curr) ?? ZOOM_STEPS[ZOOM_STEPS.length - 1];
-            setViewMode(next > 1 ? 'zoom' : 'fit');
-            return next;
-          });
+          handleZoomIn();
         } else if (e.key === '-') {
           e.preventDefault();
-          setZoomScale((curr) => {
-            const prev = [...ZOOM_STEPS].reverse().find((step) => step < curr) ?? 1;
-            setViewMode(prev > 1 ? 'zoom' : 'fit');
-            if (prev === 1 && stageRef.current) {
-              stageRef.current.scrollTop = 0;
-              stageRef.current.scrollLeft = 0;
-            }
-            return prev;
-          });
+          handleZoomOut();
         } else if (e.key === '0') {
           e.preventDefault();
-          setViewMode('fit');
-          setZoomScale(1);
-          if (stageRef.current) {
-            stageRef.current.scrollTop = 0;
-            stageRef.current.scrollLeft = 0;
-          }
+          handleFit();
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeIndex, count, item, mediaError, onChangeIndex]);
-
-  const resetStageScroll = () => {
-    if (stageRef.current) {
-      stageRef.current.scrollTop = 0;
-      stageRef.current.scrollLeft = 0;
-    }
-  };
-
-  const handleFit = () => {
-    setViewMode('fit');
-    setZoomScale(1);
-    resetStageScroll();
-  };
-
-  const handleFitWidth = () => {
-    setViewMode('width');
-    setZoomScale(1);
-    resetStageScroll();
-  };
-
-  const handleZoomIn = () => {
-    const next = ZOOM_STEPS.find((step) => step > zoomScale) ?? ZOOM_STEPS[ZOOM_STEPS.length - 1];
-    setZoomScale(next);
-    setViewMode(next > 1 ? 'zoom' : 'fit');
-  };
-
-  const handleZoomOut = () => {
-    const prev = [...ZOOM_STEPS].reverse().find((step) => step < zoomScale) ?? 1;
-    setZoomScale(prev);
-    setViewMode(prev > 1 ? 'zoom' : 'fit');
-    if (prev === 1) {
-      resetStageScroll();
-    }
-  };
+  }, [activeIndex, count, handleFit, handleZoomIn, handleZoomOut, item, mediaError, onChangeIndex]);
 
   const handleImageClick = () => {
     if (viewMode === 'fit') {

@@ -18,7 +18,7 @@ export interface WorkItem {
   deliverables: string[];
 }
 
-export interface CapabilityGroup {
+export interface ServiceGroup {
   id: string;
   index: string;
   titleEn: string;
@@ -28,7 +28,7 @@ export interface CapabilityGroup {
 }
 
 export interface DeckSectionMeta {
-  id: 'intro' | 'works' | 'gallery' | 'about' | 'capabilities' | 'contact';
+  id: 'intro' | 'works' | 'gallery' | 'about' | 'service' | 'contact';
   index: string;
   labelJa: string;
   shortJa: string;
@@ -105,7 +105,7 @@ export const DECK_SECTIONS: DeckSectionMeta[] = [
     kicker: 'PROFILE & APPROACH',
   },
   {
-    id: 'capabilities',
+    id: 'service',
     index: '05',
     labelJa: '領域・スキル',
     shortJa: 'スキル',
@@ -149,7 +149,7 @@ export const SELECTED_WORKS: WorkItem[] = [
   },
 ];
 
-export const CAPABILITY_GROUPS: CapabilityGroup[] = [
+export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: 'web',
     index: '01',

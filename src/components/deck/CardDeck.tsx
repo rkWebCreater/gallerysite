@@ -154,10 +154,10 @@ export const CardDeck: React.FC<CardDeckProps> = ({
 
   return (
     <div className={styles.deckWrapper} onWheel={handleWheel}>
-      {/* ドラッグ中の方向表示（内容・表示状態はref経由で直接更新） */}
-      <div ref={dragPillRef} className={styles.dragPill} aria-hidden="true" />
-
       <div ref={deckStackRef} className={styles.deckStack}>
+        {/* ドラッグ中の方向表示（カードスタック中央基準・ref経由で直接更新） */}
+        <div ref={dragPillRef} className={styles.dragPill} aria-hidden="true" />
+
         {orderedIndices.map(({ depth, sectionIndex }) => {
           const section = sections[sectionIndex];
           const isActive = depth === 0;

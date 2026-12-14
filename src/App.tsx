@@ -26,7 +26,8 @@ import { prefersReducedMotion } from './utils/motion';
 function findSectionIndexByHash(hash: string): number {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
   if (!normalized) return -1;
-  const targetId = normalized === 'service' ? 'capabilities' : normalized;
+  // 旧ハッシュ（#capabilities）からのアクセスも後方互換で #service へ案内
+  const targetId = normalized === 'capabilities' ? 'service' : normalized;
   return DECK_SECTIONS.findIndex((s) => s.id === targetId);
 }
 
@@ -42,6 +43,7 @@ export const App: React.FC = () => {
   const [isGalleryLightboxOpen, setIsGalleryLightboxOpen] = useState<boolean>(false);
   const [announcement, setAnnouncement] = useState<string>('');
   const previousActiveIndexRef = useRef(activeIndex);
+  const mainDeckRef = useRef<HTMLElement | null>(null);
 
   const activeSection = DECK_SECTIONS[activeIndex];
 
@@ -59,8 +61,8 @@ export const App: React.FC = () => {
   const scrollToTop = useCallback(() => {
     const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
     window.scrollTo({ top: 0, behavior });
-    const activeCardBody = document.querySelector<HTMLElement>(
-      '#main-deck [data-depth="0"] [data-card-body="true"]'
+    const activeCardBody = mainDeckRef.current?.querySelector<HTMLElement>(
+      '[data-depth="0"] [data-card-body="true"]'
     );
     activeCardBody?.scrollTo({ top: 0, behavior });
   }, []);
@@ -72,11 +74,10 @@ export const App: React.FC = () => {
       setAnnouncement(`カード ${activeSection.index}：${activeSection.labelJa} を表示しています`);
 
       // 現在表示中のカードをURLハッシュへ静かに反映（共有リンク対応）
-      const hashSlug = activeSection.id === 'capabilities' ? 'service' : activeSection.id;
       const nextUrl =
         activeIndex === 0
           ? `${window.location.pathname}${window.location.search}`
-          : `${window.location.pathname}${window.location.search}#${hashSlug}`;
+          : `${window.location.pathname}${window.location.search}#${activeSection.id}`;
       window.history.replaceState(null, '', nextUrl);
 
       // セクション切り替え時に画面・カード内を一番上へスムーズにスクロール
@@ -126,7 +127,7 @@ export const App: React.FC = () => {
           );
         case 'about':
           return <AboutCardView />;
-        case 'capabilities':
+        case 'service':
           return <ServiceCardView />;
         case 'contact':
           return <ContactCardView />;
@@ -154,7 +155,7 @@ export const App: React.FC = () => {
           onSelect={handleNavigate}
         />
 
-        <main id="main-deck" className={styles.deckStage} tabIndex={-1}>
+        <main id="main-deck" ref={mainDeckRef} className={styles.deckStage} tabIndex={-1}>
           <CardDeck
             sections={DECK_SECTIONS}
             activeIndex={activeIndex}

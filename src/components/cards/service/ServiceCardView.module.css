@@ -7,7 +7,7 @@
     padding-block-end: 0.6rem;
   }
 
-  .capabilitiesList {
+  .serviceList {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -15,50 +15,50 @@
     gap: 0.5rem;
   }
 
-  .capabilityRow {
-    padding: 20px;
+  .serviceRow {
+    padding: 1.25rem;
     border-radius: var(--radius-inner);
     background: var(--surface-subtle);
     border: 1px solid var(--border-hairline);
     display: grid;
     grid-template-columns: minmax(11.5rem, 0.84fr) minmax(0, 1.36fr);
-    gap: 15px;
+    gap: 0.9375rem;
     align-items: start;
   }
 
-  .capabilityHead {
+  .serviceHead {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
   }
 
-  .capabilityNum {
+  .serviceNum {
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--accent-blue);
     font-variant-numeric: tabular-nums;
   }
 
-  .capabilityTitleEn {
+  .serviceTitleEn {
     font-family: var(--font-serif-en);
     font-size: 1.08rem;
     font-weight: 600;
     line-height: 1.15;
   }
 
-  .capabilityTitleJa {
+  .serviceTitleJa {
     font-size: 0.7rem;
     color: var(--ink-muted);
     margin-block-start: 0.08rem;
   }
 
-  .capabilityDesc {
+  .serviceDesc {
     font-size: 0.76rem;
     line-height: 1.5;
     color: var(--ink-secondary);
   }
 
-  .capabilityTags {
+  .serviceTags {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
@@ -67,14 +67,14 @@
     padding-block-start: 0.05rem;
   }
 
-  .capabilityTag {
+  .serviceTag {
     padding: 0.14rem 0.55rem;
     font-size: 0.7rem;
     line-height: 1.4;
   }
 
   @media (max-width: 720px) {
-    .capabilityRow {
+    .serviceRow {
       grid-template-columns: minmax(0, 1fr);
     }
   }
