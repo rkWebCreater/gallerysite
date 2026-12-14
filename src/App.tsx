@@ -143,27 +143,9 @@ export const App: React.FC = () => {
         メインカードへスキップ
       </a>
 
-      <header className={styles.siteHeader}>
-        <div className={styles.siteBrand}>
-          <span className={styles.siteBrandMark} aria-hidden="true" lang="en">
-            {PORTFOLIO_PROFILE.monogram}
-          </span>
-          <h1 className={styles.siteBrandTitle}>
-            <span lang="en">{PORTFOLIO_PROFILE.nameEn}</span>
-            <span className={styles.siteBrandSep} aria-hidden="true">
-              —
-            </span>
-            <span>Portfolio</span>
-          </h1>
-        </div>
-
-        <div className={styles.siteMeta}>
-          <span className={styles.siteMetaRole}>{PORTFOLIO_PROFILE.roleJa}</span>
-          <span className={styles.siteMetaEdition} lang="en">
-            {PORTFOLIO_PROFILE.edition}
-          </span>
-        </div>
-      </header>
+      <h1 className={utilities.visuallyHidden}>
+        {PORTFOLIO_PROFILE.nameEn} — Portfolio
+      </h1>
 
       <div className={styles.workspaceGrid}>
         <TableOfContents
