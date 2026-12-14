@@ -21,6 +21,7 @@ import {
 } from './data/portfolioData';
 import utilities from './styles/utilities.module.css';
 import { cx } from './utils/classNames';
+import { prefersReducedMotion } from './utils/motion';
 
 function findSectionIndexByHash(hash: string): number {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
@@ -55,6 +56,15 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const scrollToTop = useCallback(() => {
+    const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    window.scrollTo({ top: 0, behavior });
+    const activeCardBody = document.querySelector<HTMLElement>(
+      '#main-deck [data-depth="0"] [data-card-body="true"]'
+    );
+    activeCardBody?.scrollTo({ top: 0, behavior });
+  }, []);
+
   useEffect(() => {
     document.title = `${activeSection.index} ${activeSection.labelJa} | ${PORTFOLIO_PROFILE.nameEn} Portfolio`;
     if (previousActiveIndexRef.current !== activeIndex) {
@@ -68,13 +78,24 @@ export const App: React.FC = () => {
           ? `${window.location.pathname}${window.location.search}`
           : `${window.location.pathname}${window.location.search}#${hashSlug}`;
       window.history.replaceState(null, '', nextUrl);
-    }
-  }, [activeIndex, activeSection]);
 
-  const handleNavigate = useCallback((nextIndex: number) => {
-    if (!DECK_SECTIONS[nextIndex]) return;
-    setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
-  }, []);
+      // セクション切り替え時に画面・カード内を一番上へスムーズにスクロール
+      scrollToTop();
+    }
+  }, [activeIndex, activeSection, scrollToTop]);
+
+  const handleNavigate = useCallback(
+    (nextIndex: number) => {
+      if (!DECK_SECTIONS[nextIndex]) return;
+      if (nextIndex === activeIndex) {
+        // 同じナビゲーションボタンをもう一度押した場合も先頭へ戻す
+        scrollToTop();
+        return;
+      }
+      setActiveIndex(nextIndex);
+    },
+    [activeIndex, scrollToTop]
+  );
 
   const handleNavigateById = useCallback(
     (id: DeckSectionId) => {

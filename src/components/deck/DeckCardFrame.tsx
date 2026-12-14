@@ -21,6 +21,8 @@ export const DeckCardFrame: React.FC<DeckCardFrameProps> = ({ section, children 
       </div>
       <span className={styles.cardChromeLabel}>{section.labelJa}</span>
     </header>
-    <div className={styles.cardBody}>{children}</div>
+    <div className={styles.cardBody} data-card-body="true">
+      {children}
+    </div>
   </>
 );
