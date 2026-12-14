@@ -247,6 +247,12 @@
     box-shadow: 0 4px 12px rgb(var(--accent-blue-rgb) / 0.22);
   }
 
+  .deckNavIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .deckDots {
     display: flex;
     align-items: center;
@@ -260,6 +266,7 @@
     background: rgb(var(--ink-rgb) / 0.22);
     transition:
       inline-size 220ms ease-out,
+      block-size 220ms ease-out,
       background-color 220ms ease-out;
   }
 
@@ -269,8 +276,64 @@
   }
 
   @media (min-width: 1024px) {
+    /* PC表示：ナビとカードの間に縦向きコントロール＆縦ページネーションを配置 */
+    .deckWrapper {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .deckStack {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .deckControls {
+      grid-column: 1;
+      grid-row: 1;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-end: 2.1rem;
+      padding: 0.5rem 0.42rem;
+      border-radius: var(--radius-pill);
+      background: rgb(255 255 255 / 0.56);
+      border: 1px solid rgb(var(--ink-rgb) / 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .deckNavBtn {
+      inline-size: 2.35rem;
+      min-block-size: 2.35rem;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .deckNavLabel {
+      display: none;
+    }
+
+    /* 縦並びに合わせて左右矢印を上(前へ)・下(次へ)向きに回転 */
+    .deckNavIcon {
+      transform: rotate(90deg);
+    }
+
+    .deckDots {
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-block: 0.25rem;
+    }
+
+    .deckDotActive {
+      inline-size: 0.375rem;
+      block-size: 1.45rem;
+    }
+
     .deckCardActive {
-      block-size: clamp(34.5rem, 74dvh, 42rem);
+      block-size: clamp(38rem, 78dvh, 46rem);
       overflow: hidden;
     }
 

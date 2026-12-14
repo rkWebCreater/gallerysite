@@ -30,10 +30,13 @@ export const DeckControls: React.FC<DeckControlsProps> = ({
         className={styles.deckNavBtn}
         disabled={isSingle}
         onClick={() => onNavigate(prevIndex)}
+        title={`前のカード: ${prevSection.index} ${prevSection.labelJa}`}
         aria-label={`前のカード: ${prevSection.index} ${prevSection.labelJa}`}
       >
-        <ChevronLeftIcon />
-        <span>Prev</span>
+        <span className={styles.deckNavIcon} aria-hidden="true">
+          <ChevronLeftIcon />
+        </span>
+        <span className={styles.deckNavLabel}>Prev</span>
       </button>
 
       <div className={styles.deckDots} aria-hidden="true">
@@ -50,10 +53,13 @@ export const DeckControls: React.FC<DeckControlsProps> = ({
         className={cx(styles.deckNavBtn, styles.deckNavBtnPrimary)}
         disabled={isSingle}
         onClick={() => onNavigate(nextIndex)}
+        title={`次のカード: ${nextSection.index} ${nextSection.labelJa}`}
         aria-label={`次のカード: ${nextSection.index} ${nextSection.labelJa}`}
       >
-        <span>Next: {nextSection.shortJa}</span>
-        <ChevronRightIcon />
+        <span className={styles.deckNavLabel}>Next: {nextSection.shortJa}</span>
+        <span className={styles.deckNavIcon} aria-hidden="true">
+          <ChevronRightIcon />
+        </span>
       </button>
     </div>
   );

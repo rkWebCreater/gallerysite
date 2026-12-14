@@ -13,7 +13,7 @@
     position: relative;
     z-index: 1;
     inline-size: 100%;
-    max-inline-size: 73rem;
+    max-inline-size: 76.5rem;
     margin-inline: auto;
     display: flex;
     align-items: center;
@@ -86,11 +86,11 @@
     z-index: 1;
     flex: 1;
     inline-size: 100%;
-    max-inline-size: 73rem;
+    max-inline-size: 76.5rem;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 11.25rem minmax(0, 54.5rem);
-    gap: clamp(1.5rem, 3vw, 2.75rem);
+    grid-template-columns: 11.25rem minmax(0, 59rem);
+    gap: clamp(1.1rem, 2vw, 1.85rem);
     align-items: center;
     justify-content: space-between;
   }
