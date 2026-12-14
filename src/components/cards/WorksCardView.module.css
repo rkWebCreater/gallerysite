@@ -48,14 +48,14 @@
     padding: 0.14rem 0.52rem;
     border-radius: var(--radius-pill);
     background: rgb(255 255 255 / 0.88);
-    font-size: 0.6875rem;
+    font-size: 0.7rem;
     color: var(--ink-primary);
   }
 
   .workContent {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 1rem;
   }
 
   .workTopline {
@@ -86,14 +86,14 @@
   }
 
   .workSubtitle {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 100;
     line-height: 1.5;
     color: var(--ink-primary);
   }
 
   .workSummary {
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     line-height: 1.75;
     color: var(--ink-secondary);
   }
