@@ -1,5 +1,5 @@
 import React from 'react';
-import { PORTFOLIO_PROFILE, SELECTED_WORKS } from '../../data/portfolioData';
+import { PORTFOLIO_PROFILE } from '../../data/portfolioData';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
 import { CoverPlateArtwork } from '../artwork';
@@ -15,7 +15,6 @@ export const IntroCardView: React.FC<IntroCardViewProps> = ({
   onJumpToGallery,
 }) => {
   const showSubName = PORTFOLIO_PROFILE.nameJa !== PORTFOLIO_PROFILE.nameEn;
-  const featuredLabel = SELECTED_WORKS[0]?.slug ?? 'Works';
 
   return (
     <div className={styles.introLayout}>
@@ -57,21 +56,6 @@ export const IntroCardView: React.FC<IntroCardViewProps> = ({
             <span aria-hidden="true">→</span>
           </button>
         </div>
-
-        <dl className={styles.introColophon}>
-          <div>
-            <dt lang="en">CREATOR</dt>
-            <dd lang="en">{PORTFOLIO_PROFILE.nameEn}</dd>
-          </div>
-          <div>
-            <dt lang="en">FEATURED</dt>
-            <dd lang="en">{featuredLabel}</dd>
-          </div>
-          <div>
-            <dt lang="en">ARCHIVE</dt>
-            <dd>Web / Image / Video</dd>
-          </div>
-        </dl>
       </div>
 
       <div className={styles.introVisual}>
