@@ -6,8 +6,8 @@ import styles from './ServiceCardView.module.css';
 
 export const ServiceCardView: React.FC = () => {
   return (
-    <div className={primitives.sectionLayout}>
-      <div className={primitives.sectionHeading}>
+    <div className={cx(primitives.sectionLayout, styles.serviceLayout)}>
+      <div className={cx(primitives.sectionHeading, styles.serviceHeading)}>
         <h2 className={primitives.sectionTitle}>
           <span className={primitives.sectionTitleEn} lang="en">
             Service
@@ -38,7 +38,7 @@ export const ServiceCardView: React.FC = () => {
 
             <ul className={cx(primitives.tagList, styles.capabilityTags)} role="list">
               {group.items.map((skill) => (
-                <li key={skill} className={primitives.tagChip} lang="en">
+                <li key={skill} className={cx(primitives.tagChip, styles.capabilityTag)} lang="en">
                   {skill}
                 </li>
               ))}
