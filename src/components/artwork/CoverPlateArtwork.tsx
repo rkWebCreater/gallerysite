@@ -31,11 +31,13 @@ export const CoverPlateArtwork: React.FC = () => {
             <stop offset="100%" stopColor="var(--accent-blue-soft)" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={scanGradId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="42%" stopColor="var(--accent-blue-soft)" stopOpacity="0.22" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.45" />
-            <stop offset="58%" stopColor="var(--accent-blue-soft)" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#e8f2ff" stopOpacity="0" />
+            <stop offset="24%" stopColor="#dbeafe" stopOpacity="0.06" />
+            <stop offset="44%" stopColor="#f3f8ff" stopOpacity="0.18" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.32" />
+            <stop offset="58%" stopColor="#e6f1ff" stopOpacity="0.14" />
+            <stop offset="78%" stopColor="#dbeafe" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#e8f2ff" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -248,24 +250,14 @@ export const CoverPlateArtwork: React.FC = () => {
             2026
           </text>
 
-          {/* ライトスキャン：淡い光沢ラインが定期的に斜め横断 */}
+          {/* ライトスキャン：淡いアイスブルー〜白の自然な光沢が定期的に斜め横断 */}
           <g className={styles.lightScanBeam}>
             <rect
-              x="-90"
+              x="-120"
               y="-60"
-              width="110"
+              width="155"
               height="540"
               fill={`url(#${scanGradId})`}
-              transform="rotate(14 0 210)"
-            />
-            <line
-              x1="-35"
-              y1="-60"
-              x2="-35"
-              y2="480"
-              stroke="var(--accent-blue-soft)"
-              strokeOpacity="0.45"
-              strokeWidth="1"
               transform="rotate(14 0 210)"
             />
           </g>
