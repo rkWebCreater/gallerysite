@@ -16,13 +16,13 @@
   }
 
   .capabilityRow {
-    padding: 0.58rem 0.92rem;
+    padding: 20px;
     border-radius: var(--radius-inner);
     background: var(--surface-subtle);
     border: 1px solid var(--border-hairline);
     display: grid;
     grid-template-columns: minmax(11.5rem, 0.84fr) minmax(0, 1.36fr);
-    gap: 0.35rem 1rem;
+    gap: 15px;
     align-items: start;
   }
 
