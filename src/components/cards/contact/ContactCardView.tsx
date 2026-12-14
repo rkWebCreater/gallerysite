@@ -1,7 +1,7 @@
 import React from 'react';
-import { PORTFOLIO_PROFILE } from '../../data/portfolioData';
-import primitives from '../../styles/primitives.module.css';
-import { cx } from '../../utils/classNames';
+import { PORTFOLIO_PROFILE } from '../../../data/portfolioData';
+import primitives from '../../../styles/primitives.module.css';
+import { cx } from '../../../utils/classNames';
 import styles from './ContactCardView.module.css';
 
 export const ContactCardView: React.FC = () => {

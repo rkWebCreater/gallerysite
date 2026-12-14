@@ -1,6 +1,6 @@
 import React from 'react';
-import primitives from '../../styles/primitives.module.css';
-import { MediaGallery } from '../gallery';
+import primitives from '../../../styles/primitives.module.css';
+import { MediaGallery } from '../../gallery';
 import styles from './GalleryCardView.module.css';
 
 interface GalleryCardViewProps {

@@ -106,15 +106,17 @@ git push
 | `index.ts` | フォルダの外部公開用エントリ |
 
 ### `src/components/cards/`（6枚の各カード画面＋実績詳細）
+カードごとにサブフォルダで分けており、`.tsx` と `.module.css` がペアで入っています。
+
 | パス | 役割 |
 | --- | --- |
-| `IntroCardView.tsx` / `.module.css` | **01 表紙（Cover）** カード |
-| `WorksCardView.tsx` / `.module.css` | **02 制作実績（Works）** カード |
-| `WorkDetailDialog.tsx` / `.module.css` | 制作実績の「制作詳細を見る」クリック時に開くモーダル |
-| `GalleryCardView.tsx` / `.module.css` | **03 ギャラリー（Design & Video）** カード枠 |
-| `AboutCardView.tsx` / `.module.css` | **04 私について（About RK）** カード |
-| `ServiceCardView.tsx` / `.module.css` | **05 領域・スキル（Service）** カード |
-| `ContactCardView.tsx` / `.module.css` | **06 お問い合わせ（Contact）** カード |
+| `intro/IntroCardView.*` | **01 表紙（Cover）** カード |
+| `works/WorksCardView.*` | **02 制作実績（Works）** カード |
+| `works/WorkDetailDialog.*` | 制作実績の「制作詳細を見る」クリック時に開くモーダル |
+| `gallery/GalleryCardView.*` | **03 ギャラリー（Design & Video）** カード枠 |
+| `about/AboutCardView.*` | **04 私について（About RK）** カード |
+| `service/ServiceCardView.*` | **05 領域・スキル（Service）** カード |
+| `contact/ContactCardView.*` | **06 お問い合わせ（Contact）** カード |
 | `index.ts` | フォルダの外部公開用エントリ |
 
 ### `src/components/gallery/`（ギャラリー機能）

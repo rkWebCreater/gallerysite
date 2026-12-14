@@ -1,8 +1,8 @@
 import React from 'react';
-import { PORTFOLIO_PROFILE } from '../../data/portfolioData';
-import primitives from '../../styles/primitives.module.css';
-import { cx } from '../../utils/classNames';
-import { CoverPlateArtwork } from '../artwork';
+import { PORTFOLIO_PROFILE } from '../../../data/portfolioData';
+import primitives from '../../../styles/primitives.module.css';
+import { cx } from '../../../utils/classNames';
+import { CoverPlateArtwork } from '../../artwork';
 import styles from './IntroCardView.module.css';
 
 interface IntroCardViewProps {

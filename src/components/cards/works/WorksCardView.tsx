@@ -1,8 +1,8 @@
 import React from 'react';
-import { SELECTED_WORKS, type WorkItem } from '../../data/portfolioData';
-import primitives from '../../styles/primitives.module.css';
-import { cx } from '../../utils/classNames';
-import { WorkArtwork } from '../artwork';
+import { SELECTED_WORKS, type WorkItem } from '../../../data/portfolioData';
+import primitives from '../../../styles/primitives.module.css';
+import { cx } from '../../../utils/classNames';
+import { WorkArtwork } from '../../artwork';
 import styles from './WorksCardView.module.css';
 
 interface WorksCardViewProps {

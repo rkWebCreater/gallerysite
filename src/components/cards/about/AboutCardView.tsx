@@ -1,6 +1,6 @@
 import React from 'react';
-import { PORTFOLIO_PROFILE } from '../../data/portfolioData';
-import primitives from '../../styles/primitives.module.css';
+import { PORTFOLIO_PROFILE } from '../../../data/portfolioData';
+import primitives from '../../../styles/primitives.module.css';
 import styles from './AboutCardView.module.css';
 
 export const AboutCardView: React.FC = () => {

@@ -1,7 +1,7 @@
 import React from 'react';
-import { CAPABILITY_GROUPS } from '../../data/portfolioData';
-import primitives from '../../styles/primitives.module.css';
-import { cx } from '../../utils/classNames';
+import { CAPABILITY_GROUPS } from '../../../data/portfolioData';
+import primitives from '../../../styles/primitives.module.css';
+import { cx } from '../../../utils/classNames';
 import styles from './ServiceCardView.module.css';
 
 export const ServiceCardView: React.FC = () => {
