@@ -1,4 +1,21 @@
 {
+  "PV_Agency_Cafe_Marketing_Editorial_ja.mp4": {
+    "title": "マーケティング会社PV",
+    "category": "Video / Motion",
+    "description": "マーケティング会社の紹介としてPVを制作。\n絵コンテやタイポグラフィの提案・指示、AIが実装した後の確認、修正は私が担当。\nAIは指示されたものを実装のみ。",
+    "tools": [
+      "自作編集アプリ"
+    ]
+  },
+  "画面録画_2026-12-13_133239.mp4": {
+    "title": "ショート動画専用編集アプリ",
+    "category": "Video / Motion",
+    "year": "2026",
+    "description": "ショート動画専用編集アプリをAIとともに制作。\n・月額0円で利用できる\n・必要な機能は後から自分で追加できる\n・AIはCUI操作で、人間はGUI操作できる",
+    "tools": [
+      "Antigravity"
+    ]
+  },
   "onigiri_HP.webp": {
     "title": "onigiri HP",
     "category": "Web Design",
@@ -11,23 +28,6 @@
     "title": "poketype-checker",
     "category": "Web App / Demo Video",
     "description": "タイプ相性チェッカー「poketype-checker」の操作・動作デモ動画。"
-  },
-  "画面録画_2026-12-13_133239.mp4": {
-    "title": "ショート動画専用編集アプリ",
-    "category": "Video / Motion",
-    "year": "2026",
-    "description": "ショート動画専用編集アプリをAIとともに制作。\n・月額0円で利用できる\n・必要な機能は後から自分で追加できる\n・AIはCUI操作で、人間はGUI操作できる",
-    "tools": [
-      "Antigravity"
-    ]
-  },
-  "PV_Agency_Cafe_Marketing_Editorial_ja.mp4": {
-    "title": "マーケティング会社PV",
-    "category": "Video / Motion",
-    "description": "マーケティング会社の紹介としてPVを制作。\n絵コンテやタイポグラフィの提案・指示、AIが実装した後の確認、修正は私が担当。\nAIは指示されたものを実装のみ。",
-    "tools": [
-      "自作編集アプリ"
-    ]
   },
   "Optus_SP.webp": {
     "title": "Optusのサイトデザイン",

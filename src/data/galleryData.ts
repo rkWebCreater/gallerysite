@@ -99,29 +99,27 @@ const posterUrlMap: Record<string, string> = Object.entries(discoveredPosters).r
   return acc;
 }, {});
 
-const metaOrderMap = new Map<string, number>(
-  Object.keys(GALLERY_ASSET_META).map((key, idx) => [key.toLowerCase(), idx])
+/** 先頭に固定表示するギャラリーファイル名（記載順に1番目・2番目へ配置） */
+const PINNED_GALLERY_FILENAMES = [
+  'PV_Agency_Cafe_Marketing_Editorial_ja.mp4',
+  '画面録画_2026-12-13_133239.mp4',
+] as const;
+
+const pinnedOrderMap = new Map<string, number>(
+  PINNED_GALLERY_FILENAMES.map((name, idx) => [name.toLowerCase(), idx])
 );
 
-function getMetaSortOrder(filename: string, baseName: string): number {
-  const byFile = metaOrderMap.get(filename.toLowerCase());
-  if (byFile !== undefined) return byFile;
-  const byBase = metaOrderMap.get(baseName.toLowerCase());
-  if (byBase !== undefined) return byBase;
-  return Number.MAX_SAFE_INTEGER;
+function shuffleItems<T>(list: readonly T[]): T[] {
+  const result = [...list];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 }
 
-const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
-  .sort(([pathA], [pathB]) => {
-    const fileA = getFilename(pathA);
-    const fileB = getFilename(pathB);
-    const orderDiff =
-      getMetaSortOrder(fileA, stripExtension(fileA)) -
-      getMetaSortOrder(fileB, stripExtension(fileB));
-    if (orderDiff !== 0) return orderDiff;
-    return fileA.localeCompare(fileB, 'ja');
-  })
-  .map(([path, url], index) => {
+const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map(
+  ([path, url], index) => {
     const isVideo = VIDEO_EXT_REGEX.test(path);
     const filename = getFilename(path);
     const baseName = stripExtension(filename);
@@ -144,7 +142,8 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
       assetFilename: filename,
       src: url,
     };
-  });
+  }
+);
 
 /**
  * 実ファイルがまだ1件も追加されていない間だけ表示されるレイアウト確認用プレースホルダー枠。
@@ -185,8 +184,27 @@ const TEMPLATE_PREVIEW_SLOTS: GalleryItem[] = [
 
 export function getGalleryItems(): GalleryItem[] {
   const realItems = [...CUSTOM_GALLERY_ITEMS, ...autoDiscoveredItems];
-  if (realItems.length > 0) {
-    return realItems;
+  if (realItems.length === 0) {
+    return TEMPLATE_PREVIEW_SLOTS;
   }
-  return TEMPLATE_PREVIEW_SLOTS;
+
+  const pinned: GalleryItem[] = [];
+  const rest: GalleryItem[] = [];
+
+  for (const item of realItems) {
+    const key = item.assetFilename?.toLowerCase() ?? '';
+    if (pinnedOrderMap.has(key)) {
+      pinned.push(item);
+    } else {
+      rest.push(item);
+    }
+  }
+
+  pinned.sort(
+    (a, b) =>
+      (pinnedOrderMap.get(a.assetFilename?.toLowerCase() ?? '') ?? 0) -
+      (pinnedOrderMap.get(b.assetFilename?.toLowerCase() ?? '') ?? 0)
+  );
+
+  return [...pinned, ...shuffleItems(rest)];
 }
