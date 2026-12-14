@@ -70,3 +70,11 @@ p {
 :where(button):active:not(:disabled) {
   scale: 0.98;
 }
+
+@media (min-width: 1024px) {
+  /* PC表示ではカードを1画面に収め、ドラッグ・離脱時の縦横スクロールバー出現によるカクつきを防止 */
+  html,
+  body {
+    overflow: clip;
+  }
+}

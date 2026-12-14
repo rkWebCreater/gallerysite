@@ -363,7 +363,7 @@
     }
 
     .deckCardActive {
-      block-size: clamp(38rem, 78dvh, 46rem);
+      block-size: min(clamp(38rem, 78dvh, 46rem), calc(100dvh - 5rem));
       overflow: hidden;
     }
 
