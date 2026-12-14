@@ -111,6 +111,7 @@
 
   .card {
     position: relative;
+    contain: layout style;
     display: flex;
     flex-direction: column;
     gap: 0.55rem;

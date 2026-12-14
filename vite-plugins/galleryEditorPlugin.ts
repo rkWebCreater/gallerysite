@@ -22,9 +22,9 @@ const ALLOWED_MEDIA_EXTS = new Set([
   ...VIDEO_EXTS,
 ]);
 
-// 2MB超のPNG/JPGはWebPへ軽量化、1MB超の画像は一覧用軽量サムネイルも自動生成
+// 2MB超のPNG/JPGはWebPへ軽量化、150KB超の画像は一覧用軽量サムネイルも自動生成
 const IMAGE_OPTIMIZE_MIN_BYTES = 2 * 1024 * 1024;
-const IMAGE_THUMB_MIN_BYTES = 1024 * 1024;
+const IMAGE_THUMB_MIN_BYTES = 150 * 1024;
 const MAX_UPLOAD_BYTES = 200 * 1024 * 1024; // 200MB上限（誤アップロードやディスク枯渇防止）
 const LOCAL_HOST_RE = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 
@@ -228,7 +228,7 @@ async function extractImageThumb(imagePath: string, thumbPath: string): Promise<
         '-i',
         imagePath,
         '-vf',
-        "scale='min(720,iw)':-2",
+        "scale='min(640,iw)':-2,crop=iw:'min(ih,480)':0:0",
         '-q:v',
         '4',
         thumbPath,
