@@ -135,7 +135,7 @@ export const SELECTED_WORKS: WorkItem[] = [
     url: 'https://nomad-cafe-info.vercel.app/',
     artwork: 'nomad-cafe-info',
     summary:
-      'リモートワークや外出先でのPC作業に適したカフェをスムーズに探せるWeb情報サイト。Wi-Fiの有無や電源席、店内の作業しやすさなど、ノマドワーカーが本当に知りたい実用情報を分かりやすく整理しています。',
+      'Wi-Fiの有無や電源席、店内の作業しやすさなど、ノマドワーカーが本当に知りたい実用情報を分かりやすく整理しています。',
     challenge:
       '移動中やスマートフォンからでも一目で設備条件（Wi-Fi・電源・雰囲気・アクセス）を比較できるよう、情報の優先順位を整理したカードUIとノイズの少ない配色で設計しました。',
     outcome:

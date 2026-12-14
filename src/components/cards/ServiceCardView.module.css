@@ -1,26 +1,27 @@
 @layer components {
   .capabilitiesList {
     flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.65rem;
   }
 
   .capabilityRow {
-    padding: 1rem 1.05rem;
+    padding: 0.72rem 1rem;
     border-radius: var(--radius-inner);
     background: var(--surface-subtle);
     border: 1px solid var(--border-hairline);
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.92fr) minmax(0, 1.25fr);
+    gap: 0.45rem 1.15rem;
+    align-items: start;
   }
 
   .capabilityHead {
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+    align-items: baseline;
+    gap: 0.55rem;
   }
 
   .capabilityNum {
@@ -32,44 +33,35 @@
 
   .capabilityTitleEn {
     font-family: var(--font-serif-en);
-    font-size: 1.18rem;
+    font-size: 1.12rem;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.18;
   }
 
   .capabilityTitleJa {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--ink-muted);
-    margin-block-start: 0.18rem;
+    margin-block-start: 0.1rem;
   }
 
   .capabilityDesc {
-    font-size: 0.8125rem;
-    line-height: 1.65;
+    font-size: 0.78rem;
+    line-height: 1.55;
     color: var(--ink-secondary);
   }
 
   .capabilityTags {
-    margin-block-start: auto;
-    padding-block-start: 0.45rem;
-    border-block-start: 1px solid var(--border-hairline);
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block-start: 0.1rem;
   }
 
-  @media (max-width: 900px) {
-    .capabilitiesList {
+  @media (max-width: 720px) {
+    .capabilityRow {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .capabilityHead {
-      flex-direction: row;
-      align-items: baseline;
-      gap: 0.65rem;
-    }
-
-    .capabilityTags {
-      margin-block-start: 0;
-      padding-block-start: 0.25rem;
-      border-block-start: 0;
     }
   }
 }
