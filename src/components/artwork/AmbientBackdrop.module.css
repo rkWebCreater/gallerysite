@@ -106,10 +106,10 @@
   .marqueeGroup {
     display: inline-flex;
     align-items: baseline;
-    gap: clamp(1.25rem, 2.5vw, 2.25rem);
-    padding-inline-end: clamp(1.25rem, 2.5vw, 2.25rem);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    padding-inline-end: clamp(1.5rem, 3vw, 2.75rem);
     font-family: var(--font-serif-en);
-    font-size: clamp(3rem, 5.8vw, 5.75rem);
+    font-size: clamp(4.2rem, 8.2vw, 8.2rem);
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0.06em;
@@ -117,16 +117,16 @@
   }
 
   .wordFilled {
-    color: rgb(var(--ink-rgb) / 0.065);
+    color: rgb(var(--ink-rgb) / 0.042);
   }
 
   .wordOutline {
     color: transparent;
-    -webkit-text-stroke: 1px rgb(var(--accent-blue-rgb) / 0.19);
+    -webkit-text-stroke: 1px rgb(var(--accent-blue-rgb) / 0.13);
   }
 
   .separator {
-    color: rgb(var(--accent-blue-rgb) / 0.22);
+    color: rgb(var(--accent-blue-rgb) / 0.14);
     font-weight: 400;
   }
 
@@ -163,7 +163,7 @@
     }
 
     .marqueeGroup {
-      font-size: 2.35rem;
+      font-size: 3.15rem;
     }
   }
 }
