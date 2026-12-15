@@ -104,10 +104,6 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.85rem;
-    max-block-size: 22rem;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    padding-inline-end: 0.15rem;
   }
 
   .card {
@@ -263,19 +259,18 @@
     color: var(--ink-muted);
   }
 
-  @media (min-width: 1024px) {
-    /* PCではカード本体(.cardBody)側でスクロールを統一し、二重スクロールを防ぐ */
+  @media (min-width: 721px) and (max-width: 1023px) {
+    /* タブレット幅のみグリッド内を適度な高さに収めてスクロール可能にする */
     .grid {
-      max-block-size: none;
-      overflow-y: visible;
-      padding-inline-end: 0;
+      max-block-size: 22rem;
+      overflow-y: auto;
+      padding-inline-end: 0.15rem;
     }
   }
 
   @media (max-width: 720px) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      max-block-size: none;
     }
   }
 }
