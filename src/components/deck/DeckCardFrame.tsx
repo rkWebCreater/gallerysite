@@ -1,3 +1,4 @@
+/** 各カード共通のヘッダー枠とスクロール領域（01 表紙のみロゴ・エディション表記に切り替える） */
 import React from 'react';
 import { PORTFOLIO_PROFILE, type DeckSectionMeta } from '../../data/portfolioData';
 import styles from './CardDeck.module.css';

@@ -1,3 +1,4 @@
+/** カードの前後切り替えボタンと現在位置ドット（PCでは左縦配置、モバイルではカード下部に横配置） */
 import React from 'react';
 import type { DeckSectionMeta } from '../../data/portfolioData';
 import { cx } from '../../utils/classNames';

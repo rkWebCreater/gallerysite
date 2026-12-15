@@ -1,3 +1,4 @@
+/** 03 ギャラリー本体：メディア種別フィルタ、作品グリッド、ライトボックス、DEV限定編集UIを統合する */
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   formatTitleFromFilename,
@@ -97,7 +98,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   const isLightboxOpen = lightboxIndex !== null && Boolean(filteredItems[lightboxIndex]);
   const isAnyModalOpen = isLightboxOpen || devEditorState.open;
 
-  // モーダル開閉状態の親への同期とアンマウント時の確実なリセットを一元管理
+  // 親コールバックの参照変化で useEffect が再実行・誤リセットされないよう ref 経由で保持する
   const onLightboxOpenChangeRef = useRef(onLightboxOpenChange);
   onLightboxOpenChangeRef.current = onLightboxOpenChange;
 

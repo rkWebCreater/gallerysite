@@ -1,3 +1,4 @@
+/** ポートフォリオのルートコンポーネント：URLハッシュ同期・カード切り替え・モーダル開閉状態を一元管理する */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './App.module.css';
 import { AmbientBackdrop } from './components/artwork';
@@ -23,6 +24,7 @@ import utilities from './styles/utilities.module.css';
 import { cx } from './utils/classNames';
 import { prefersReducedMotion } from './utils/motion';
 
+/** URLハッシュ（#works など）を DECK_SECTIONS のインデックスへ変換する */
 function findSectionIndexByHash(hash: string): number {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
   if (!normalized) return -1;
@@ -31,6 +33,7 @@ function findSectionIndexByHash(hash: string): number {
   return DECK_SECTIONS.findIndex((s) => s.id === targetId);
 }
 
+/** 初期表示するカード位置を現在のURLハッシュから決定する（未指定・不明時は 01 表紙） */
 function getInitialSectionIndex(): number {
   if (typeof window === 'undefined') return 0;
   const idx = findSectionIndexByHash(window.location.hash);
@@ -46,6 +49,7 @@ export const App: React.FC = () => {
   const mainDeckRef = useRef<HTMLElement | null>(null);
 
   const activeSection = DECK_SECTIONS[activeIndex];
+  // モーダル表示中は背景マーキー停止とカードデッキのキーボード/ホイール操作無効化を連動させる
   const isModalOpen = selectedWork !== null || isGalleryLightboxOpen;
 
   useEffect(() => {
@@ -59,6 +63,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  /** スマホ（window）と PC（アクティブカード内部 .cardBody）の双方を先頭へ戻す */
   const scrollToTop = useCallback(() => {
     const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
     window.scrollTo({ top: 0, behavior });
@@ -145,6 +150,7 @@ export const App: React.FC = () => {
         メインカードへスキップ
       </a>
 
+      {/* デザイン上は表紙カード内にロゴを配置しつつ、SEO・支援技術向けにページ唯一の h1 を保持する */}
       <h1 className={utilities.visuallyHidden}>
         {PORTFOLIO_PROFILE.nameEn} — Portfolio
       </h1>

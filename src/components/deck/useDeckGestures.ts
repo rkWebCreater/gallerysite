@@ -1,3 +1,4 @@
+/** カードデッキのドラッグ／スワイプ・キーボード操作・横ホイール操作を統合管理するカスタムフック */
 import { useCallback, useEffect, useRef } from 'react';
 import type React from 'react';
 import type { DeckSectionMeta } from '../../data/portfolioData';
@@ -96,6 +97,7 @@ export function useDeckGestures({
   const nextSection = sections[wrapIndex(activeIndex + 1, count)];
   const prevSection = sections[wrapIndex(activeIndex - 1, count)];
 
+  // ドラッグ中は React state を更新せず ref + requestAnimationFrame で DOM を直接更新し 60fps を維持する
   const gestureRef = useRef<GestureState>({ ...INITIAL_GESTURE_STATE });
   const dragRafRef = useRef<number | null>(null);
   const pillModeRef = useRef<PillMode>('hidden');
@@ -291,6 +293,7 @@ export function useDeckGestures({
       const rawDy = e.clientY - g.downY;
       if (Math.abs(rawDx) < DRAG_LOCK_THRESHOLD && Math.abs(rawDy) < DRAG_LOCK_THRESHOLD) return;
 
+      // 横移動が縦移動を明確に上回ったときだけ横ドラッグへロックし、縦スクロールとの誤爆を防ぐ
       if (Math.abs(rawDx) > Math.abs(rawDy) * 1.15) {
         g.lockedAxis = 'x';
         // 軸ロック時点を原点にして初回の飛び跳ねをなくす

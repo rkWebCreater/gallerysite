@@ -1,3 +1,4 @@
+/** ポートフォリオ全体の静的コンテンツ定義（プロフィール・6セクション構成・制作実績・提供領域） */
 export type ArtworkVariant = 'nomad-cafe-info';
 
 export interface WorkItem {
@@ -38,6 +39,7 @@ export interface DeckSectionMeta {
 
 export type DeckSectionId = DeckSectionMeta['id'];
 
+/** クリエイタープロフィール・見出し・活動方針・SNSリンク */
 export const PORTFOLIO_PROFILE = {
   nameJa: 'RK',
   nameEn: 'RK',
@@ -71,6 +73,7 @@ export const PORTFOLIO_PROFILE = {
   ],
 };
 
+/** カードデッキに表示する 6 セクションの目次・見出し定義（並び順がそのままカード順になる） */
 export const DECK_SECTIONS: DeckSectionMeta[] = [
   {
     id: 'intro',
@@ -122,6 +125,7 @@ export const DECK_SECTIONS: DeckSectionMeta[] = [
   },
 ];
 
+/** 02 制作実績カードに掲載する代表プロジェクト一覧 */
 export const SELECTED_WORKS: WorkItem[] = [
   {
     id: 'nomad-cafe-info',
@@ -149,6 +153,7 @@ export const SELECTED_WORKS: WorkItem[] = [
   },
 ];
 
+/** 05 領域・スキルカードに掲載する提供分野グループ */
 export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: 'web',

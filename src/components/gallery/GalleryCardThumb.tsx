@@ -1,3 +1,4 @@
+/** ギャラリー一覧の1作品カード：軽量ポスターを即時表示し、マウスホバー時のみ遅延で動画プレビューを重ねる */
 import React, { useEffect, useRef, useState } from 'react';
 import type { GalleryItem } from '../../data/galleryData';
 import primitives from '../../styles/primitives.module.css';
@@ -22,6 +23,7 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({ item, onOpen
 
   const previewPoster = item.poster ?? item.thumbSrc;
   const imageDisplaySrc = item.thumbSrc ?? item.src;
+  // 一覧表示では <video> をマウントせず軽量静止画のみ描画し、ドラッグ・スクロール負荷を抑える
   const hasPosterOverlayMode = item.type === 'video' && Boolean(item.src) && Boolean(previewPoster);
 
   useEffect(() => {

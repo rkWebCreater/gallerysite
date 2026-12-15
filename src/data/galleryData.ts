@@ -1,3 +1,4 @@
+/** ギャラリー作品の自動検出・メタデータ結合・先頭固定＆ランダム並び替えロジック */
 import galleryMetaJson from '../assets/gallery/gallery-meta.json';
 
 export type GalleryMediaType = 'image' | 'video';
@@ -116,6 +117,7 @@ const pinnedOrderMap = new Map<string, number>(
   PINNED_GALLERY_FILENAMES.map((name, idx) => [name.toLowerCase(), idx])
 );
 
+/** Fisher-Yates アルゴリズムで配列のコピーを偏りなくシャッフルする（元配列は変更しない） */
 function shuffleItems<T>(list: readonly T[]): T[] {
   const result = [...list];
   for (let i = result.length - 1; i > 0; i -= 1) {

@@ -1,3 +1,4 @@
+/** カード切り替え時の「送り出し（outgoing）」と「差し込み（deal-in）」アニメーション状態を管理するフック */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../../utils/motion';
 import { wrapIndex } from './deckGeometry';
@@ -21,6 +22,7 @@ export function useDeckTransitions({ activeIndex, count }: UseDeckTransitionsOpt
 
   const animSeqRef = useRef<number>(0);
   const prevActiveRef = useRef<number>(activeIndex);
+  // スワイプ完了時の状態更新で useEffect が二重アニメーションを起こさないためのフラグ
   const internalSwipeChangeRef = useRef<boolean>(false);
 
   const triggerOutgoingCard = useCallback(
@@ -71,6 +73,7 @@ export function useDeckTransitions({ activeIndex, count }: UseDeckTransitionsOpt
       return;
     }
 
+    // 循環配列上で移動距離が短い方向（進む/戻る）へ自然にアニメーションを切り替える
     const forwardSteps = wrapIndex(activeIndex - prev, count);
     const backwardSteps = wrapIndex(prev - activeIndex, count);
     const isForward = forwardSteps <= backwardSteps;

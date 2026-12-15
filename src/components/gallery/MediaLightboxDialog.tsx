@@ -1,3 +1,4 @@
+/** ギャラリー詳細ライトボックス：画像の拡大/幅フィット表示、動画再生、前後ナビゲーションとキーボード操作を提供する */
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { GalleryItem } from '../../data/galleryData';
 import primitives from '../../styles/primitives.module.css';
@@ -167,6 +168,7 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, count, handleFit, handleZoomIn, handleZoomOut, item, mediaError, onChangeIndex]);
 
+  /** 画像クリック時は縦長画像なら幅フィット、それ以外は150%拡大へトグルする */
   const handleImageClick = () => {
     if (viewMode === 'fit') {
       if (isTallImage) {
@@ -317,6 +319,7 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
                     muted={false}
                     autoPlay={!prefersReducedMotion()}
                     preload="auto"
+                    // Safari や自動再生オフ環境でもローディング表示が残らないよう複数イベントで解除する
                     onLoadedData={() => setIsMediaLoading(false)}
                     onCanPlay={() => setIsMediaLoading(false)}
                     onPlaying={() => setIsMediaLoading(false)}

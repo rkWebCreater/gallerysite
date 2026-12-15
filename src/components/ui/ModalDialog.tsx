@@ -1,3 +1,4 @@
+/** ネイティブ <dialog> を使った共通モーダル枠：Escape/フォーカストラップと背景クリック閉じを統一する */
 import React, { useEffect, useRef } from 'react';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
@@ -25,6 +26,7 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
   children,
 }) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  // モーダル内部から背景へドラッグして離した誤操作で閉じないよう、押下開始位置を記録する
   const pointerDownOnBackdropRef = useRef(false);
 
   useEffect(() => {

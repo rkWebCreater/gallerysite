@@ -1,3 +1,4 @@
+/** カードデッキ本体：最大4枚の重なりカード描画、ドラッグ操作、送り出しオーバーレイを統括する */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { DeckSectionMeta } from '../../data/portfolioData';
 import { cx } from '../../utils/classNames';
@@ -23,6 +24,7 @@ interface OutgoingCardProps {
   children: React.ReactNode;
 }
 
+/** 切り替えた直前のカードを Web Animations API で画面外へ飛ばす一時オーバーレイ */
 const OutgoingCard: React.FC<OutgoingCardProps> = ({
   outgoing,
   section,
@@ -208,6 +210,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
                   : undefined
               }
             >
+              {/* 非アクティブカードの DOM / メディア負荷をゼロにするため、先頭カードのみ中身をマウントする */}
               {isActive && (
                 <DeckCardFrame section={section}>
                   {renderCardContent(section, true)}
