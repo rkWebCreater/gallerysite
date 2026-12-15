@@ -46,21 +46,28 @@ const GALLERY_ASSET_META = galleryMetaJson as Record<string, GalleryAssetMeta>;
  */
 export const CUSTOM_GALLERY_ITEMS: GalleryItem[] = [];
 
-// src/assets/gallery/ 配下に置かれた画像・動画ファイルを自動検出
+// src/assets/gallery/images/ および videos/ 配下の画像・動画ファイルを自動検出
 const discoveredModules = import.meta.glob<string>(
-  '../assets/gallery/*.{png,jpg,jpeg,webp,avif,gif,svg,mp4,webm,mov,m4v,PNG,JPG,JPEG,WEBP,AVIF,GIF,SVG,MP4,WEBM,MOV,M4V}',
+  [
+    '../assets/gallery/images/*.{png,jpg,jpeg,webp,avif,gif,svg,PNG,JPG,JPEG,WEBP,AVIF,GIF,SVG}',
+    '../assets/gallery/videos/*.{mp4,webm,mov,m4v,MP4,WEBM,MOV,M4V}',
+  ],
   { eager: true, import: 'default' }
 );
 
-// src/assets/gallery/ 配下の同名 .txt / .md を説明文（description）として自動検出（README.md は除外）
+// 同名 .txt / .md を説明文（description）として自動検出（README.md は除外）
 const discoveredSidecarTexts = import.meta.glob<string>(
-  '../assets/gallery/*.{txt,md,TXT,MD}',
+  [
+    '../assets/gallery/*.{txt,md,TXT,MD}',
+    '../assets/gallery/images/*.{txt,md,TXT,MD}',
+    '../assets/gallery/videos/*.{txt,md,TXT,MD}',
+  ],
   { eager: true, query: '?raw', import: 'default' }
 );
 
-// src/assets/gallery/_posters/ 配下の動画サムネイル画像を自動検出
+// src/assets/gallery/posters/ 配下の一覧用軽量サムネイル画像を自動検出
 const discoveredPosters = import.meta.glob<string>(
-  '../assets/gallery/_posters/*.{jpg,jpeg,webp,png,JPG,JPEG,WEBP,PNG}',
+  '../assets/gallery/posters/*.{jpg,jpeg,webp,png,JPG,JPEG,WEBP,PNG}',
   { eager: true, import: 'default' }
 );
 
@@ -101,8 +108,8 @@ const posterUrlMap: Record<string, string> = Object.entries(discoveredPosters).r
 
 /** 先頭に固定表示するギャラリーファイル名（記載順に1番目・2番目へ配置） */
 const PINNED_GALLERY_FILENAMES = [
-  'PV_Agency_Cafe_Marketing_Editorial_ja.mp4',
-  '画面録画_2026-12-13_133239.mp4',
+  'pv-marketing-agency-ja.mp4',
+  'short-video-editor-demo.mp4',
 ] as const;
 
 const pinnedOrderMap = new Map<string, number>(

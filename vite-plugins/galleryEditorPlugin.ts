@@ -351,10 +351,25 @@ export function galleryEditorPlugin(): Plugin {
     apply: 'serve',
     configureServer(server) {
       const galleryDir = path.resolve(server.config.root, 'src/assets/gallery');
-      const postersDir = path.join(galleryDir, '_posters');
+      const imagesDir = path.join(galleryDir, 'images');
+      const videosDir = path.join(galleryDir, 'videos');
+      const postersDir = path.join(galleryDir, 'posters');
       const metaFilePath = path.join(galleryDir, 'gallery-meta.json');
       // 連続保存時の Read-Modify-Write 競合を防ぐ直列キュー
       let metaWriteQueue: Promise<void> = Promise.resolve();
+
+      async function existsInGallery(filename: string): Promise<boolean> {
+        const candidates = [path.join(imagesDir, filename), path.join(videosDir, filename)];
+        for (const candidate of candidates) {
+          try {
+            await fsp.access(candidate);
+            return true;
+          } catch {
+            // 次の候補フォルダを確認
+          }
+        }
+        return false;
+      }
 
       server.middlewares.use('/__dev/gallery/meta', async (req, res) => {
         if (!isLocalRequest(req)) {
@@ -378,10 +393,7 @@ export function galleryEditorPlugin(): Plugin {
           }
 
           const filename = body.filename;
-          const targetAssetPath = path.join(galleryDir, filename);
-          try {
-            await fsp.access(targetAssetPath);
-          } catch {
+          if (!(await existsInGallery(filename))) {
             sendJson(res, 404, { error: `対象ファイルが見つかりません: ${filename}` });
             return;
           }
@@ -481,9 +493,11 @@ export function galleryEditorPlugin(): Plugin {
             }
           }
 
-          await fsp.mkdir(galleryDir, { recursive: true });
-          const uniqueFilename = await resolveUniqueFilename(galleryDir, targetFilename);
-          const destPath = path.join(galleryDir, uniqueFilename);
+          const targetExt = path.extname(targetFilename).toLowerCase();
+          const targetDir = VIDEO_EXTS.has(targetExt) ? videosDir : imagesDir;
+          await fsp.mkdir(targetDir, { recursive: true });
+          const uniqueFilename = await resolveUniqueFilename(targetDir, targetFilename);
+          const destPath = path.join(targetDir, uniqueFilename);
 
           await moveFileSafe(sourceToSave, destPath);
           const savedStat = await fsp.stat(destPath);

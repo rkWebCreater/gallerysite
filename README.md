@@ -72,10 +72,11 @@ git push
 ### `src/assets/gallery/`（ギャラリーの実ファイル）
 | パス | 役割 |
 | --- | --- |
-| `*.webp`, `*.png`, `*.mp4` | ギャラリーに表示される制作画像・動画ファイル |
-| `_posters/*.jpg` | ギャラリー一覧の描画・ドラッグを軽量化するための静止画サムネイル（自動生成） |
-| `gallery-meta.json` | 各作品のタイトル・カテゴリ・制作年・説明文・使用ツール（この記載順がギャラリーの表示順になります） |
-| `README.md` | ギャラリー追加手順のメモ |
+| `images/*.webp`, `*.png` | ギャラリーに表示される制作画像ファイル（Webデザイン・バナー等） |
+| `videos/*.mp4` | ギャラリーに表示される制作動画ファイル（PV・デモ動画等） |
+| `posters/*.jpg` | ギャラリー一覧の描画・ドラッグを軽量化するための静止画サムネイル（自動生成） |
+| `gallery-meta.json` | 各作品のタイトル・カテゴリ・制作年・説明文・使用ツール |
+| `README.md` | ギャラリー追加手順・命名ルールのメモ |
 
 ### `src/styles/`（サイト共通のスタイル設計）
 `!important` を一切使わず、CSS Cascade Layers（`@layer tokens, base, primitives, components, utilities;`）で優先度を管理しています。
