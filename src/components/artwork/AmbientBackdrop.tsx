@@ -29,9 +29,14 @@ const MarqueePhraseGroup: React.FC = () => (
   </span>
 );
 
-export const AmbientBackdrop: React.FC = () => {
+interface AmbientBackdropProps {
+  /** モーダル／動画再生中など背面のGPU負荷を抑えたいときにマーキーを一時停止 */
+  paused?: boolean;
+}
+
+export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({ paused = false }) => {
   return (
-    <div className={styles.backdrop} aria-hidden="true">
+    <div className={cx(styles.backdrop, paused && styles.paused)} aria-hidden="true">
       {/* 極薄のドット方眼 */}
       <div className={styles.dotGrid} />
 

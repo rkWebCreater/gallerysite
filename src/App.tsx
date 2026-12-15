@@ -46,6 +46,7 @@ export const App: React.FC = () => {
   const mainDeckRef = useRef<HTMLElement | null>(null);
 
   const activeSection = DECK_SECTIONS[activeIndex];
+  const isModalOpen = selectedWork !== null || isGalleryLightboxOpen;
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -138,7 +139,7 @@ export const App: React.FC = () => {
 
   return (
     <div className={styles.pageShell}>
-      <AmbientBackdrop />
+      <AmbientBackdrop paused={isModalOpen} />
 
       <a href="#main-deck" className={cx(utilities.skipLink, utilities.visuallyHidden)}>
         メインカードへスキップ
@@ -161,7 +162,7 @@ export const App: React.FC = () => {
             activeIndex={activeIndex}
             onNavigate={handleNavigate}
             renderCardContent={renderCardContent}
-            isModalOpen={selectedWork !== null || isGalleryLightboxOpen}
+            isModalOpen={isModalOpen}
           />
         </main>
       </div>

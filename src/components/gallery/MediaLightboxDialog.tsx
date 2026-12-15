@@ -307,8 +307,6 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
                     playsInline
                     autoPlay={!prefersReducedMotion()}
                     preload="auto"
-                    width={1280}
-                    height={720}
                     onLoadedData={() => setIsMediaLoading(false)}
                     onCanPlay={() => setIsMediaLoading(false)}
                     onError={() => {

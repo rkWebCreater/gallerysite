@@ -4,6 +4,12 @@
     transition: inline-size 200ms ease-out;
   }
 
+  /* 動画再生時のGPU負荷を抑えつつ映像が見やすくなるよう、ライトボックス背景はブラーなし暗幕に */
+  .lightbox::backdrop {
+    background: rgb(var(--backdrop-rgb) / 0.62);
+    backdrop-filter: none;
+  }
+
   .lightboxExpanded {
     inline-size: calc(100vw - 1.5rem);
     max-block-size: calc(100dvh - 1.5rem);

@@ -103,6 +103,10 @@
     animation: backdropMarquee 56s linear infinite;
   }
 
+  .paused .marqueeTrack {
+    animation-play-state: paused;
+  }
+
   .marqueeGroup {
     display: inline-flex;
     align-items: baseline;
