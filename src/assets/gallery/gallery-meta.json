@@ -29,11 +29,11 @@
     "category": "Web App / Demo Video",
     "description": "タイプ相性チェッカー「poketype-checker」の操作・動作デモ動画。"
   },
-  "web-optus-sp.webp": {
+  "optus.webp": {
     "title": "Optusのサイトデザイン",
     "category": "Web Design",
     "year": "2024",
-    "description": "オーストラリアの通信会社Optusのサイトデザインをしてみました。\n通信のアンテナの要素を取り入れつつ配色はロゴやボタンの色そのままに会社のHPとして落とし込む形で制作。",
+    "description": "現行のOptusのWebサイトはWordPressのテンプレートのような標準的な作りだったため、より魅力的なトップページを目指してリデザインに挑戦しました。\n\n制作にあたり、まずは目に優しい色合いであるOptusのメインカラーとベースカラーを整理しました。そのうえで、ユーザーが普段どのようにOptusのサービスを活用しているか、またどうすればストレスなく閲覧できるかをリサーチし、スマートフォンでの利用シーンを前提としたUI/UXを設計しています。\n\n最終的なトップページは、ヘッダー・ファーストビュー・個人/ビジネス向け（For worker）・法人向け（About enterprise）・お問い合わせ（Contact us）・ビジネスインサイト（Business insights）・フッターで構成しコーポレートサイトデザインを落とし込み制作しました。",
     "tools": [
       "Figma"
     ]

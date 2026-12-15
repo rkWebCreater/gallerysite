@@ -123,6 +123,8 @@
   /* 動画は最初から高さを確定させ、メタデータ読込時のレイアウトシフトと再描画を防ぐ */
   .stageVideo {
     block-size: 58dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .stageExpanded {
@@ -191,8 +193,6 @@
 
   /* 動画を独立したGPUコンポジタレイヤーへ分離し、60fps描画を安定させる */
   .mediaVideo {
-    block-size: 100%;
-    max-block-size: 100%;
     transform: translateZ(0);
     backface-visibility: hidden;
     will-change: transform;

@@ -73,6 +73,7 @@ interface UseDeckGesturesOptions {
     flyDirection: -1 | 1,
     nextIndex: number
   ) => void;
+  deckWrapperRef: React.RefObject<HTMLDivElement | null>;
   deckStackRef: React.RefObject<HTMLDivElement | null>;
   cardRefs: React.RefObject<Map<string, HTMLElement>>;
   dragPillRef: React.RefObject<HTMLDivElement | null>;
@@ -86,6 +87,7 @@ export function useDeckGestures({
   onNavigate,
   onDragStart,
   onSwipeCommit,
+  deckWrapperRef,
   deckStackRef,
   cardRefs,
   dragPillRef,
@@ -386,21 +388,32 @@ export function useDeckGestures({
     finishGesture(e, true);
   };
 
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (isModalOpen || count <= 1) return;
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.35) return;
-    if (Math.abs(e.deltaX) < 30) return;
+  // 縦スクロールをメインスレッドでブロックしないよう passive: true のネイティブリスナーで横ホイールのみ検知
+  useEffect(() => {
+    const wrapper = deckWrapperRef.current;
+    if (!wrapper) return;
 
-    const now = Date.now();
-    if (now - wheelCooldownRef.current < WHEEL_COOLDOWN_MS) return;
-    wheelCooldownRef.current = now;
+    const handleWheel = (e: WheelEvent) => {
+      if (isModalOpen || count <= 1) return;
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.35) return;
+      if (Math.abs(e.deltaX) < 30) return;
 
-    if (e.deltaX > 0) {
-      onNavigate(wrapIndex(activeIndex + 1, count));
-    } else {
-      onNavigate(wrapIndex(activeIndex - 1, count));
-    }
-  };
+      const now = Date.now();
+      if (now - wheelCooldownRef.current < WHEEL_COOLDOWN_MS) return;
+      wheelCooldownRef.current = now;
+
+      if (e.deltaX > 0) {
+        onNavigate(wrapIndex(activeIndex + 1, count));
+      } else {
+        onNavigate(wrapIndex(activeIndex - 1, count));
+      }
+    };
+
+    wrapper.addEventListener('wheel', handleWheel, { passive: true });
+    return () => {
+      wrapper.removeEventListener('wheel', handleWheel);
+    };
+  }, [activeIndex, count, deckWrapperRef, isModalOpen, onNavigate]);
 
   return {
     handlePointerDown,
@@ -408,6 +421,5 @@ export function useDeckGestures({
     handlePointerUp: (e: React.PointerEvent<HTMLElement>) => finishGesture(e, false),
     handlePointerCancel: (e: React.PointerEvent<HTMLElement>) => finishGesture(e, true),
     handleLostPointerCapture,
-    handleWheel,
   };
 }

@@ -100,6 +100,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
   isModalOpen,
 }) => {
   const count = sections.length;
+  const deckWrapperRef = useRef<HTMLDivElement | null>(null);
   const deckStackRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const dragPillRef = useRef<HTMLDivElement | null>(null);
@@ -128,7 +129,6 @@ export const CardDeck: React.FC<CardDeckProps> = ({
     handlePointerUp,
     handlePointerCancel,
     handleLostPointerCapture,
-    handleWheel,
   } = useDeckGestures({
     sections,
     activeIndex,
@@ -137,6 +137,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
     onNavigate,
     onDragStart: clearDealIn,
     onSwipeCommit: triggerSwipeOutgoing,
+    deckWrapperRef,
     deckStackRef,
     cardRefs,
     dragPillRef,
@@ -153,7 +154,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
     }));
 
   return (
-    <div className={styles.deckWrapper} onWheel={handleWheel}>
+    <div ref={deckWrapperRef} className={styles.deckWrapper}>
       <div ref={deckStackRef} className={styles.deckStack}>
         {/* ドラッグ中の方向表示（カードスタック中央基準・ref経由で直接更新） */}
         <div ref={dragPillRef} className={styles.dragPill} aria-hidden="true" />

@@ -30,8 +30,6 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const playRafRef = useRef<number | null>(null);
-  const hasAutoPlayedRef = useRef(false);
   const [mediaError, setMediaError] = useState(false);
   const [isMediaLoading, setIsMediaLoading] = useState(false);
   const [viewMode, setViewMode] = useState<ImageViewMode>('fit');
@@ -43,42 +41,9 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
   const count = items.length;
   const isVideoItem = item?.type === 'video';
 
-  const cancelScheduledPlay = useCallback(() => {
-    if (playRafRef.current !== null) {
-      window.cancelAnimationFrame(playRafRef.current);
-      playRafRef.current = null;
-    }
-  }, []);
-
-  /**
-   * ダイアログ表示直後のレイアウト計算とデコード開始が衝突しないよう、
-   * 次フレームで安全に再生を開始する
-   */
-  const scheduleAutoPlay = useCallback(() => {
-    if (hasAutoPlayedRef.current || prefersReducedMotion()) return;
-    hasAutoPlayedRef.current = true;
-    cancelScheduledPlay();
-    playRafRef.current = window.requestAnimationFrame(() => {
-      playRafRef.current = null;
-      const video = videoRef.current;
-      if (!video || !video.paused) return;
-      video.play().catch(() => {
-        // ブラウザの自動再生ポリシーで拒否された場合はユーザー操作に委ねる
-      });
-    });
-  }, [cancelScheduledPlay]);
-
-  useEffect(() => {
-    return () => {
-      cancelScheduledPlay();
-    };
-  }, [cancelScheduledPlay]);
-
   // 作品切り替え時にズーム倍率・スクロール位置・読み込み状態を確実にリセット
   // 既にキャッシュ済みの画像/動画は即時読み込み完了扱いにし、スピナー残留を防ぐ
   useEffect(() => {
-    cancelScheduledPlay();
-    hasAutoPlayedRef.current = false;
     setMediaError(false);
     setViewMode('fit');
     setZoomScale(1);
@@ -102,15 +67,17 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
       }
     } else if (item.type === 'video') {
       const video = videoRef.current;
-      if (video && video.readyState >= 3) {
-        setIsMediaLoading(false);
-        scheduleAutoPlay();
-        return;
+      if (video) {
+        video.muted = false;
+        if (video.readyState >= 2) {
+          setIsMediaLoading(false);
+          return;
+        }
       }
     }
 
     setIsMediaLoading(true);
-  }, [item?.src, item?.type, activeIndex, cancelScheduledPlay, scheduleAutoPlay]);
+  }, [item?.src, item?.type, activeIndex]);
 
   // モーダルを閉じたら画面拡張状態もリセット
   useEffect(() => {
@@ -347,14 +314,13 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
                     poster={item.poster}
                     controls
                     playsInline
+                    muted={false}
+                    autoPlay={!prefersReducedMotion()}
                     preload="auto"
-                    onCanPlay={() => {
-                      setIsMediaLoading(false);
-                      scheduleAutoPlay();
-                    }}
+                    onLoadedData={() => setIsMediaLoading(false)}
+                    onCanPlay={() => setIsMediaLoading(false)}
                     onPlaying={() => setIsMediaLoading(false)}
                     onError={() => {
-                      cancelScheduledPlay();
                       setMediaError(true);
                       setIsMediaLoading(false);
                     }}
