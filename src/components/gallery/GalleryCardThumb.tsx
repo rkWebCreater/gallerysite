@@ -45,11 +45,19 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({ item, onOpen
 
   const stopPreview = () => {
     cancelHoverTimer();
+    const video = videoRef.current;
+    if (video) {
+      if (!video.paused) {
+        video.pause();
+      }
+      // オーバーレイ動画はクリック直後にライトボックス側とデコーダが競合しないよう即座に解放する
+      if (hasPosterOverlayMode) {
+        video.removeAttribute('src');
+        video.load();
+      }
+    }
     setIsHoverPreviewing(false);
     setIsVideoReady(false);
-    if (videoRef.current && !videoRef.current.paused) {
-      videoRef.current.pause();
-    }
   };
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
