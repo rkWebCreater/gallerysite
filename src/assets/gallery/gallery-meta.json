@@ -76,5 +76,25 @@
     "category": "Video / Motion",
     "year": "2026",
     "description": "日本語版と同時に作成することが可能。\nWith a focus on balancing the elegance of a cosmetics banner and the fast pacing needed to keep viewers watching a social media ad until the end, I designed all seven cuts using distinct layouts and transitions.\n\nFirst View: Slow-motion live-action footage (with peripheral blur and gradients) paired with kinetic typography in a delicate, thin serif font.\n\nEmpathy to Solution: A scene transition moving from highlighting skin concerns to the message, \"No more hiding.\"\n\nFeature & Ingredient Visualization: Intuitive communication of product strengths using bottle diagrams and infographics.\n\nBefore & After: Contrasting visuals highlighting the shift from \"5 steps / 10 minutes\" to \"1 bottle / 30 seconds.\"\n\nReviews & CTA: A seamless flow leading from customer testimonials directly to clicking the introductory offer."
+  },
+  "PV_Anker_100W_CM_ja.mp4": {
+    "title": "Anker 充電器のPV",
+    "category": "Video / Motion",
+    "year": "2026",
+    "description": "普段愛用している『Anker Prime Wall Charger (100W, 3 ports, GaN)』をスマホ1台（4K動画4カット＋写真1枚）で撮影し、縦型プロモーションCM（9:16 / 60fps）に仕上げた動画です。\n「特別な撮影機材がなくても、構成・色調補正・テンポ・キネティックタイポグラフィとSE同期でここまで印象が変わる」ことをテーマに制作しました。\n\n■ 見どころ・編集ポイント\n・タイトルカット：純黒×シアンのタイトルと立体合成\n・製品クローズアップ：4K実写の明るさ・色味を整え、スロー＆キネティック・シアーで質感を強調\n ・3ポート紹介：指の動きに同期して USB-A / USB-C 1 / USB-C 2 が順番に点灯するUI演出\n・コンセント＆2本同時接続の高速カット割りと『100W MAX』瞬間反転演出\n・急速充電＆ロックアップ：実写の急速充電表示＋パワーゲージHUDから正式商品名へ着地\n\n■ 制作環境\n・撮影：スマートフォン（4K手持ち撮影）\n・背景切り抜き・色調補正・モーション生成：Python（Pillow / NumPy / FFmpeg）\n・タイムライン・SE／BGM編集：自作の縦動画編集アプリ『VertiCut』\n・仕様：1080×1920（9:16）/ 60fps / 日本語・英語 2言語対応\n\n※本動画は手持ちの愛用品を使用して制作した非公式の自主制作サンプル（Spec Ad）です。Anker 公式のプロモーションではありません。\n動画制作のご相談・他のポートフォリオ作品はプロフィールのリンクよりご覧いただけます。",
+    "tools": [
+      "自作編集アプリ",
+      "Antigravity"
+    ]
+  },
+  "PV_Anker_100W_CM_en.mp4": {
+    "title": "Anker 充電器のPV english ver.",
+    "category": "Video / Motion",
+    "year": "2026",
+    "description": "日本語版と同時に制作可能。\n\n普段愛用している『Anker Prime Wall Charger (100W, 3 ports, GaN)』をスマホ1台（4K動画4カット＋写真1枚）で撮影し、縦型プロモーションCM（9:16 / 60fps）に仕上げた動画です。\n「特別な撮影機材がなくても、構成・色調補正・テンポ・キネティックタイポグラフィとSE同期でここまで印象が変わる」ことをテーマに制作しました。\n\n■ 見どころ・編集ポイント\n・タイトルカット：純黒×シアンのタイトルと立体合成\n・製品クローズアップ：4K実写の明るさ・色味を整え、スロー＆キネティック・シアーで質感を強調\n ・3ポート紹介：指の動きに同期して USB-A / USB-C 1 / USB-C 2 が順番に点灯するUI演出\n・コンセント＆2本同時接続の高速カット割りと『100W MAX』瞬間反転演出\n・急速充電＆ロックアップ：実写の急速充電表示＋パワーゲージHUDから正式商品名へ着地\n\n■ 制作環境\n・撮影：スマートフォン（4K手持ち撮影）\n・背景切り抜き・色調補正・モーション生成：Python（Pillow / NumPy / FFmpeg）\n・タイムライン・SE／BGM編集：自作の縦動画編集アプリ『VertiCut』\n・仕様：1080×1920（9:16）/ 60fps / 日本語・英語 2言語対応\n\n※本動画は手持ちの愛用品を使用して制作した非公式の自主制作サンプル（Spec Ad）です。Anker 公式のプロモーションではありません。\n動画制作のご相談・他のポートフォリオ作品はプロフィールのリンクよりご覧いただけます。",
+    "tools": [
+      "自作編集アプリ",
+      "Antigravity"
+    ]
   }
 }
