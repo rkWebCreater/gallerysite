@@ -169,6 +169,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             <GalleryCardThumb
               key={item.id}
               item={item}
+              isLightboxOpen={isLightboxOpen}
               onOpen={() => setLightboxIndex(idx)}
             />
           ))}

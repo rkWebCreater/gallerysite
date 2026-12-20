@@ -10,11 +10,17 @@ import styles from './MediaGallery.module.css';
 interface GalleryCardThumbProps {
   item: GalleryItem;
   onOpen: () => void;
+  /** ライトボックス表示中は一覧側 <video> のマウントを止め、同一URLのキャッシュ競合を防ぐ */
+  isLightboxOpen?: boolean;
 }
 
 const HOVER_PREVIEW_DELAY_MS = 280;
 
-export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({ item, onOpen }) => {
+export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
+  item,
+  onOpen,
+  isLightboxOpen = false,
+}) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hoverTimerRef = useRef<number | null>(null);
   const [mediaError, setMediaError] = useState(false);
@@ -52,15 +58,28 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({ item, onOpen
       if (!video.paused) {
         video.pause();
       }
-      // オーバーレイ動画はクリック直後にライトボックス側とデコーダが競合しないよう即座に解放する
-      if (hasPosterOverlayMode) {
-        video.removeAttribute('src');
-        video.load();
-      }
+      // ライトボックス側と同一URLのデコーダ・通信キャッシュが競合しないよう即座に解放する
+      video.removeAttribute('src');
+      video.load();
     }
     setIsHoverPreviewing(false);
     setIsVideoReady(false);
   };
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    cancelHoverTimer();
+    const video = videoRef.current;
+    if (video) {
+      if (!video.paused) {
+        video.pause();
+      }
+      video.removeAttribute('src');
+      video.load();
+    }
+    setIsHoverPreviewing(false);
+    setIsVideoReady(false);
+  }, [isLightboxOpen]);
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
     // タッチ端末のタップ発火による無駄な動画デコードを防ぎ、マウスホバー時のみ再生する
@@ -116,7 +135,7 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({ item, onOpen
                   height={420}
                   onError={() => setMediaError(true)}
                 />
-                {isHoverPreviewing && (
+                {isHoverPreviewing && !isLightboxOpen && (
                   <video
                     ref={videoRef}
                     className={cx(
@@ -141,18 +160,27 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({ item, onOpen
                 )}
               </>
             ) : item.type === 'video' ? (
-              <video
-                ref={videoRef}
-                className={styles.media}
-                src={item.src}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                width={640}
-                height={420}
-                onError={() => setMediaError(true)}
-              />
+              !isLightboxOpen ? (
+                <video
+                  ref={videoRef}
+                  className={styles.media}
+                  src={item.src}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  width={640}
+                  height={420}
+                  onError={() => setMediaError(true)}
+                />
+              ) : (
+                <span className={cx(primitives.stripedPlaceholder, styles.slotPlaceholder)} aria-hidden="true">
+                  <GalleryPlaceholderIcon type={item.type} className={styles.slotIcon} />
+                  <span className={styles.slotBadge} lang="en">
+                    PLAYING
+                  </span>
+                </span>
+              )
             ) : (
               <img
                 className={styles.media}
