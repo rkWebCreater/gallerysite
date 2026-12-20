@@ -34,27 +34,31 @@
 
   .serviceNum {
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--weight-bold);
     color: var(--accent-blue);
     font-variant-numeric: tabular-nums;
   }
 
   .serviceTitleEn {
-    font-family: var(--font-serif-en);
+    font-family: var(--font-serif-ja);
     font-size: 1.08rem;
-    font-weight: 600;
+    font-weight: var(--weight-bold);
     line-height: 1.15;
+    font-feature-settings: 'palt' 1;
   }
 
   .serviceTitleJa {
     font-size: 0.7rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.05em;
     color: var(--ink-muted);
     margin-block-start: 0.08rem;
   }
 
   .serviceDesc {
     font-size: 0.76rem;
-    line-height: 1.5;
+    font-weight: var(--weight-regular);
+    line-height: 1.6;
     color: var(--ink-secondary);
   }
 

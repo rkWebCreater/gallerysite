@@ -154,7 +154,7 @@ export const CoverPlateArtwork: React.FC = () => {
             textAnchor="middle"
             fill="var(--surface-subtle)"
             fontSize="30"
-            fontFamily="Cormorant Garamond, Georgia, serif"
+            fontFamily="var(--font-serif-ja)"
             letterSpacing="3"
           >
             RK
@@ -191,7 +191,7 @@ export const CoverPlateArtwork: React.FC = () => {
             y="56"
             fill="var(--ink-secondary)"
             fontSize="9.5"
-            fontFamily="Inter, sans-serif"
+            fontFamily="var(--font-serif-ja)"
             letterSpacing="2.2"
           >
             RK — WEB / DESIGN / VIDEO
@@ -201,7 +201,7 @@ export const CoverPlateArtwork: React.FC = () => {
             y="374"
             fill="var(--ink-secondary)"
             fontSize="9"
-            fontFamily="Inter, sans-serif"
+            fontFamily="var(--font-serif-ja)"
             letterSpacing="1.8"
           >
             CREATIVE ARCHIVE
@@ -211,7 +211,7 @@ export const CoverPlateArtwork: React.FC = () => {
             y="374"
             fill="var(--ink-primary)"
             fontSize="10"
-            fontFamily="Cormorant Garamond, Georgia, serif"
+            fontFamily="var(--font-serif-ja)"
             fontStyle="italic"
           >
             2026

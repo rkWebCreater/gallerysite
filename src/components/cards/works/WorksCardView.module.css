@@ -71,7 +71,8 @@
   }
 
   .workNum {
-    font-weight: 600;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.08em;
     color: var(--accent-blue);
   }
 
@@ -80,23 +81,26 @@
   }
 
   .workTitle {
-    font-family: var(--font-serif-en);
+    font-family: var(--font-serif-ja);
     font-size: clamp(1.35rem, 1.1rem + 0.85vw, 1.8rem);
-    font-weight: 600;
+    font-weight: var(--weight-bold);
     line-height: 1.15;
+    letter-spacing: 0.01em;
+    font-feature-settings: 'palt' 1;
     color: var(--ink-primary);
   }
 
   .workSubtitle {
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--weight-semibold);
     line-height: 1.45;
     color: var(--ink-primary);
   }
 
   .workSummary {
     font-size: 0.8rem;
-    line-height: 1.62;
+    font-weight: var(--weight-regular);
+    line-height: 1.72;
     color: var(--ink-secondary);
   }
 

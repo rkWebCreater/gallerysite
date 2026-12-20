@@ -8,7 +8,8 @@
     align-items: center;
     gap: 0.45rem;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.03em;
     text-decoration: none;
   }
 
@@ -82,27 +83,33 @@
   }
 
   .sectionTitleEn {
-    font-family: var(--font-serif-en);
+    font-family: var(--font-serif-ja);
     font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem);
-    line-height: 1.1;
-    letter-spacing: -0.005em;
+    font-weight: var(--weight-bold);
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+    font-feature-settings: 'palt' 1;
   }
 
   .sectionTitleJa {
     font-size: 0.8125rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.06em;
     color: var(--ink-muted);
   }
 
   .sectionCaption {
     font-size: 0.8125rem;
+    font-weight: var(--weight-regular);
+    line-height: 1.7;
     color: var(--ink-secondary);
     max-inline-size: 38ch;
   }
 
   .subEyebrow {
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.16em;
     color: var(--ink-muted);
   }
 

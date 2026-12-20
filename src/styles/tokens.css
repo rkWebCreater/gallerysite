@@ -26,9 +26,12 @@
   --media-stripe-light: #f2f7fe;
   --media-stripe-dark: #e4eefb;
 
-  --font-sans: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
-  --font-serif-en: 'Cormorant Garamond', 'Georgia', serif;
   --font-serif-ja: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
 
   --radius-card: 1.375rem;
   --radius-inner: 0.875rem;

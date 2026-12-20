@@ -176,7 +176,7 @@
   }
 
   .cardChromeIndex {
-    font-weight: 600;
+    font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
     color: var(--ink-primary);
   }
@@ -186,7 +186,8 @@
   }
 
   .cardChromeKicker {
-    letter-spacing: 0.13em;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.15em;
     font-size: 0.6875rem;
     color: var(--ink-muted);
   }
@@ -201,8 +202,9 @@
     border: 1px solid rgb(147 197 253 / 0.35);
     background: linear-gradient(135deg, var(--ink-primary-hover) 0%, var(--ink-primary) 100%);
     color: #ffffff;
-    font-family: var(--font-serif-en);
+    font-family: var(--font-serif-ja);
     font-size: 0.8125rem;
+    font-weight: var(--weight-extrabold);
     line-height: 1;
     letter-spacing: 0.06em;
     box-shadow:
@@ -254,7 +256,8 @@
     align-items: center;
     gap: 0.4rem;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.02em;
     color: var(--ink-primary);
   }
 

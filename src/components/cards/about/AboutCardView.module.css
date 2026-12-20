@@ -30,8 +30,9 @@
     border-radius: 50%;
     background: var(--ink-primary);
     color: #ffffff;
-    font-family: var(--font-serif-en);
+    font-family: var(--font-serif-ja);
     font-size: 1.25rem;
+    font-weight: var(--weight-extrabold);
     letter-spacing: 0.05em;
   }
 
@@ -45,7 +46,7 @@
   .aboutCaptionName {
     font-family: var(--font-serif-ja);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--weight-bold);
   }
 
   .aboutCaptionRole {
@@ -58,7 +59,8 @@
     flex-direction: column;
     gap: 0.8rem;
     font-size: 0.875rem;
-    line-height: 1.8;
+    font-weight: var(--weight-regular);
+    line-height: 1.88;
     color: var(--ink-secondary);
     max-inline-size: 58ch;
   }
@@ -92,14 +94,15 @@
 
   .principlesLabel {
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.08em;
     color: var(--ink-primary);
   }
 
   .principlesText {
     font-size: 0.8125rem;
-    line-height: 1.65;
+    font-weight: var(--weight-regular);
+    line-height: 1.72;
     color: var(--ink-secondary);
   }
 

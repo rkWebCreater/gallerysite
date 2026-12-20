@@ -39,7 +39,8 @@
 
   .introRole {
     font-size: 0.8125rem;
-    letter-spacing: 0.08em;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.12em;
     color: var(--ink-muted);
   }
 
@@ -50,16 +51,17 @@
   }
 
   .introNameEn {
-    font-family: var(--font-serif-en);
-    font-size: clamp(2rem, 1.25rem + 2.4vw, 3.15rem);
-    font-weight: 500;
+    font-family: var(--font-serif-ja);
+    font-size: clamp(2.35rem, 1.45rem + 2.5vw, 3.5rem);
+    font-weight: var(--weight-extrabold);
     line-height: 1.05;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.03em;
   }
 
   .introNameJa {
     font-family: var(--font-serif-ja);
     font-size: 1rem;
+    font-weight: var(--weight-medium);
     letter-spacing: 0.18em;
     color: var(--ink-secondary);
   }
@@ -67,7 +69,10 @@
   .introHeadline {
     font-family: var(--font-serif-ja);
     font-size: 1rem;
-    line-height: 1.65;
+    font-weight: var(--weight-semibold);
+    line-height: 1.72;
+    letter-spacing: 0.02em;
+    font-feature-settings: 'palt' 1;
     color: var(--ink-primary);
     max-inline-size: 36ch;
     word-break: auto-phrase;
@@ -75,7 +80,8 @@
 
   .introLead {
     font-size: 0.875rem;
-    line-height: 1.72;
+    font-weight: var(--weight-regular);
+    line-height: 1.82;
     color: var(--ink-secondary);
     max-inline-size: 46ch;
   }

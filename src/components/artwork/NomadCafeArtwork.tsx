@@ -62,7 +62,7 @@ export const NomadCafeArtwork: React.FC = () => {
         y="60"
         fill="var(--ink-secondary)"
         fontSize="8.5"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-serif-ja)"
         letterSpacing="0.8"
       >
         nomad-cafe-info
@@ -74,7 +74,7 @@ export const NomadCafeArtwork: React.FC = () => {
         y="112"
         fill="var(--ink-primary)"
         fontSize="21"
-        fontFamily="Cormorant Garamond, Georgia, serif"
+        fontFamily="var(--font-serif-ja)"
         fontWeight="600"
         letterSpacing="0.6"
       >
@@ -85,7 +85,7 @@ export const NomadCafeArtwork: React.FC = () => {
         y="129"
         fill="var(--ink-secondary)"
         fontSize="8.5"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-serif-ja)"
         letterSpacing="1.4"
       >
         WORK-FRIENDLY CAFE DIRECTORY
@@ -106,7 +106,7 @@ export const NomadCafeArtwork: React.FC = () => {
         y="161"
         fill="var(--surface-subtle)"
         fontSize="8.5"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-serif-ja)"
         fontWeight="500"
       >
         Fast Wi-Fi
@@ -131,7 +131,7 @@ export const NomadCafeArtwork: React.FC = () => {
         y="161"
         fill="var(--ink-primary)"
         fontSize="8.5"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-serif-ja)"
         fontWeight="500"
       >
         Power OK
@@ -195,7 +195,7 @@ export const NomadCafeArtwork: React.FC = () => {
         textAnchor="middle"
         fill="var(--ink-secondary)"
         fontSize="8"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-serif-ja)"
         letterSpacing="2"
       >
         QUIET WORKSPACE

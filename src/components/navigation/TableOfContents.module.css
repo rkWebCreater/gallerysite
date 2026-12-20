@@ -22,8 +22,8 @@
 
   .eyebrow {
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.16em;
     color: var(--ink-primary);
   }
 
@@ -88,12 +88,17 @@
 
   .isActive .num {
     color: var(--accent-blue);
-    font-weight: 600;
+    font-weight: var(--weight-bold);
+  }
+
+  .isActive .labelDesktop,
+  .isActive .labelMobile {
+    font-weight: var(--weight-bold);
   }
 
   .labelDesktop {
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--weight-regular);
     line-height: 1.3;
   }
 
@@ -161,7 +166,7 @@
     .labelMobile {
       display: inline;
       font-size: 0.75rem;
-      font-weight: 500;
+      font-weight: var(--weight-medium);
     }
 
     .list {

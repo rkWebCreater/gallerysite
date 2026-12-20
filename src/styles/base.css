@@ -3,7 +3,7 @@
 }
 
 html {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif-ja);
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   overflow-x: clip;
@@ -14,7 +14,9 @@ html {
 body {
   margin: 0;
   min-block-size: 100dvh;
-  line-height: 1.65;
+  font-weight: var(--weight-regular);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
   text-align: start;
   overflow-x: clip;
   background:
@@ -36,7 +38,8 @@ p {
 
 :where(h1, h2, h3) {
   margin: 0;
-  font-weight: 500;
+  font-weight: var(--weight-bold);
+  font-feature-settings: 'palt' 1;
   text-wrap: balance;
 }
 

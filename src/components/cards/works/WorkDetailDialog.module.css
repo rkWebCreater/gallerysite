@@ -7,7 +7,7 @@
   }
 
   .num {
-    font-weight: 600;
+    font-weight: var(--weight-bold);
     color: var(--accent-blue);
   }
 
@@ -31,9 +31,11 @@
   }
 
   .title {
-    font-family: var(--font-serif-en);
+    font-family: var(--font-serif-ja);
     font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+    font-weight: var(--weight-bold);
     line-height: 1.15;
+    font-feature-settings: 'palt' 1;
   }
 
   .subtitle {
@@ -52,6 +54,7 @@
 
   .specs dt {
     font-size: 0.6875rem;
+    font-weight: var(--weight-semibold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -70,7 +73,7 @@
 
   .story h3 {
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--weight-bold);
     letter-spacing: 0.05em;
     color: var(--ink-primary);
     margin-block-end: 0.2rem;
@@ -78,7 +81,8 @@
 
   .story p {
     font-size: 0.875rem;
-    line-height: 1.75;
+    font-weight: var(--weight-regular);
+    line-height: 1.8;
     color: var(--ink-secondary);
   }
 

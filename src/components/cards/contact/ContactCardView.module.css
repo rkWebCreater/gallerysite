@@ -16,13 +16,17 @@
   .contactTitle {
     font-family: var(--font-serif-ja);
     font-size: clamp(1.15rem, 0.95rem + 0.85vw, 1.58rem);
-    line-height: 1.58;
+    font-weight: var(--weight-bold);
+    line-height: 1.6;
+    font-feature-settings: 'palt' 1;
     max-inline-size: 38ch;
     word-break: auto-phrase;
   }
 
   .contactDesc {
     font-size: 0.875rem;
+    font-weight: var(--weight-regular);
+    line-height: 1.8;
     color: var(--ink-secondary);
     max-inline-size: 56ch;
   }
@@ -62,7 +66,7 @@
 
   .socialName {
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--weight-semibold);
     color: var(--ink-primary);
   }
 

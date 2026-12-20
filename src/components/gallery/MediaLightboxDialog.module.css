@@ -271,12 +271,14 @@
 
   .title {
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: var(--weight-bold);
+    font-feature-settings: 'palt' 1;
   }
 
   .desc {
     font-size: 0.8125rem;
-    line-height: 1.65;
+    font-weight: var(--weight-regular);
+    line-height: 1.78;
     color: var(--ink-secondary);
     white-space: pre-line;
   }
