@@ -21,17 +21,21 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
   onOpen,
   isLightboxOpen = false,
 }) => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const hoverTimerRef = useRef<number | null>(null);
-  const [mediaError, setMediaError] = useState(false);
-  const [isHoverPreviewing, setIsHoverPreviewing] = useState(false);
-  const [isVideoReady, setIsVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);// <video> のマウントを維持しつつ src を切り替えることで、ライトボックス側と同一URLのデコーダ・通信キャッシュが競合しないようにする
+  const hoverTimerRef = useRef<number | null>(null); // マウスホバー時の動画プレビュー開始を遅延させるタイマーID
+  const [mediaError, setMediaError] = useState(false);// <video> または <img> の読み込みエラーを検知し、プレースホルダー表示に切り替える
+  const [isHoverPreviewing, setIsHoverPreviewing] = useState(false);// マウスホバー時に動画プレビューを重ねて再生中かどうか
+  const [isVideoReady, setIsVideoReady] = useState(false);// <video> の再生準備が整い、フェードイン表示できる状態かどうか
 
-  const previewPoster = item.poster ?? item.thumbSrc;
+  // 動画プレビュー用の軽量ポスター画像。未指定の場合はサムネイルを代用する
+  const previewPoster = item.poster ?? item.thumbSrc; 
+  // サムネイルが未指定の場合は動画の先頭フレームを代用する
   const imageDisplaySrc = item.thumbSrc ?? item.src;
+
   // 一覧表示では <video> をマウントせず軽量静止画のみ描画し、ドラッグ・スクロール負荷を抑える
   const hasPosterOverlayMode = item.type === 'video' && Boolean(item.src) && Boolean(previewPoster);
 
+  // サムネイルや動画URLが切り替わった場合は、動画プレビュー状態をリセットする
   useEffect(() => {
     setMediaError(false);
     setIsHoverPreviewing(false);
@@ -51,6 +55,7 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
     };
   }, []);
 
+  // マウスホバーが離れた場合は動画プレビューを停止する
   const stopPreview = () => {
     cancelHoverTimer();
     const video = videoRef.current;
