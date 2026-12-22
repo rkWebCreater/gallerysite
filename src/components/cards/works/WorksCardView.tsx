@@ -57,14 +57,6 @@ export const WorksCardView: React.FC<WorksCardViewProps> = ({ onOpenWork }) => {
                 <p className={styles.workSubtitle}>{work.subtitle}</p>
                 <p className={styles.workSummary}>{work.summary}</p>
 
-                <ul className={primitives.tagList} role="list">
-                  {work.deliverables.map((tag) => (
-                    <li key={tag} className={primitives.tagChip} lang="en">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
                 <div className={styles.workActions}>
                   {work.url && (
                     <a
