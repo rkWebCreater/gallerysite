@@ -94,7 +94,7 @@ export const DECK_SECTIONS: DeckSectionMeta[] = [
   {
     id: 'gallery',
     index: '03',
-    labelJa: 'ギャラリー',
+    labelJa: '作品集',
     shortJa: '作品集',
     labelEn: 'Design & Video',
     kicker: 'VISUAL & MOTION ARCHIVE',
