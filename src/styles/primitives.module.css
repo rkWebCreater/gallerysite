@@ -2,11 +2,11 @@
   /* 共通ボタン */
   .button {
     min-block-size: 2.5rem;
-    padding: 0.5rem 1.1rem;
+    padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: var(--space-2);
     font-size: 0.8125rem;
     font-weight: var(--weight-semibold);
     letter-spacing: 0.03em;
@@ -46,7 +46,7 @@
   .tagList {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: var(--space-2);
   }
 
   .tagChip {
@@ -63,7 +63,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--space-6);
   }
 
   .sectionHeading {
@@ -71,15 +71,15 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding-block-end: 0.85rem;
+    gap: var(--space-3) var(--space-6);
+    padding-block-end: var(--space-4);
     border-block-end: 1px solid var(--border-hairline);
   }
 
   .sectionTitle {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: var(--space-1);
   }
 
   .sectionTitleEn {

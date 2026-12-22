@@ -162,8 +162,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.05rem clamp(1.25rem, 3vw, 2.25rem);
+    gap: var(--space-4);
+    padding: var(--space-4) clamp(var(--space-5), 3vw, var(--space-8));
     border-block-end: 1px solid var(--border-hairline);
     user-select: none;
   }
@@ -171,7 +171,7 @@
   .cardChromeMeta {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-2);
     font-size: 0.75rem;
   }
 
@@ -235,7 +235,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: clamp(1.35rem, 3vw, 2.25rem);
+    padding: clamp(var(--space-5), 3vw, var(--space-8));
   }
 
   .deckControls {

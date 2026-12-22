@@ -21,12 +21,12 @@ export const GalleryCardView: React.FC<GalleryCardViewProps> = ({
               Design &amp; Video Gallery
             </span>
             <span className={primitives.sectionTitleJa}>
-              これまでに制作したデザイン画像・動画アーカイブ
+              これまでに制作したデザイン・動画
             </span>
           </h2>
         </div>
         <p className={primitives.sectionCaption}>
-          これまでの制作物から厳選したデザイン画像・動画を紹介しています。クリックで拡大表示・再生できます。
+          クリックで拡大表示・再生できます。
         </p>
       </div>
 

@@ -3,14 +3,14 @@
     flex: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.28fr) minmax(14rem, 0.92fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(var(--space-6), 3vw, var(--space-8));
     align-items: center;
   }
 
   .introCopy {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: var(--space-4);
   }
 
   .introVisual {
@@ -21,7 +21,7 @@
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: var(--space-2);
     padding: 0.28rem 0.7rem;
     border-radius: var(--radius-pill);
     background: var(--surface-subtle);
@@ -47,7 +47,7 @@
   .introName {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: var(--space-1);
   }
 
   .introNameEn {
@@ -89,8 +89,8 @@
   .introActions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
-    padding-block-start: 0.4rem;
+    gap: var(--space-3);
+    padding-block-start: var(--space-2);
   }
 
   @media (max-width: 720px) {

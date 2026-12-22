@@ -2,7 +2,7 @@
   .mediaGallery {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-4);
   }
 
   .toolbar {
@@ -10,14 +10,14 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.65rem 1rem;
+    gap: var(--space-3) var(--space-4);
   }
 
   .filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem;
+    gap: var(--space-2);
   }
 
   .filterBtn {
@@ -68,7 +68,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
+    gap: var(--space-3);
   }
 
   .devEditBtn {
@@ -104,7 +104,7 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem;
+    gap: var(--space-4);
   }
 
   .card {
@@ -112,8 +112,8 @@
     contain: layout style paint;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.55rem;
+    gap: var(--space-2);
+    padding: var(--space-2);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-inner);
     background: var(--surface-subtle);
@@ -220,8 +220,8 @@
   .meta {
     display: flex;
     flex-direction: column;
-    gap: 0.12rem;
-    padding-inline: 0.15rem;
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
   }
 
   .category {
