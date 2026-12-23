@@ -66,7 +66,7 @@ const discoveredSidecarTexts = import.meta.glob<string>(
   { eager: true, query: '?raw', import: 'default' }
 );
 
-// src/assets/gallery/posters/ 配下の一覧用軽量サムネイル画像を自動検出
+// src/assets/gallery/posters/ 配下の動画用サムネイル画像を自動検出
 const discoveredPosters = import.meta.glob<string>(
   '../assets/gallery/posters/*.{jpg,jpeg,webp,png,JPG,JPEG,WEBP,PNG}',
   { eager: true, import: 'default' }
@@ -135,7 +135,7 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
     const meta = GALLERY_ASSET_META[filename] ?? GALLERY_ASSET_META[baseName];
     const description = meta?.description?.trim() || sidecarDescriptions[baseName.toLowerCase()];
 
-    const matchedThumb = posterUrlMap[baseName.toLowerCase()];
+    const matchedPoster = isVideo ? posterUrlMap[baseName.toLowerCase()] : undefined;
 
     return {
       id: `auto-gallery-${index}-${path}`,
@@ -146,8 +146,8 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
       description,
       tools: meta?.tools && meta.tools.length > 0 ? meta.tools : undefined,
       alt: meta?.alt?.trim() || undefined,
-      poster: isVideo ? matchedThumb : undefined,
-      thumbSrc: matchedThumb,
+      poster: matchedPoster,
+      thumbSrc: matchedPoster,
       assetFilename: filename,
       src: url,
     };

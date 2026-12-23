@@ -434,14 +434,16 @@ export const DevGalleryEditorDialog: React.FC<DevGalleryEditorDialogProps> = ({
           <div className={styles.assetSelectorRow}>
             <div className={styles.previewThumb}>
               {selectedItem.src &&
-                (selectedItem.poster || selectedItem.thumbSrc ? (
-                  <img
-                    src={selectedItem.poster ?? selectedItem.thumbSrc}
-                    alt=""
-                    decoding="async"
-                  />
-                ) : selectedItem.type === 'video' ? (
-                  <video src={selectedItem.src} muted playsInline preload="metadata" />
+                (selectedItem.type === 'video' ? (
+                  selectedItem.poster || selectedItem.thumbSrc ? (
+                    <img
+                      src={selectedItem.poster ?? selectedItem.thumbSrc}
+                      alt=""
+                      decoding="async"
+                    />
+                  ) : (
+                    <video src={selectedItem.src} muted playsInline preload="metadata" />
+                  )
                 ) : (
                   <img src={selectedItem.src} alt="" decoding="async" />
                 ))}

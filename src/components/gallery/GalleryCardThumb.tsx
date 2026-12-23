@@ -21,16 +21,16 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
   onOpen,
   isLightboxOpen = false,
 }) => {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);// <video> のマウントを維持しつつ src を切り替えることで、ライトボックス側と同一URLのデコーダ・通信キャッシュが競合しないようにする
   const hoverTimerRef = useRef<number | null>(null); // マウスホバー時の動画プレビュー開始を遅延させるタイマーID
   const [mediaError, setMediaError] = useState(false);// <video> または <img> の読み込みエラーを検知し、プレースホルダー表示に切り替える
   const [isHoverPreviewing, setIsHoverPreviewing] = useState(false);// マウスホバー時に動画プレビューを重ねて再生中かどうか
   const [isVideoReady, setIsVideoReady] = useState(false);// <video> の再生準備が整い、フェードイン表示できる状態かどうか
+  const [isTallImage, setIsTallImage] = useState(false);
 
   // 動画プレビュー用の軽量ポスター画像。未指定の場合はサムネイルを代用する
-  const previewPoster = item.poster ?? item.thumbSrc; 
-  // サムネイルが未指定の場合は動画の先頭フレームを代用する
-  const imageDisplaySrc = item.thumbSrc ?? item.src;
+  const previewPoster = item.poster ?? item.thumbSrc;
 
   // 一覧表示では <video> をマウントせず軽量静止画のみ描画し、ドラッグ・スクロール負荷を抑える
   const hasPosterOverlayMode = item.type === 'video' && Boolean(item.src) && Boolean(previewPoster);
@@ -40,7 +40,13 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
     setMediaError(false);
     setIsHoverPreviewing(false);
     setIsVideoReady(false);
-  }, [item.src, item.thumbSrc]);
+    const img = imgRef.current;
+    if (item.type === 'image' && img && img.complete && img.naturalWidth > 0) {
+      setIsTallImage(img.naturalHeight > img.naturalWidth * 1.4);
+    } else {
+      setIsTallImage(false);
+    }
+  }, [item.src, item.type, item.poster, item.thumbSrc]);
 
   const cancelHoverTimer = () => {
     if (hoverTimerRef.current !== null) {
@@ -188,14 +194,19 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
               )
             ) : (
               <img
-                className={styles.media}
-                src={imageDisplaySrc}
+                ref={imgRef}
+                className={cx(styles.media, isTallImage && styles.mediaTop)}
+                src={item.src}
                 alt={item.alt || item.title}
                 loading="eager"
                 decoding="async"
                 draggable={false}
                 width={640}
                 height={420}
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  setIsTallImage(img.naturalHeight > img.naturalWidth * 1.4);
+                }}
                 onError={() => setMediaError(true)}
               />
             )

@@ -22,9 +22,8 @@ const ALLOWED_MEDIA_EXTS = new Set([
   ...VIDEO_EXTS,
 ]);
 
-// 2MB超のPNG/JPGはWebPへ軽量化、150KB超の画像は一覧用軽量サムネイルも自動生成
+// 2MB超のPNG/JPGはWebPへ軽量化
 const IMAGE_OPTIMIZE_MIN_BYTES = 2 * 1024 * 1024;
-const IMAGE_THUMB_MIN_BYTES = 150 * 1024;
 const MAX_UPLOAD_BYTES = 200 * 1024 * 1024; // 200MB上限（誤アップロードやディスク枯渇防止）
 const LOCAL_HOST_RE = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 
@@ -219,31 +218,70 @@ async function moveFileSafe(src: string, dest: string): Promise<void> {
   }
 }
 
-async function extractImageThumb(imagePath: string, thumbPath: string): Promise<boolean> {
+interface PosterCacheEntry {
+  size: number;
+  mtimeMs: number;
+}
+
+type PosterCache = Record<string, PosterCacheEntry>;
+
+interface SyncLogger {
+  info: (msg: string) => void;
+  warn: (msg: string) => void;
+}
+
+const recentlyUploadedVideos = new Map<string, number>();
+let ffmpegAvailableCache: boolean | null = null;
+
+function normalizePathKey(filePath: string): string {
+  return path.resolve(filePath).toLowerCase();
+}
+
+function getPosterCachePath(root: string): string {
+  return path.resolve(root, 'node_modules/.cache/gallery-video-posters.json');
+}
+
+async function isFfmpegAvailable(): Promise<boolean> {
+  if (ffmpegAvailableCache !== null) {
+    return ffmpegAvailableCache;
+  }
   try {
-    await execFileAsync(
-      'ffmpeg',
-      [
-        '-y',
-        '-i',
-        imagePath,
-        '-vf',
-        "scale='min(640,iw)':-2,crop=iw:'min(ih,480)':0:0",
-        '-q:v',
-        '4',
-        thumbPath,
-      ],
-      { windowsHide: true, timeout: 30_000 }
-    );
-    const stat = await fsp.stat(thumbPath);
-    return stat.size > 0;
+    await execFileAsync('ffmpeg', ['-version'], { windowsHide: true, timeout: 5_000 });
+    ffmpegAvailableCache = true;
   } catch {
-    await fsp.unlink(thumbPath).catch(() => {});
-    return false;
+    ffmpegAvailableCache = false;
+  }
+  return ffmpegAvailableCache;
+}
+
+async function readPosterCache(cachePath: string): Promise<PosterCache> {
+  try {
+    const raw = await fsp.readFile(cachePath, 'utf8');
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as PosterCache;
+    }
+  } catch {
+    // キャッシュ未作成や破損時は空オブジェクトとして扱う
+  }
+  return {};
+}
+
+async function writePosterCache(cachePath: string, cache: PosterCache): Promise<void> {
+  try {
+    await fsp.mkdir(path.dirname(cachePath), { recursive: true });
+    await writeFileAtomic(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
+  } catch {
+    // 読み取り専用環境などではキャッシュ保存をスキップ
   }
 }
 
 async function extractVideoPoster(videoPath: string, posterPath: string): Promise<boolean> {
+  const tempPosterPath = path.join(
+    os.tmpdir(),
+    `gallery-poster-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`
+  );
+
   const run = async (seekSeconds: string) => {
     await execFileAsync(
       'ffmpeg',
@@ -259,27 +297,120 @@ async function extractVideoPoster(videoPath: string, posterPath: string): Promis
         "scale='min(960,iw)':-2",
         '-q:v',
         '4',
-        posterPath,
+        tempPosterPath,
       ],
       { windowsHide: true, timeout: 30_000 }
     );
   };
 
   try {
-    await run('0.5');
-    const stat = await fsp.stat(posterPath);
-    if (stat.size > 0) return true;
+    let extracted = false;
+    try {
+      await run('0.5');
+      const stat = await fsp.stat(tempPosterPath);
+      extracted = stat.size > 0;
+    } catch {
+      // 0.5秒未満の短い動画は先頭フレームで再試行
+    }
+
+    if (!extracted) {
+      await run('0');
+      const stat = await fsp.stat(tempPosterPath);
+      extracted = stat.size > 0;
+    }
+
+    if (!extracted) {
+      return false;
+    }
+
+    await fsp.mkdir(path.dirname(posterPath), { recursive: true });
+    await moveFileSafe(tempPosterPath, posterPath);
+    return true;
   } catch {
-    // 0.5秒未満の短い動画は先頭フレームで再試行
+    return false;
+  } finally {
+    await fsp.unlink(tempPosterPath).catch(() => {});
+  }
+}
+
+async function syncAllVideoPosters(root: string, logger?: SyncLogger): Promise<void> {
+  const galleryDir = path.resolve(root, 'src/assets/gallery');
+  const videosDir = path.join(galleryDir, 'videos');
+  const postersDir = path.join(galleryDir, 'posters');
+  const cachePath = getPosterCachePath(root);
+
+  let entries: fs.Dirent[];
+  try {
+    entries = await fsp.readdir(videosDir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+
+  const videoFiles = entries
+    .filter((entry) => entry.isFile() && VIDEO_EXTS.has(path.extname(entry.name).toLowerCase()))
+    .map((entry) => entry.name);
+
+  const cache = await readPosterCache(cachePath);
+  const activeStems = new Set<string>();
+  const nextCache: PosterCache = {};
+  let warnedMissingFfmpeg = false;
+  const isCi = Boolean(process.env.CI);
+
+  for (const filename of videoFiles) {
+    const ext = path.extname(filename);
+    const stem = filename.slice(0, filename.length - ext.length);
+    activeStems.add(stem.toLowerCase());
+
+    const videoPath = path.join(videosDir, filename);
+    const posterPath = path.join(postersDir, `${stem}.jpg`);
+
+    const videoStat = await fsp.stat(videoPath).catch(() => null);
+    if (!videoStat || videoStat.size === 0) continue;
+
+    const posterStat = await fsp.stat(posterPath).catch(() => null);
+    const cached = cache[filename];
+
+    const needsRegen =
+      !posterStat ||
+      posterStat.size === 0 ||
+      (!isCi && Boolean(cached) && (cached.size !== videoStat.size || cached.mtimeMs !== videoStat.mtimeMs)) ||
+      (!isCi && !cached && Boolean(posterStat) && videoStat.mtimeMs > posterStat.mtimeMs + 1000);
+
+    if (needsRegen) {
+      if (!(await isFfmpegAvailable())) {
+        if (!warnedMissingFfmpeg) {
+          logger?.warn('[gallery-poster] ffmpeg が見つからないためポスター自動更新をスキップしました');
+          warnedMissingFfmpeg = true;
+        }
+        continue;
+      }
+
+      const ok = await extractVideoPoster(videoPath, posterPath);
+      if (ok) {
+        nextCache[filename] = { size: videoStat.size, mtimeMs: videoStat.mtimeMs };
+        logger?.info(`[gallery-poster] Updated posters/${stem}.jpg`);
+      }
+    } else {
+      nextCache[filename] = { size: videoStat.size, mtimeMs: videoStat.mtimeMs };
+    }
   }
 
   try {
-    await run('0');
-    const stat = await fsp.stat(posterPath);
-    return stat.size > 0;
+    const posterEntries = await fsp.readdir(postersDir, { withFileTypes: true });
+    for (const entry of posterEntries) {
+      if (!entry.isFile() || path.extname(entry.name).toLowerCase() !== '.jpg') continue;
+      const stem = entry.name.slice(0, entry.name.length - 4);
+      if (!activeStems.has(stem.toLowerCase())) {
+        await fsp.unlink(path.join(postersDir, entry.name)).catch(() => {});
+        logger?.info(`[gallery-poster] Removed orphaned posters/${entry.name}`);
+      }
+    }
   } catch {
-    await fsp.unlink(posterPath).catch(() => {});
-    return false;
+    // posters ディレクトリ未作成時は無視
+  }
+
+  if (!isCi) {
+    await writePosterCache(cachePath, nextCache);
   }
 }
 
@@ -343,6 +474,165 @@ async function optimizeImageWithFfmpeg(inputPath: string, outputPath: string): P
     await fsp.unlink(outputPath).catch(() => {});
     return false;
   }
+}
+
+export function videoPosterSyncPlugin(): Plugin {
+  let root = process.cwd();
+  let logger: SyncLogger | undefined;
+  let initialSyncDone = false;
+
+  return {
+    name: 'gallery-video-poster-sync',
+    configResolved(config) {
+      root = config.root;
+      logger = config.logger;
+    },
+    async buildStart() {
+      if (initialSyncDone) return;
+      initialSyncDone = true;
+      await syncAllVideoPosters(root, logger);
+    },
+    configureServer(server) {
+      const galleryDir = path.resolve(server.config.root, 'src/assets/gallery');
+      const videosDir = path.join(galleryDir, 'videos');
+      const postersDir = path.join(galleryDir, 'posters');
+      const cachePath = getPosterCachePath(server.config.root);
+      const normalizedVideosDir = normalizePathKey(videosDir);
+
+      const debounceTimers = new Map<string, NodeJS.Timeout>();
+      let taskQueue: Promise<void> = Promise.resolve();
+      let warnedMissingFfmpeg = false;
+
+      server.watcher.add(videosDir);
+
+      const enqueue = (task: () => Promise<void>) => {
+        const next = taskQueue.then(task);
+        taskQueue = next.catch(() => {});
+        return next;
+      };
+
+      const isDirectVideoFile = (filePath: string): boolean => {
+        if (normalizePathKey(path.dirname(filePath)) !== normalizedVideosDir) {
+          return false;
+        }
+        return VIDEO_EXTS.has(path.extname(filePath).toLowerCase());
+      };
+
+      const handleVideoAddOrChange = (filePath: string) => {
+        if (!isDirectVideoFile(filePath)) return;
+
+        const key = normalizePathKey(filePath);
+        const uploadedAt = recentlyUploadedVideos.get(key);
+        if (uploadedAt !== undefined && Date.now() - uploadedAt < 3_000) {
+          recentlyUploadedVideos.delete(key);
+          return;
+        }
+
+        const existingTimer = debounceTimers.get(key);
+        if (existingTimer) {
+          clearTimeout(existingTimer);
+        }
+
+        const timer = setTimeout(() => {
+          debounceTimers.delete(key);
+          void enqueue(async () => {
+            const filename = path.basename(filePath);
+            const ext = path.extname(filename);
+            const stem = filename.slice(0, filename.length - ext.length);
+            const posterPath = path.join(postersDir, `${stem}.jpg`);
+
+            const videoStat = await fsp.stat(filePath).catch(() => null);
+            if (!videoStat || videoStat.size === 0) return;
+
+            if (!(await isFfmpegAvailable())) {
+              if (!warnedMissingFfmpeg) {
+                server.config.logger.warn(
+                  '[gallery-poster] ffmpeg が見つからないためポスター自動更新をスキップしました'
+                );
+                warnedMissingFfmpeg = true;
+              }
+              return;
+            }
+
+            const ok = await extractVideoPoster(filePath, posterPath);
+            if (!ok) return;
+
+            const cache = await readPosterCache(cachePath);
+            cache[filename] = { size: videoStat.size, mtimeMs: videoStat.mtimeMs };
+            await writePosterCache(cachePath, cache);
+
+            server.config.logger.info(`[gallery-poster] Updated posters/${stem}.jpg`);
+            server.ws.send({ type: 'full-reload' });
+          });
+        }, 400);
+
+        debounceTimers.set(key, timer);
+      };
+
+      const handleVideoUnlink = (filePath: string) => {
+        if (!isDirectVideoFile(filePath)) return;
+
+        const key = normalizePathKey(filePath);
+        const existingTimer = debounceTimers.get(key);
+        if (existingTimer) {
+          clearTimeout(existingTimer);
+          debounceTimers.delete(key);
+        }
+
+        void enqueue(async () => {
+          const filename = path.basename(filePath);
+          const ext = path.extname(filename);
+          const stem = filename.slice(0, filename.length - ext.length);
+          const lowerStem = stem.toLowerCase();
+
+          let hasSiblingWithSameStem = false;
+          try {
+            const entries = await fsp.readdir(videosDir, { withFileTypes: true });
+            hasSiblingWithSameStem = entries.some((entry) => {
+              if (!entry.isFile()) return false;
+              const entryExt = path.extname(entry.name);
+              if (!VIDEO_EXTS.has(entryExt.toLowerCase())) return false;
+              const entryStem = entry.name.slice(0, entry.name.length - entryExt.length);
+              return entryStem.toLowerCase() === lowerStem;
+            });
+          } catch {
+            // videos ディレクトリ削除時などは後続でポスター削除
+          }
+
+          const cache = await readPosterCache(cachePath);
+          if (filename in cache) {
+            delete cache[filename];
+            await writePosterCache(cachePath, cache);
+          }
+
+          if (!hasSiblingWithSameStem) {
+            const posterPath = path.join(postersDir, `${stem}.jpg`);
+            try {
+              await fsp.unlink(posterPath);
+              server.config.logger.info(`[gallery-poster] Removed posters/${stem}.jpg`);
+              server.ws.send({ type: 'full-reload' });
+            } catch (err) {
+              const code = (err as NodeJS.ErrnoException | undefined)?.code;
+              if (code !== 'ENOENT') {
+                server.config.logger.warn(`[gallery-poster] Failed to remove posters/${stem}.jpg`);
+              }
+            }
+          }
+        });
+      };
+
+      server.watcher.on('add', handleVideoAddOrChange);
+      server.watcher.on('change', handleVideoAddOrChange);
+      server.watcher.on('unlink', handleVideoUnlink);
+
+      server.httpServer?.once('close', () => {
+        for (const timer of debounceTimers.values()) {
+          clearTimeout(timer);
+        }
+        debounceTimers.clear();
+      });
+    },
+  };
 }
 
 export function galleryEditorPlugin(): Plugin {
@@ -499,22 +789,25 @@ export function galleryEditorPlugin(): Plugin {
           const uniqueFilename = await resolveUniqueFilename(targetDir, targetFilename);
           const destPath = path.join(targetDir, uniqueFilename);
 
+          const finalExt = path.extname(uniqueFilename).toLowerCase();
+          if (VIDEO_EXTS.has(finalExt)) {
+            recentlyUploadedVideos.set(normalizePathKey(destPath), Date.now());
+          }
+
           await moveFileSafe(sourceToSave, destPath);
           const savedStat = await fsp.stat(destPath);
 
-          // 動画や大容量画像は一覧のドラッグ軽量化・即時表示のためサムネイル画像も自動生成
-          const finalExt = path.extname(uniqueFilename).toLowerCase();
+          // 動画のみ一覧のドラッグ軽量化・即時表示のためサムネイル画像を自動生成（画像は元ファイルをそのまま使用）
           const finalStem = uniqueFilename.slice(0, uniqueFilename.length - finalExt.length);
           if (VIDEO_EXTS.has(finalExt)) {
             await fsp.mkdir(postersDir, { recursive: true });
-            await extractVideoPoster(destPath, path.join(postersDir, `${finalStem}.jpg`));
-          } else if (
-            finalExt !== '.svg' &&
-            finalExt !== '.gif' &&
-            savedStat.size >= IMAGE_THUMB_MIN_BYTES
-          ) {
-            await fsp.mkdir(postersDir, { recursive: true });
-            await extractImageThumb(destPath, path.join(postersDir, `${finalStem}.jpg`));
+            const ok = await extractVideoPoster(destPath, path.join(postersDir, `${finalStem}.jpg`));
+            if (ok) {
+              const cachePath = getPosterCachePath(server.config.root);
+              const cache = await readPosterCache(cachePath);
+              cache[uniqueFilename] = { size: savedStat.size, mtimeMs: savedStat.mtimeMs };
+              await writePosterCache(cachePath, cache);
+            }
           }
 
           sendJson(res, 200, {

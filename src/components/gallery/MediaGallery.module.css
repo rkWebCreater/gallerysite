@@ -179,6 +179,10 @@
     transition: scale 260ms ease-out;
   }
 
+  .mediaTop {
+    object-position: center top;
+  }
+
   .videoOverlay {
     position: absolute;
     inset: 0;
