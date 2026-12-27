@@ -1,0 +1,79 @@
+{
+  "speaker": "玄野武宏",
+  "style": "ノーマル",
+  "style_id": 11,
+  "lines": [
+    {
+      "id": "line_01",
+      "start": 0.15,
+      "duration": 2.549,
+      "end": 2.699,
+      "max_end": 3.08,
+      "fits": true,
+      "speedScale": 1.1,
+      "text": "充電器を2個持ち歩くの、もうやめない？",
+      "kana": "ジュウデンキ'オ/ニ'コ/モチアル'ク/ノ'、モ'オ/ヤメ'ナイ？",
+      "path": "c:\\Users\\r-ohb\\Desktop\\portfolio\\output\\anker_narration\\lines\\line_01.wav"
+    },
+    {
+      "id": "line_02",
+      "start": 3.2,
+      "duration": 2.219,
+      "end": 5.419,
+      "max_end": 6.03,
+      "fits": true,
+      "speedScale": 1.1,
+      "text": "手のひらサイズで、最大100ワット。",
+      "kana": "テノヒラサ'イズデ、サイダイ'/ヒャクワ'ット",
+      "path": "c:\\Users\\r-ohb\\Desktop\\portfolio\\output\\anker_narration\\lines\\line_02.wav"
+    },
+    {
+      "id": "line_03",
+      "start": 6.15,
+      "duration": 3.061,
+      "end": 9.211,
+      "max_end": 10.53,
+      "fits": true,
+      "speedScale": 1.1,
+      "text": "3ポート搭載で、ピーシーもスマホも同時充電。",
+      "kana": "サンポオトト'オサイデ、ピ'イ/スィ'イモ/スマホモ'/ドオジジュ'ウデン",
+      "path": "c:\\Users\\r-ohb\\Desktop\\portfolio\\output\\anker_narration\\lines\\line_03.wav"
+    },
+    {
+      "id": "line_04",
+      "start": 10.65,
+      "duration": 2.699,
+      "end": 13.349,
+      "max_end": 14.58,
+      "fits": true,
+      "speedScale": 1.1,
+      "text": "コンセントに挿すだけ。カバンも一気に軽くなる。",
+      "kana": "コ'ンセントニ/サ'スダケ、カバンモ'/イ'ッキニ/カルク'ナル",
+      "path": "c:\\Users\\r-ohb\\Desktop\\portfolio\\output\\anker_narration\\lines\\line_04.wav"
+    },
+    {
+      "id": "line_05",
+      "start": 14.7,
+      "duration": 1.6,
+      "end": 16.3,
+      "max_end": 17.33,
+      "fits": true,
+      "speedScale": 1.1,
+      "text": "しかも急速充電対応。",
+      "kana": "_シカ'モ/キュウソク'/ジュウデンタ'イオオ",
+      "path": "c:\\Users\\r-ohb\\Desktop\\portfolio\\output\\anker_narration\\lines\\line_05.wav"
+    },
+    {
+      "id": "line_06",
+      "start": 17.45,
+      "duration": 1.963,
+      "end": 19.413,
+      "max_end": 20.15,
+      "fits": true,
+      "speedScale": 1.1,
+      "text": "アンカー、プライム100ワット。",
+      "kana": "ア'ンカア、プ'ライム/ヒャクワ'ット",
+      "path": "c:\\Users\\r-ohb\\Desktop\\portfolio\\output\\anker_narration\\lines\\line_06.wav"
+    }
+  ]
+}
