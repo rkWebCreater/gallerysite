@@ -109,8 +109,9 @@ const posterUrlMap: Record<string, string> = Object.entries(discoveredPosters).r
 
 /** 先頭に固定表示するギャラリーファイル名（記載順に1番目・2番目へ配置） */
 const PINNED_GALLERY_FILENAMES = [
+  'PV_Anker_100W_CM_ja.mp4',
+  'web-onigiri.webp',
   'pv-marketing-agency-ja.mp4',
-  'short-video-editor-demo.mp4',
 ] as const;
 
 const pinnedOrderMap = new Map<string, number>(
