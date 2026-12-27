@@ -3,6 +3,12 @@ import galleryMetaJson from '../assets/gallery/gallery-meta.json';
 
 export type GalleryMediaType = 'image' | 'video';
 
+export interface GalleryMediaVariant {
+  id: string;
+  label: string;
+  src: string;
+}
+
 export interface GalleryItem {
   id: string;
   type: GalleryMediaType;
@@ -27,6 +33,8 @@ export interface GalleryItem {
   assetFilename?: string;
   /** テンプレートプレビュー枠かどうか（実ファイル追加時に自動で非表示になります） */
   isTemplateSlot?: boolean;
+  /** 動画の別バージョン切り替え候補（例：ナレーションあり / なし） */
+  variants?: GalleryMediaVariant[];
 }
 
 export interface GalleryAssetMeta {
@@ -72,6 +80,13 @@ const discoveredPosters = import.meta.glob<string>(
   { eager: true, import: 'default' }
 );
 
+// src/assets/gallery/variants/ 配下の動画バリアント（ナレーション有無など）を自動検出
+// videos/ 直下とは分離し、一覧の重複カード化と不要なポスター自動生成を防ぐ
+const discoveredVariants = import.meta.glob<string>(
+  '../assets/gallery/variants/*.{mp4,webm,mov,m4v,MP4,WEBM,MOV,M4V}',
+  { eager: true, import: 'default' }
+);
+
 const VIDEO_EXT_REGEX = /\.(mp4|webm|mov|m4v)(\?.*)?$/i;
 
 function getFilename(filePath: string): string {
@@ -107,6 +122,33 @@ const posterUrlMap: Record<string, string> = Object.entries(discoveredPosters).r
   return acc;
 }, {});
 
+const variantUrlMap: Record<string, string> = Object.entries(discoveredVariants).reduce<
+  Record<string, string>
+>((acc, [path, url]) => {
+  acc[getFilename(path).toLowerCase()] = url;
+  return acc;
+}, {});
+
+/** 動画バリアント（ナレーションあり / なし等）の切り替え定義 */
+const VIDEO_VARIANT_CONFIG: Record<
+  string,
+  {
+    primaryLabel: string;
+    alternates: Array<{ id: string; label: string; filename: string }>;
+  }
+> = {
+  'pv_anker_100w_cm_ja.mp4': {
+    primaryLabel: 'ナレーションあり',
+    alternates: [
+      {
+        id: 'narration-off',
+        label: 'ナレーションなし',
+        filename: 'PV_Anker_100W_CM_ja_no_narration.mp4',
+      },
+    ],
+  },
+};
+
 /** 先頭に固定表示するギャラリーファイル名（記載順に1番目・2番目へ配置） */
 const PINNED_GALLERY_FILENAMES = [
   'PV_Anker_100W_CM_ja.mp4',
@@ -138,6 +180,26 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
 
     const matchedPoster = isVideo ? posterUrlMap[baseName.toLowerCase()] : undefined;
 
+    let variants: GalleryMediaVariant[] | undefined;
+    if (isVideo) {
+      const cfg = VIDEO_VARIANT_CONFIG[filename.toLowerCase()];
+      if (cfg) {
+        const resolvedAlternates: GalleryMediaVariant[] = cfg.alternates
+          .map((alt) => {
+            const altSrc = variantUrlMap[alt.filename.toLowerCase()];
+            return altSrc ? { id: alt.id, label: alt.label, src: altSrc } : null;
+          })
+          .filter((v): v is GalleryMediaVariant => v !== null);
+
+        if (resolvedAlternates.length > 0) {
+          variants = [
+            { id: 'default', label: cfg.primaryLabel, src: url },
+            ...resolvedAlternates,
+          ];
+        }
+      }
+    }
+
     return {
       id: `auto-gallery-${index}-${path}`,
       type: isVideo ? 'video' : 'image',
@@ -151,6 +213,7 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
       thumbSrc: matchedPoster,
       assetFilename: filename,
       src: url,
+      variants,
     };
   }
 );

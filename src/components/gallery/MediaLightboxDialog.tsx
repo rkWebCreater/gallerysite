@@ -37,10 +37,24 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [isTallImage, setIsTallImage] = useState<boolean>(false);
+  const [activeVariantId, setActiveVariantId] = useState<string | null>(null);
+  const pendingVariantSwitchRef = useRef<{ time: number; shouldPlay: boolean } | null>(null);
 
   const item = activeIndex !== null ? items[activeIndex] ?? null : null;
   const count = items.length;
   const isVideoItem = item?.type === 'video';
+  const videoVariants =
+    isVideoItem && item?.variants && item.variants.length > 1 ? item.variants : null;
+  const activeVariant = videoVariants
+    ? videoVariants.find((v) => v.id === activeVariantId) ?? videoVariants[0]
+    : null;
+  const effectiveSrc = activeVariant?.src ?? item?.src;
+
+  // 別作品へ切り替えたときのみバリアント選択と待機中のシーク状態をリセット
+  useEffect(() => {
+    setActiveVariantId(null);
+    pendingVariantSwitchRef.current = null;
+  }, [activeIndex]);
 
   // 作品切り替え時にズーム倍率・スクロール位置・読み込み状態を確実にリセット
   // 既にキャッシュ済みの画像/動画は即時読み込み完了扱いにし、スピナー残留を防ぐ
@@ -54,19 +68,19 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
       stageRef.current.scrollLeft = 0;
     }
 
-    if (!item?.src) {
+    if (!effectiveSrc) {
       setIsMediaLoading(false);
       return;
     }
 
-    if (item.type === 'image') {
+    if (item?.type === 'image') {
       const img = imgRef.current;
       if (img && img.complete && img.naturalWidth > 0) {
         setIsTallImage(img.naturalHeight > img.naturalWidth * 1.4);
         setIsMediaLoading(false);
         return;
       }
-    } else if (item.type === 'video') {
+    } else if (item?.type === 'video') {
       const video = videoRef.current;
       if (video) {
         video.muted = false;
@@ -78,7 +92,7 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
     }
 
     setIsMediaLoading(true);
-  }, [item?.src, item?.type, activeIndex]);
+  }, [effectiveSrc, item?.type, activeIndex]);
 
   // モーダルを閉じたら画面拡張状態もリセット
   useEffect(() => {
@@ -182,7 +196,20 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
     }
   };
 
-  const showPlaceholder = !item?.src || mediaError;
+  const handleSelectVariant = useCallback(
+    (variantId: string) => {
+      if (!videoVariants || activeVariant?.id === variantId) return;
+      const video = videoRef.current;
+      pendingVariantSwitchRef.current = {
+        time: video ? video.currentTime || 0 : 0,
+        shouldPlay: video ? !video.paused : !prefersReducedMotion(),
+      };
+      setActiveVariantId(variantId);
+    },
+    [activeVariant?.id, videoVariants]
+  );
+
+  const showPlaceholder = !effectiveSrc || mediaError;
   const isImageScrollable = item?.type === 'image' && !showPlaceholder && viewMode !== 'fit';
   const canZoomIn = zoomScale < ZOOM_STEPS[ZOOM_STEPS.length - 1];
   const canZoomOut = zoomScale > 1 || viewMode !== 'fit';
@@ -224,8 +251,31 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
     >
       {item && activeIndex !== null && (
         <>
-          {!showPlaceholder && item.src && (
-            <div className={styles.viewerToolbar} role="toolbar" aria-label="表示サイズ調整">
+          {!showPlaceholder && effectiveSrc && (
+            <div
+              className={styles.viewerToolbar}
+              role="toolbar"
+              aria-label={item.type === 'video' ? '動画表示・音声切り替え' : '表示サイズ調整'}
+            >
+              {videoVariants && (
+                <div className={styles.viewerGroup} role="group" aria-label="音声バージョン切り替え">
+                  {videoVariants.map((variant) => {
+                    const isCurrent = activeVariant?.id === variant.id;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        className={cx(styles.viewerBtn, isCurrent && styles.viewerBtnActive)}
+                        aria-pressed={isCurrent}
+                        onClick={() => handleSelectVariant(variant.id)}
+                      >
+                        {variant.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               {item.type === 'image' && (
                 <div className={styles.viewerGroup}>
                   <button
@@ -305,20 +355,35 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
               isImageScrollable && styles.stageScrollable
             )}
           >
-            {!showPlaceholder && item.src ? (
+            {!showPlaceholder && effectiveSrc ? (
               <>
                 {item.type === 'video' ? (
                   <video
                     ref={videoRef}
-                    key={item.src}
+                    key={effectiveSrc}
                     className={cx(styles.media, styles.mediaVideo)}
-                    src={item.src}
+                    src={effectiveSrc}
                     poster={item.poster}
                     controls
                     playsInline
                     muted={false}
-                    autoPlay={!prefersReducedMotion()}
+                    autoPlay={!prefersReducedMotion() && pendingVariantSwitchRef.current === null}
                     preload="auto"
+                    onLoadedMetadata={(e) => {
+                      const pending = pendingVariantSwitchRef.current;
+                      if (!pending) return;
+                      pendingVariantSwitchRef.current = null;
+                      const video = e.currentTarget;
+                      const safeTime = Number.isFinite(video.duration)
+                        ? Math.min(pending.time, Math.max(0, video.duration - 0.05))
+                        : pending.time;
+                      video.currentTime = safeTime;
+                      if (pending.shouldPlay) {
+                        video.play().catch(() => {});
+                      } else {
+                        video.pause();
+                      }
+                    }}
                     // Safari や自動再生オフ環境でもローディング表示が残らないよう複数イベントで解除する
                     onLoadedData={() => setIsMediaLoading(false)}
                     onCanPlay={() => setIsMediaLoading(false)}
