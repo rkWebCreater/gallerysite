@@ -5,59 +5,131 @@
     gap: var(--space-4);
   }
 
-  .worksGridSingle {
-    flex: 1;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-  }
-
   .workTile {
     min-inline-size: 0;
   }
 
   .workFeatureCard {
-    padding: clamp(var(--space-4), 1.8vw, var(--space-5));
+    padding: var(--space-3);
     border-radius: var(--radius-inner);
     border: 1px solid var(--border-hairline);
     background: var(--surface-subtle);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
     block-size: 100%;
+    transition:
+      border-color 150ms ease-out,
+      background-color 150ms ease-out,
+      box-shadow 150ms ease-out;
   }
 
-  .workFeatureCardSingle {
-    display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.24fr);
-    gap: clamp(var(--space-4), 2vw, var(--space-6));
-    align-items: center;
+  .workFeatureCard:hover {
+    border-color: var(--border-strong);
+    background: #ffffff;
+    box-shadow: 0 10px 24px -14px rgb(var(--ink-rgb) / 0.16);
   }
 
   .workMedia {
     position: relative;
+    display: block;
     inline-size: 100%;
-    aspect-ratio: 480 / 312;
-    border-radius: 0.65rem;
+    padding: 0;
+    aspect-ratio: 16 / 9.2;
+    border-radius: 0.6rem;
     overflow: hidden;
     border: 1px solid rgb(var(--ink-rgb) / 0.08);
     background: var(--media-surface);
+    text-align: start;
+  }
+
+  .workMediaPortrait {
+    background: #0d1729;
+  }
+
+  .workMediaBackdrop {
+    position: absolute;
+    inset: -14%;
+    inline-size: 128%;
+    block-size: 128%;
+    object-fit: cover;
+    filter: blur(18px) brightness(0.45);
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+
+  .workMediaImgContain {
+    position: relative;
+    z-index: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    transition: scale 240ms ease-out;
+  }
+
+  .workMediaImgCover {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: scale 240ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .workFeatureCard:hover .workMediaImgContain,
+    .workFeatureCard:hover .workMediaImgCover {
+      scale: 1.03;
+    }
+  }
+
+  .workBadges {
+    position: absolute;
+    inset-block-start: 0.48rem;
+    inset-inline-start: 0.48rem;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .mediaBadge {
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.65rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.03em;
+  }
+
+  .mediaBadgeDark {
+    background: rgb(var(--ink-rgb) / 0.86);
+    color: #ffffff;
+  }
+
+  .mediaBadgeLight {
+    background: rgb(255 255 255 / 0.92);
+    color: var(--ink-primary);
   }
 
   .workYear {
     position: absolute;
-    inset-block-start: 0.55rem;
-    inset-inline-end: 0.55rem;
-    padding: 0.14rem 0.52rem;
+    inset-block-start: 0.48rem;
+    inset-inline-end: 0.48rem;
+    z-index: 2;
+    padding: 0.12rem 0.48rem;
     border-radius: var(--radius-pill);
-    background: rgb(255 255 255 / 0.88);
-    font-size: 0.7rem;
+    background: rgb(255 255 255 / 0.9);
+    font-size: 0.66rem;
+    font-weight: var(--weight-medium);
     color: var(--ink-primary);
   }
 
   .workContent {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: 0.48rem;
+    padding-inline: 0.15rem;
   }
 
   .workTopline {
@@ -65,8 +137,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2) var(--space-3);
-    font-size: 0.6875rem;
+    gap: var(--space-1) var(--space-2);
+    font-size: 0.68rem;
     color: var(--ink-muted);
   }
 
@@ -76,57 +148,65 @@
     color: var(--accent-blue);
   }
 
-  .workCat {
-    color: inherit;
+  .workPeriod {
+    font-size: 0.68rem;
+    color: var(--ink-secondary);
+    font-weight: var(--weight-medium);
   }
 
   .workTitle {
     font-family: var(--font-serif-ja);
-    font-size: clamp(1.35rem, 1.1rem + 0.85vw, 1.8rem);
+    font-size: 0.96rem;
     font-weight: var(--weight-bold);
-    line-height: 1.15;
-    letter-spacing: 0.01em;
+    line-height: 1.38;
     font-feature-settings: 'palt' 1;
     color: var(--ink-primary);
   }
 
   .workSubtitle {
-    font-size: 0.8125rem;
-    font-weight: var(--weight-semibold);
-    line-height: 1.45;
-    color: var(--ink-primary);
+    font-size: 0.74rem;
+    font-weight: var(--weight-regular);
+    line-height: 1.5;
+    color: var(--ink-secondary);
   }
 
-  .workSummary {
-    font-size: 0.8rem;
-    font-weight: var(--weight-regular);
-    line-height: 1.72;
+  .workTools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-block-start: 0.1rem;
+  }
+
+  .workToolChip {
+    padding: 0.12rem 0.46rem;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    font-size: 0.65rem;
+    font-weight: var(--weight-medium);
     color: var(--ink-secondary);
   }
 
   .workActions {
+    margin-block-start: auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-block-start: var(--space-2);
   }
 
   .workSiteLink {
-    border-color: var(--accent-blue);
-    background: linear-gradient(115deg, var(--accent-blue) 0%, var(--accent-blue-deep) 100%);
-    box-shadow: 0 4px 14px rgb(var(--accent-blue-rgb) / 0.28);
+    border-color: rgb(var(--accent-blue-rgb) / 0.35);
+    color: var(--accent-blue-deep);
   }
 
   .workSiteLink:hover {
-    border-color: var(--accent-blue-dark);
-    background: linear-gradient(115deg, var(--accent-blue-deep) 0%, var(--accent-blue-dark) 100%);
-    box-shadow: 0 6px 18px rgb(var(--accent-blue-rgb) / 0.38);
+    border-color: var(--accent-blue);
   }
 
   @media (max-width: 720px) {
-    .worksGrid,
-    .workFeatureCardSingle {
+    .worksGrid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

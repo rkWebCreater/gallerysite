@@ -1,13 +1,14 @@
 @layer components {
   .contactLayout {
     justify-content: space-between;
+    gap: var(--space-5);
   }
 
   .contactHero {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-6);
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
     border-radius: var(--radius-inner);
     background: var(--surface-subtle);
     border: 1px solid var(--border-hairline);
@@ -15,39 +16,66 @@
 
   .contactTitle {
     font-family: var(--font-serif-ja);
-    font-size: clamp(1.15rem, 0.95rem + 0.85vw, 1.58rem);
+    font-size: clamp(1.1rem, 0.95rem + 0.72vw, 1.48rem);
     font-weight: var(--weight-bold);
-    line-height: 1.6;
+    line-height: 1.55;
     font-feature-settings: 'palt' 1;
-    max-inline-size: 38ch;
+    max-inline-size: 40ch;
     word-break: auto-phrase;
   }
 
   .contactDesc {
-    font-size: 0.875rem;
+    font-size: 0.84rem;
     font-weight: var(--weight-regular);
-    line-height: 1.8;
+    line-height: 1.75;
     color: var(--ink-secondary);
-    max-inline-size: 56ch;
+    max-inline-size: 58ch;
+  }
+
+  .contactActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block-start: var(--space-2);
   }
 
   .contactFooterGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-6);
-    padding-block-start: var(--space-2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding-block-start: var(--space-1);
+    align-items: start;
+  }
+
+  .topicBox {
+    padding: var(--space-4);
+    border-radius: var(--radius-inner);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .topicList {
+    margin-block-start: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
   }
 
   .socialList {
     margin-block-start: var(--space-3);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
   }
 
   .socialLink {
-    min-block-size: 2.35rem;
-    padding: 0.45rem 0.7rem;
+    min-block-size: 2.5rem;
+    padding: 0.5rem 0.78rem;
     border-radius: 0.6rem;
     border: 1px solid var(--border-hairline);
     background: #ffffff;
@@ -76,16 +104,20 @@
   }
 
   .colophonNote {
+    margin-block-start: var(--space-4);
+    padding: var(--space-3);
+    border-radius: 0.65rem;
+    border: 1px dashed var(--accent-blue);
+    background: var(--card-surface-1);
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    font-size: 0.8125rem;
-    color: var(--ink-secondary);
   }
 
   .colophonHint {
-    font-size: 0.75rem;
-    color: var(--ink-muted);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
   }
 
   @media (max-width: 720px) {

@@ -258,7 +258,7 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
               aria-label={item.type === 'video' ? '動画表示・音声切り替え' : '表示サイズ調整'}
             >
               {videoVariants && (
-                <div className={styles.viewerGroup} role="group" aria-label="音声バージョン切り替え">
+                <div className={styles.viewerGroup} role="group" aria-label="言語・バージョン切り替え">
                   {videoVariants.map((variant) => {
                     const isCurrent = activeVariant?.id === variant.id;
                     return (

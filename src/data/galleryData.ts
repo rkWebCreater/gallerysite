@@ -1,7 +1,8 @@
-/** ギャラリー作品の自動検出・メタデータ結合・先頭固定＆ランダム並び替えロジック */
+/** ギャラリー作品の自動検出・メタデータ結合・精鋭化フィルタ・固定順並び替えロジック */
 import galleryMetaJson from '../assets/gallery/gallery-meta.json';
 
 export type GalleryMediaType = 'image' | 'video';
+export type GalleryGroup = 'ad-video' | 'web-app' | 'visual';
 
 export interface GalleryMediaVariant {
   id: string;
@@ -12,6 +13,7 @@ export interface GalleryMediaVariant {
 export interface GalleryItem {
   id: string;
   type: GalleryMediaType;
+  group: GalleryGroup;
   title: string;
   category: string;
   year?: string;
@@ -33,8 +35,10 @@ export interface GalleryItem {
   assetFilename?: string;
   /** テンプレートプレビュー枠かどうか（実ファイル追加時に自動で非表示になります） */
   isTemplateSlot?: boolean;
-  /** 動画の別バージョン切り替え候補（例：ナレーションあり / なし） */
+  /** 動画の別バージョン切り替え候補（例：日本語 / English / ナレーションなし） */
   variants?: GalleryMediaVariant[];
+  /** サムネイル左上に表示するバリアントバッジ（例：'日/英'、'日/英・3 Ver.'） */
+  variantBadge?: string;
 }
 
 export interface GalleryAssetMeta {
@@ -81,7 +85,6 @@ const discoveredPosters = import.meta.glob<string>(
 );
 
 // src/assets/gallery/variants/ 配下の動画バリアント（ナレーション有無など）を自動検出
-// videos/ 直下とは分離し、一覧の重複カード化と不要なポスター自動生成を防ぐ
 const discoveredVariants = import.meta.glob<string>(
   '../assets/gallery/variants/*.{mp4,webm,mov,m4v,MP4,WEBM,MOV,M4V}',
   { eager: true, import: 'default' }
@@ -129,64 +132,154 @@ const variantUrlMap: Record<string, string> = Object.entries(discoveredVariants)
   return acc;
 }, {});
 
-/** 動画バリアント（ナレーションあり / なし等）の切り替え定義 */
+// variants/ 配下・videos/ 配下のどちらにあってもバリアントURLを解決できるよう統合マップを作成
+const mediaUrlMap: Record<string, string> = {
+  ...Object.entries(discoveredModules).reduce<Record<string, string>>((acc, [path, url]) => {
+    acc[getFilename(path).toLowerCase()] = url;
+    return acc;
+  }, {}),
+  ...variantUrlMap,
+};
+
+/**
+ * ポートフォリオの品質統一のため一覧から非表示にする過去作（元ファイルは削除せず保持）
+ */
+const HIDDEN_GALLERY_FILENAMES = new Set<string>([
+  'banner-beauty-clinic.png',
+  'banner-photo-app.png',
+  'web-onigiri.webp',
+  'web-lunettes-glasses.webp',
+  'optus.webp',
+]);
+
+/** 動画バリアント（日英切替 / ナレーション有無等）の統合定義 */
 const VIDEO_VARIANT_CONFIG: Record<
   string,
   {
     primaryLabel: string;
+    badge: string;
     alternates: Array<{ id: string; label: string; filename: string }>;
   }
 > = {
   'pv_anker_100w_cm_ja.mp4': {
-    primaryLabel: 'ナレーションあり',
+    primaryLabel: '日本語（ナレあり）',
+    badge: '日/英・3 Ver.',
     alternates: [
       {
         id: 'narration-off',
-        label: 'ナレーションなし',
+        label: '日本語（ナレなし）',
         filename: 'PV_Anker_100W_CM_ja_no_narration.mp4',
+      },
+      {
+        id: 'en',
+        label: 'English',
+        filename: 'PV_Anker_100W_CM_en.mp4',
+      },
+    ],
+  },
+  'pv_botanica_lab_skincare_cm_ja.mp4': {
+    primaryLabel: '日本語',
+    badge: '日/英',
+    alternates: [
+      {
+        id: 'en',
+        label: 'English',
+        filename: 'PV_Botanica_Lab_Skincare_CM_en.mp4',
+      },
+    ],
+  },
+  'pv_hotel_lume_tokyo_city_hotel_ja.mp4': {
+    primaryLabel: '日本語',
+    badge: '日/英',
+    alternates: [
+      {
+        id: 'en',
+        label: 'English',
+        filename: 'PV_Hotel_Lume_Tokyo_City_Hotel_en.mp4',
+      },
+    ],
+  },
+  'pv_kiriya_stay_forest_hotel_ja.mp4': {
+    primaryLabel: '日本語',
+    badge: '日/英',
+    alternates: [
+      {
+        id: 'en',
+        label: 'English',
+        filename: 'PV_Kiriya_Stay_Forest_Hotel_en.mp4',
       },
     ],
   },
 };
 
-/** 先頭に固定表示するギャラリーファイル名（記載順に1番目・2番目へ配置） */
-const PINNED_GALLERY_FILENAMES = [
-  'PV_Anker_100W_CM_ja.mp4',
-  'pv-marketing-agency-ja.mp4',
-  'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
-] as const;
-
-const pinnedOrderMap = new Map<string, number>(
-  PINNED_GALLERY_FILENAMES.map((name, idx) => [name.toLowerCase(), idx])
+// バリアントに統合された別ファイルは一覧の独立カードとしては除外する
+const ALTERNATE_VARIANT_FILENAMES = new Set<string>(
+  Object.values(VIDEO_VARIANT_CONFIG).flatMap((cfg) =>
+    cfg.alternates.map((alt) => alt.filename.toLowerCase())
+  )
 );
 
-/** Fisher-Yates アルゴリズムで配列のコピーを偏りなくシャッフルする（元配列は変更しない） */
-function shuffleItems<T>(list: readonly T[]): T[] {
-  const result = [...list];
-  for (let i = result.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
+/** ギャラリーの表示順（完全固定順。新規追加ファイルは末尾にファイル名順で自動追加） */
+const ORDERED_GALLERY_FILENAMES = [
+  'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
+  'PV_Anker_100W_CM_ja.mp4',
+  'PV_Botanica_Lab_Skincare_CM_ja.mp4',
+  'pv-marketing-agency-ja.mp4',
+  'PV_Hotel_Lume_Tokyo_City_Hotel_ja.mp4',
+  'PV_Kiriya_Stay_Forest_Hotel_ja.mp4',
+  'PV_Recruit_Manufacturing_Day_ja.mp4',
+  'short-video-editor-demo.mp4',
+  'poketype-checker-demo.mp4',
+] as const;
+
+const galleryOrderMap = new Map<string, number>(
+  ORDERED_GALLERY_FILENAMES.map((name, idx) => [name.toLowerCase(), idx])
+);
+
+const WEB_APP_FILENAMES = new Set<string>([
+  'short-video-editor-demo.mp4',
+  'poketype-checker-demo.mp4',
+]);
+
+function inferGalleryGroup(filename: string, isVideo: boolean, category?: string): GalleryGroup {
+  const lowerName = filename.toLowerCase();
+  const lowerCat = (category ?? '').toLowerCase();
+  if (WEB_APP_FILENAMES.has(lowerName) || lowerCat.includes('web app') || lowerCat.includes('demo')) {
+    return 'web-app';
   }
-  return result;
+  if (isVideo) {
+    return 'ad-video';
+  }
+  return 'visual';
 }
 
-const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map(
-  ([path, url], index) => {
+const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
+  .filter(([path]) => {
+    const lowerFilename = getFilename(path).toLowerCase();
+    return (
+      !HIDDEN_GALLERY_FILENAMES.has(lowerFilename) &&
+      !ALTERNATE_VARIANT_FILENAMES.has(lowerFilename)
+    );
+  })
+  .map(([path, url], index) => {
     const isVideo = VIDEO_EXT_REGEX.test(path);
     const filename = getFilename(path);
+    const lowerFilename = filename.toLowerCase();
     const baseName = stripExtension(filename);
     const meta = GALLERY_ASSET_META[filename] ?? GALLERY_ASSET_META[baseName];
     const description = meta?.description?.trim() || sidecarDescriptions[baseName.toLowerCase()];
-
+    const category = meta?.category?.trim() || (isVideo ? 'Web Ad / Video' : 'Design / Visual');
     const matchedPoster = isVideo ? posterUrlMap[baseName.toLowerCase()] : undefined;
 
     let variants: GalleryMediaVariant[] | undefined;
+    let variantBadge: string | undefined;
+
     if (isVideo) {
-      const cfg = VIDEO_VARIANT_CONFIG[filename.toLowerCase()];
+      const cfg = VIDEO_VARIANT_CONFIG[lowerFilename];
       if (cfg) {
         const resolvedAlternates: GalleryMediaVariant[] = cfg.alternates
           .map((alt) => {
-            const altSrc = variantUrlMap[alt.filename.toLowerCase()];
+            const altSrc = mediaUrlMap[alt.filename.toLowerCase()];
             return altSrc ? { id: alt.id, label: alt.label, src: altSrc } : null;
           })
           .filter((v): v is GalleryMediaVariant => v !== null);
@@ -196,6 +289,7 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
             { id: 'default', label: cfg.primaryLabel, src: url },
             ...resolvedAlternates,
           ];
+          variantBadge = cfg.badge;
         }
       }
     }
@@ -203,8 +297,9 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
     return {
       id: `auto-gallery-${index}-${path}`,
       type: isVideo ? 'video' : 'image',
+      group: inferGalleryGroup(filename, isVideo, category),
       title: meta?.title?.trim() || formatTitleFromFilename(path),
-      category: meta?.category?.trim() || (isVideo ? 'Video / Motion' : 'Design / Visual'),
+      category,
       year: meta?.year?.trim() || undefined,
       description,
       tools: meta?.tools && meta.tools.length > 0 ? meta.tools : undefined,
@@ -214,9 +309,9 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules).map
       assetFilename: filename,
       src: url,
       variants,
+      variantBadge,
     };
-  }
-);
+  });
 
 /**
  * 実ファイルがまだ1件も追加されていない間だけ表示されるレイアウト確認用プレースホルダー枠。
@@ -226,6 +321,7 @@ const TEMPLATE_PREVIEW_SLOTS: GalleryItem[] = [
   {
     id: 'slot-image-01',
     type: 'image',
+    group: 'visual',
     title: 'Design Image Slot 01',
     category: 'Graphic / UI Image',
     description:
@@ -236,8 +332,9 @@ const TEMPLATE_PREVIEW_SLOTS: GalleryItem[] = [
   {
     id: 'slot-video-01',
     type: 'video',
+    group: 'ad-video',
     title: 'Motion / Video Slot 01',
-    category: 'Video / Motion',
+    category: 'Web Ad / Video',
     description:
       'src/assets/gallery/ に動画ファイル（MP4 / WebM / MOV）を追加すると、ホバー再生およびクリックでのフル画面プレイヤー再生に対応します。',
     tools: ['MP4 / WebM'],
@@ -246,6 +343,7 @@ const TEMPLATE_PREVIEW_SLOTS: GalleryItem[] = [
   {
     id: 'slot-image-02',
     type: 'image',
+    group: 'visual',
     title: 'Design Image Slot 02',
     category: 'Visual / Banner',
     description:
@@ -255,23 +353,15 @@ const TEMPLATE_PREVIEW_SLOTS: GalleryItem[] = [
   },
 ];
 
-/**
- * ファイル名を正規化する
- */
 function getAssetKey(item: GalleryItem): string {
   return item.assetFilename?.toLowerCase() ?? '';
 }
 
-/**
- * pinned の優先順位を取得する
- */
-function getPinnedOrder(item: GalleryItem): number {
-  return pinnedOrderMap.get(getAssetKey(item)) ?? Number.MAX_SAFE_INTEGER;
+function getOrderIndex(item: GalleryItem): number {
+  return galleryOrderMap.get(getAssetKey(item)) ?? Number.MAX_SAFE_INTEGER;
 }
 
-/**
- * ギャラリー作品を取得する
- */
+/** ギャラリー作品を完全固定順で取得する（新規追加ファイルは末尾にファイル名順で配置） */
 export function getGalleryItems(): GalleryItem[] {
   const realItems = [...CUSTOM_GALLERY_ITEMS, ...autoDiscoveredItems];
 
@@ -279,15 +369,9 @@ export function getGalleryItems(): GalleryItem[] {
     return [...TEMPLATE_PREVIEW_SLOTS];
   }
 
-  const pinned: GalleryItem[] = [];
-  const rest: GalleryItem[] = [];
-
-  for (const item of realItems) {
-    const isPinned = pinnedOrderMap.has(getAssetKey(item));
-    (isPinned ? pinned : rest).push(item);
-  }
-
-  pinned.sort((a, b) => getPinnedOrder(a) - getPinnedOrder(b));
-
-  return [...pinned, ...shuffleItems(rest)];
+  return [...realItems].sort((a, b) => {
+    const orderDiff = getOrderIndex(a) - getOrderIndex(b);
+    if (orderDiff !== 0) return orderDiff;
+    return getAssetKey(a).localeCompare(getAssetKey(b), 'ja');
+  });
 }

@@ -1,11 +1,11 @@
-/** 03 ギャラリー本体：メディア種別フィルタ、作品グリッド、ライトボックス、DEV限定編集UIを統合する */
+/** 03 ギャラリー本体：用途別フィルタ、作品グリッド、ライトボックス、DEV限定編集UIを統合する */
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   formatTitleFromFilename,
   getGalleryItems,
   type GalleryAssetMeta,
+  type GalleryGroup,
   type GalleryItem,
-  type GalleryMediaType,
 } from '../../data/galleryData';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
@@ -19,7 +19,7 @@ const DevGalleryEditorDialog = import.meta.env.DEV
   ? React.lazy(() => import('./DevGalleryEditorDialog'))
   : null;
 
-export type GalleryFilter = 'all' | GalleryMediaType;
+export type GalleryFilter = 'all' | GalleryGroup;
 
 export interface MediaGalleryProps {
   /** 作品配列を外部から指定可能（省略時はgalleryData.tsとassets/gallery/から自動読み込み） */
@@ -55,7 +55,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
         ...item,
         title: override.title?.trim() || formatTitleFromFilename(item.assetFilename),
         category:
-          override.category?.trim() || (item.type === 'video' ? 'Video / Motion' : 'Design / Visual'),
+          override.category?.trim() || (item.type === 'video' ? 'Web Ad / Video' : 'Design / Visual'),
         year: override.year?.trim() || undefined,
         description: override.description?.trim() || undefined,
         tools: override.tools && override.tools.length > 0 ? override.tools : undefined,
@@ -63,24 +63,31 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
     });
   }, [baseItems, devMetaOverrides]);
 
-  const imageCount = useMemo(
-    () => allItems.filter((i) => i.type === 'image').length,
+  const adVideoCount = useMemo(
+    () => allItems.filter((i) => i.group === 'ad-video').length,
     [allItems]
   );
-  const videoCount = useMemo(
-    () => allItems.filter((i) => i.type === 'video').length,
+  const webAppCount = useMemo(
+    () => allItems.filter((i) => i.group === 'web-app').length,
+    [allItems]
+  );
+  const visualCount = useMemo(
+    () => allItems.filter((i) => i.group === 'visual').length,
     [allItems]
   );
 
   const filterOptions: Array<{ value: GalleryFilter; label: string; count: number }> = [
     { value: 'all', label: 'すべて', count: allItems.length },
-    { value: 'image', label: '画像・デザイン', count: imageCount },
-    { value: 'video', label: '動画・映像', count: videoCount },
+    { value: 'ad-video', label: 'Web広告・PR動画', count: adVideoCount },
+    { value: 'web-app', label: 'Webアプリ・デモ', count: webAppCount },
+    ...(visualCount > 0
+      ? [{ value: 'visual' as const, label: '画像・デザイン', count: visualCount }]
+      : []),
   ];
 
   const filteredItems = useMemo(() => {
     if (filter === 'all') return allItems;
-    return allItems.filter((item) => item.type === filter);
+    return allItems.filter((item) => item.group === filter);
   }, [allItems, filter]);
 
   const hasOnlyTemplates = useMemo(
@@ -125,7 +132,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   return (
     <div className={styles.mediaGallery}>
       <div className={styles.toolbar}>
-        <div className={styles.filters} role="group" aria-label="メディア種別フィルター">
+        <div className={styles.filters} role="group" aria-label="作品カテゴリフィルター">
           {filterOptions.map((opt) => (
             <button
               key={opt.value}

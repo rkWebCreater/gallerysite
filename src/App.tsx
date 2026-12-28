@@ -118,8 +118,10 @@ export const App: React.FC = () => {
         case 'intro':
           return (
             <IntroCardView
+              onOpenWork={(work) => setSelectedWork(work)}
               onJumpToWorks={() => handleNavigateById('works')}
               onJumpToGallery={() => handleNavigateById('gallery')}
+              onJumpToAbout={() => handleNavigateById('about')}
             />
           );
         case 'works':

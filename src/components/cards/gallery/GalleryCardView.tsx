@@ -18,15 +18,15 @@ export const GalleryCardView: React.FC<GalleryCardViewProps> = ({
         <div>
           <h2 className={primitives.sectionTitle}>
             <span className={primitives.sectionTitleEn} lang="en">
-              Design &amp; Video Gallery
+              Selected Gallery
             </span>
             <span className={primitives.sectionTitleJa}>
-              これまでに制作したデザイン・動画
+              厳選した動画・Webアプリ作品
             </span>
           </h2>
         </div>
         <p className={primitives.sectionCaption}>
-          クリックで拡大表示・再生できます。
+          クリックで拡大再生・日英バージョン切替ができます。
         </p>
       </div>
 

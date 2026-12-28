@@ -11,7 +11,7 @@ export const AboutCardView: React.FC = () => {
           <span className={primitives.sectionTitleEn} lang="en">
             About {PORTFOLIO_PROFILE.nameEn}
           </span>
-          <span className={primitives.sectionTitleJa}>プロフィールと制作スタンス</span>
+          <span className={primitives.sectionTitleJa}>プロフィール・ツール・リモート適性</span>
         </h2>
       </div>
 
@@ -27,6 +27,15 @@ export const AboutCardView: React.FC = () => {
             </div>
           </div>
 
+          <dl className={styles.factsGrid}>
+            {PORTFOLIO_PROFILE.profileFacts.map((fact) => (
+              <div key={fact.label} className={styles.factItem}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           <div className={styles.aboutParagraphs}>
             {PORTFOLIO_PROFILE.bioParagraphs.map((para, i) => (
               <p key={i}>{para}</p>
@@ -34,18 +43,38 @@ export const AboutCardView: React.FC = () => {
           </div>
         </div>
 
-        <div className={styles.aboutPrinciples}>
-          <h3 className={primitives.subEyebrow}>大切にしている3つの視点</h3>
-          <ol className={styles.principlesList} role="list">
-            {PORTFOLIO_PROFILE.principles.map((item) => (
-              <li key={item.label} className={styles.principlesItem}>
-                <span className={styles.principlesLabel} lang="en">
-                  {item.label}
-                </span>
-                <p className={styles.principlesText}>{item.text}</p>
-              </li>
-            ))}
-          </ol>
+        <div className={styles.aboutSide}>
+          <div className={styles.panelBox}>
+            <h3 className={primitives.subEyebrow}>対応可能な技術・ツール</h3>
+            <div className={styles.toolGroups}>
+              {PORTFOLIO_PROFILE.toolGroups.map((group) => (
+                <div key={group.category} className={styles.toolGroup}>
+                  <span className={styles.toolGroupLabel}>{group.category}</span>
+                  <ul className={primitives.tagList} role="list">
+                    {group.tools.map((tool) => (
+                      <li key={tool} className={primitives.tagChip}>
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.panelBox}>
+            <h3 className={primitives.subEyebrow}>フルリモートで大切にしている3つの視点</h3>
+            <ol className={styles.principlesList} role="list">
+              {PORTFOLIO_PROFILE.principles.map((item) => (
+                <li key={item.label} className={styles.principlesItem}>
+                  <span className={styles.principlesLabel} lang="en">
+                    {item.label}
+                  </span>
+                  <p className={styles.principlesText}>{item.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </div>

@@ -1,9 +1,9 @@
 @layer components {
   .inner {
-    padding: clamp(var(--space-5), 3vw, var(--space-8));
+    padding: clamp(var(--space-5), 2.8vw, var(--space-7));
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 
   .num {
@@ -11,11 +11,86 @@
     color: var(--accent-blue);
   }
 
+  .variantBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.65rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .variantLabel {
+    font-size: 0.72rem;
+    font-weight: var(--weight-semibold);
+    color: var(--ink-secondary);
+  }
+
+  .variantButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .variantBtn {
+    min-block-size: 1.9rem;
+    padding: 0.2rem 0.68rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background: #ffffff;
+    color: var(--ink-secondary);
+    font-size: 0.72rem;
+    font-weight: var(--weight-medium);
+  }
+
+  .variantBtn:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .variantBtnActive {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: #ffffff;
+    font-weight: var(--weight-semibold);
+  }
+
   .visual {
     border-radius: var(--radius-inner);
     overflow: hidden;
     aspect-ratio: 480 / 312;
     border: 1px solid var(--border-hairline);
+    background: var(--media-surface);
+  }
+
+  .visualVideo {
+    aspect-ratio: auto;
+    background: #0b1324;
+    display: grid;
+    place-items: center;
+    max-block-size: min(56dvh, 30rem);
+  }
+
+  .visualPortrait {
+    background: #0b1324;
+  }
+
+  .videoPlayer {
+    display: block;
+    inline-size: 100%;
+    max-block-size: min(56dvh, 30rem);
+    object-fit: contain;
+    background: #0b1324;
+  }
+
+  .imagePreview {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 
   .titleRow {
@@ -28,32 +103,40 @@
 
   .titleBlock {
     min-inline-size: 0;
+    flex: 1;
+  }
+
+  .actionGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
   .title {
     font-family: var(--font-serif-ja);
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
     font-weight: var(--weight-bold);
-    line-height: 1.15;
+    line-height: 1.25;
     font-feature-settings: 'palt' 1;
   }
 
   .subtitle {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     color: var(--ink-secondary);
     margin-block-start: var(--space-1);
+    line-height: 1.5;
   }
 
   .specs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-3);
-    padding-block: var(--space-4);
+    padding-block: var(--space-3);
     border-block: 1px solid var(--border-hairline);
   }
 
   .specs dt {
-    font-size: 0.6875rem;
+    font-size: 0.66rem;
     font-weight: var(--weight-semibold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -61,29 +144,49 @@
   }
 
   .specs dd {
-    font-size: 0.8125rem;
-    margin-block-start: var(--space-1);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-primary);
+    margin-block-start: 0.2rem;
   }
 
   .story {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .story h3 {
     font-size: 0.75rem;
     font-weight: var(--weight-bold);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     color: var(--ink-primary);
     margin-block-end: var(--space-1);
   }
 
   .story p {
-    font-size: 0.875rem;
+    font-size: 0.84rem;
     font-weight: var(--weight-regular);
-    line-height: 1.8;
+    line-height: 1.75;
     color: var(--ink-secondary);
+  }
+
+  .pointsBox {
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0.7rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .pointsList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-primary);
   }
 
   .deliverables {
@@ -97,5 +200,11 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
+  }
+
+  @media (max-width: 720px) {
+    .specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }

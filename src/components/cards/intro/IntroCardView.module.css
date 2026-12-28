@@ -2,19 +2,26 @@
   .introLayout {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.28fr) minmax(14rem, 0.92fr);
-    gap: clamp(var(--space-6), 3vw, var(--space-8));
+    grid-template-columns: minmax(0, 1.18fr) minmax(17.5rem, 0.96fr);
+    gap: clamp(var(--space-5), 2.8vw, var(--space-8));
     align-items: center;
   }
 
   .introCopy {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .introVisual {
     min-inline-size: 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .introBadge {
@@ -22,25 +29,27 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding: 0.28rem 0.7rem;
+    padding: 0.28rem 0.72rem;
     border-radius: var(--radius-pill);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-hairline);
-    font-size: 0.75rem;
-    color: var(--ink-secondary);
+    background: #ffffff;
+    border: 1px solid rgb(var(--accent-blue-rgb) / 0.24);
+    font-size: 0.72rem;
+    font-weight: var(--weight-semibold);
+    color: var(--accent-blue-deep);
   }
 
   .introBadgeDot {
-    inline-size: 0.42rem;
-    block-size: 0.42rem;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
     border-radius: 50%;
     background: var(--accent-sky);
+    flex-shrink: 0;
   }
 
   .introRole {
-    font-size: 0.8125rem;
-    font-weight: var(--weight-medium);
-    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.1em;
     color: var(--ink-muted);
   }
 
@@ -52,7 +61,7 @@
 
   .introNameEn {
     font-family: var(--font-serif-ja);
-    font-size: clamp(2.35rem, 1.45rem + 2.5vw, 3.5rem);
+    font-size: clamp(2.1rem, 1.35rem + 2.2vw, 3.1rem);
     font-weight: var(--weight-extrabold);
     line-height: 1.05;
     letter-spacing: 0.03em;
@@ -60,37 +69,271 @@
 
   .introNameJa {
     font-family: var(--font-serif-ja);
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: var(--weight-medium);
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     color: var(--ink-secondary);
   }
 
   .introHeadline {
     font-family: var(--font-serif-ja);
-    font-size: 1rem;
-    font-weight: var(--weight-semibold);
-    line-height: 1.72;
-    letter-spacing: 0.02em;
+    font-size: clamp(0.95rem, 0.88rem + 0.32vw, 1.08rem);
+    font-weight: var(--weight-bold);
+    line-height: 1.66;
+    letter-spacing: 0.015em;
     font-feature-settings: 'palt' 1;
     color: var(--ink-primary);
-    max-inline-size: 36ch;
+    max-inline-size: 38ch;
     word-break: auto-phrase;
   }
 
   .introLead {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: var(--weight-regular);
-    line-height: 1.82;
+    line-height: 1.76;
     color: var(--ink-secondary);
-    max-inline-size: 46ch;
+    max-inline-size: 48ch;
+  }
+
+  .pillarList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-block-start: var(--space-1);
+  }
+
+  .pillarItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: 0.55rem 0.68rem;
+    border-radius: 0.65rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .pillarNum {
+    font-size: 0.68rem;
+    font-weight: var(--weight-bold);
+    color: var(--accent-blue);
+    font-variant-numeric: tabular-nums;
+    padding-block-start: 0.08rem;
+  }
+
+  .pillarText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--ink-primary);
+  }
+
+  .pillarDetail {
+    font-size: 0.675rem;
+    color: var(--ink-muted);
   }
 
   .introActions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-block-start: var(--space-2);
+  }
+
+  /* 右カラム：代表実績ショーケース */
+  .showcaseHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .showcaseEyebrow {
+    font-size: 0.68rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.12em;
+    color: var(--accent-blue);
+  }
+
+  .showcaseHint {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+
+  .showcaseGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .showcaseCard {
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.68rem;
+    background: #ffffff;
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    text-align: start;
+    transition:
+      border-color 140ms ease-out,
+      box-shadow 140ms ease-out,
+      transform 140ms ease-out;
+  }
+
+  .showcaseCard:hover {
+    border-color: var(--accent-blue-soft);
+    box-shadow: 0 8px 20px -10px rgb(var(--ink-rgb) / 0.16);
+    transform: translateY(-1px);
+  }
+
+  .showcaseCardWide {
+    grid-column: 1 / -1;
+  }
+
+  .showcaseThumb {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    background: #0d1729;
+  }
+
+  .showcaseThumbPortrait {
+    aspect-ratio: 4 / 4.8;
+  }
+
+  .showcaseThumbWide {
+    aspect-ratio: 16 / 6.8;
+  }
+
+  .showcaseBackdrop {
+    position: absolute;
+    inset: -12%;
+    inline-size: 124%;
+    block-size: 124%;
+    object-fit: cover;
+    filter: blur(14px) brightness(0.45);
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+
+  .showcaseImgContain {
+    position: relative;
+    z-index: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .showcaseImgCover {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .playBadge {
+    position: absolute;
+    inset-block-start: 0.36rem;
+    inset-inline-end: 0.36rem;
+    z-index: 2;
+    padding: 0.1rem 0.42rem;
+    border-radius: var(--radius-pill);
+    background: rgb(var(--ink-rgb) / 0.84);
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.05em;
+  }
+
+  .langBadge {
+    position: absolute;
+    inset-block-start: 0.36rem;
+    inset-inline-start: 0.36rem;
+    z-index: 2;
+    padding: 0.1rem 0.42rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.92);
+    color: var(--ink-primary);
+    font-size: 0.62rem;
+    font-weight: var(--weight-bold);
+  }
+
+  .showcaseRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.2rem 0.5rem;
+    padding-inline: 0.2rem;
+  }
+
+  .showcaseTitle {
+    font-size: 0.72rem;
+    font-weight: var(--weight-bold);
+    line-height: 1.3;
+    color: var(--ink-primary);
+    padding-inline: 0.15rem;
+  }
+
+  .showcaseMeta {
+    font-size: 0.64rem;
+    color: var(--ink-muted);
+  }
+
+  .webQuickLink {
+    inline-size: 100%;
+    padding: 0.48rem 0.68rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-hairline);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    text-align: start;
+    transition:
+      border-color 140ms ease-out,
+      background-color 140ms ease-out;
+  }
+
+  .webQuickLink:hover {
+    border-color: var(--accent-blue-soft);
+    background: var(--card-surface-1);
+  }
+
+  .webQuickMeta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .webQuickTag {
+    padding: 0.08rem 0.38rem;
+    border-radius: var(--radius-pill);
+    background: var(--card-surface-2);
+    color: var(--accent-blue-deep);
+    font-size: 0.6rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.06em;
+  }
+
+  .webQuickTitle {
+    font-size: 0.74rem;
+    font-weight: var(--weight-bold);
+    color: var(--ink-primary);
+  }
+
+  .webQuickArrow {
+    font-size: 0.7rem;
+    font-weight: var(--weight-medium);
+    color: var(--accent-blue);
+    white-space: nowrap;
   }
 
   @media (max-width: 720px) {
@@ -99,7 +342,11 @@
     }
 
     .introVisual {
-      order: -1;
+      order: 1;
+    }
+
+    .pillarList {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 }

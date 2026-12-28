@@ -15,7 +15,7 @@ export const ServiceCardView: React.FC = () => {
           <span className={primitives.sectionTitleJa}>制作領域・スキル</span>
         </h2>
         <p className={primitives.sectionCaption}>
-          Webサイト設計・デザイン画像・動画コンテンツまで、目的に応じて柔軟に制作します。
+          Web広告動画の制作からWebサイト・自動化ツール開発まで、フルリモートで一貫対応します。
         </p>
       </div>
 

@@ -147,7 +147,6 @@
     outline: none;
   }
 
-  /* カード全体（下部タイトル領域を含む）をクリック可能にしつつHTML構造の正当性を維持 */
   .cardButton::after {
     content: '';
     position: absolute;
@@ -171,12 +170,33 @@
     border: 1px solid rgb(var(--ink-rgb) / 0.07);
   }
 
+  .framePortrait {
+    background: #0d1729;
+  }
+
+  .mediaBackdrop {
+    position: absolute;
+    inset: -14%;
+    inline-size: 128%;
+    block-size: 128%;
+    object-fit: cover;
+    filter: blur(18px) brightness(0.45);
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+
   .media {
+    position: relative;
+    z-index: 1;
     display: block;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
     transition: scale 260ms ease-out;
+  }
+
+  .mediaContain {
+    object-fit: contain;
   }
 
   .mediaTop {
@@ -186,6 +206,7 @@
   .videoOverlay {
     position: absolute;
     inset: 0;
+    z-index: 2;
     opacity: 0;
     transition:
       scale 260ms ease-out,
@@ -202,11 +223,25 @@
     }
   }
 
+  .variantBadge {
+    position: absolute;
+    inset-block-start: 0.45rem;
+    inset-inline-start: 0.45rem;
+    z-index: 3;
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.92);
+    color: var(--ink-primary);
+    font-size: 0.65rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+  }
+
   .badge {
     position: absolute;
     inset-block-start: 0.45rem;
     inset-inline-end: 0.45rem;
-    z-index: 2;
+    z-index: 3;
     padding: 0.12rem 0.48rem;
     border-radius: var(--radius-pill);
     background: rgb(255 255 255 / 0.88);
@@ -236,9 +271,9 @@
   }
 
   .title {
-    font-size: 0.875rem;
+    font-size: 0.84rem;
     font-weight: var(--weight-bold);
-    line-height: 1.35;
+    line-height: 1.38;
     color: var(--ink-primary);
   }
 
@@ -267,7 +302,6 @@
   }
 
   @media (min-width: 721px) and (max-width: 1023px) {
-    /* タブレット幅のみグリッド内を適度な高さに収めてスクロール可能にする */
     .grid {
       max-block-size: 22rem;
       overflow-y: auto;
