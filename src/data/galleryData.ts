@@ -152,8 +152,8 @@ const VIDEO_VARIANT_CONFIG: Record<
 /** 先頭に固定表示するギャラリーファイル名（記載順に1番目・2番目へ配置） */
 const PINNED_GALLERY_FILENAMES = [
   'PV_Anker_100W_CM_ja.mp4',
-  'web-onigiri.webp',
   'pv-marketing-agency-ja.mp4',
+  'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
 ] as const;
 
 const pinnedOrderMap = new Map<string, number>(
