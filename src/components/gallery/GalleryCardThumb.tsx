@@ -29,6 +29,7 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [isPortraitMedia, setIsPortraitMedia] = useState(false);
   const [isTallImage, setIsTallImage] = useState(false);
+  const [isContainImage, setIsContainImage] = useState(false);
 
   const previewPoster = item.poster ?? item.thumbSrc;
   const hasPosterOverlayMode = item.type === 'video' && Boolean(item.src) && Boolean(previewPoster);
@@ -39,11 +40,16 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
     setIsVideoReady(false);
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
+      const tall = item.type === 'image' && img.naturalHeight > img.naturalWidth * 1.4;
+      const narrowForFrame =
+        item.type === 'image' && !tall && img.naturalWidth / img.naturalHeight < 1.38;
       setIsPortraitMedia(img.naturalHeight > img.naturalWidth * 1.15);
-      setIsTallImage(item.type === 'image' && img.naturalHeight > img.naturalWidth * 1.4);
+      setIsTallImage(tall);
+      setIsContainImage(narrowForFrame);
     } else {
       setIsPortraitMedia(false);
       setIsTallImage(false);
+      setIsContainImage(false);
     }
   }, [item.src, item.type, item.poster, item.thumbSrc]);
 
@@ -204,7 +210,11 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
             ) : (
               <img
                 ref={imgRef}
-                className={cx(styles.media, isTallImage && styles.mediaTop)}
+                className={cx(
+                  styles.media,
+                  isTallImage && styles.mediaTop,
+                  isContainImage && styles.mediaContain
+                )}
                 src={item.src}
                 alt={item.alt || item.title}
                 loading="eager"
@@ -214,7 +224,10 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
                 height={420}
                 onLoad={(e) => {
                   const img = e.currentTarget;
-                  setIsTallImage(img.naturalHeight > img.naturalWidth * 1.4);
+                  const tall = img.naturalHeight > img.naturalWidth * 1.4;
+                  const narrowForFrame = !tall && img.naturalWidth / img.naturalHeight < 1.38;
+                  setIsTallImage(tall);
+                  setIsContainImage(narrowForFrame);
                 }}
                 onError={() => setMediaError(true)}
               />

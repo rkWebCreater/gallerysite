@@ -84,7 +84,6 @@ export const PORTFOLIO_PROFILE = {
   roleEn: 'Web Ad Video Creator & Web Developer',
   roleJa: 'Web広告動画制作 / Web制作・自動化ツール開発',
   edition: 'RK PORTFOLIO — 2026',
-  availability: 'フルリモート対応・ご相談受付中',
   headline: '成果につながるWeb広告動画と、Web・ツール開発。',
   lead: '縦型広告の企画・編集から、React / TS 実装・制作自動化まで一貫して対応いたします。',
   coverScopeTags: ['9:16 Ad Video', 'React / TypeScript', 'Python / FFmpeg'],

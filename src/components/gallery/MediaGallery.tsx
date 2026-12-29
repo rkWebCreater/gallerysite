@@ -81,7 +81,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
     { value: 'ad-video', label: 'Web広告・PR動画', count: adVideoCount },
     { value: 'web-app', label: 'Webアプリ・デモ', count: webAppCount },
     ...(visualCount > 0
-      ? [{ value: 'visual' as const, label: '画像・デザイン', count: visualCount }]
+      ? [{ value: 'visual' as const, label: 'Webデザイン・バナー', count: visualCount }]
       : []),
   ];
 

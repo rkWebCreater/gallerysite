@@ -16,41 +16,12 @@
     align-items: center;
   }
 
-  .heroCol {
-    min-inline-size: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
-  }
-
   .visualCol {
     min-inline-size: 0;
   }
 
-  .badge {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.3rem 0.78rem;
-    border-radius: var(--radius-pill);
-    background: var(--surface-subtle);
-    border: 1px solid rgb(var(--accent-blue-rgb) / 0.2);
-    font-size: 0.74rem;
-    font-weight: var(--weight-semibold);
-    color: var(--accent-blue-deep);
-  }
-
-  .badgeDot {
-    inline-size: 0.45rem;
-    block-size: 0.45rem;
-    border-radius: 50%;
-    background: var(--accent-sky);
-    flex-shrink: 0;
-  }
-
   .hero {
+    min-inline-size: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -158,10 +129,6 @@
 
   .scopeSep {
     opacity: 0.45;
-  }
-
-  .locationMeta {
-    white-space: nowrap;
   }
 
   @media (max-width: 720px) {

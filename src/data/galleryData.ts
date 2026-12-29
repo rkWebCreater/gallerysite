@@ -142,15 +142,10 @@ const mediaUrlMap: Record<string, string> = {
 };
 
 /**
- * ポートフォリオの品質統一のため一覧から非表示にする過去作（元ファイルは削除せず保持）
+ * ポートフォリオの品質統一のため一覧から非表示にする過去作
+ * （未使用の過去作は archive/gallery-images/ へ退避済み）
  */
-const HIDDEN_GALLERY_FILENAMES = new Set<string>([
-  'banner-beauty-clinic.png',
-  'banner-photo-app.png',
-  'web-onigiri.webp',
-  'web-lunettes-glasses.webp',
-  'optus.webp',
-]);
+const HIDDEN_GALLERY_FILENAMES = new Set<string>();
 
 /** 動画バリアント（日英切替 / ナレーション有無等）の統合定義 */
 const VIDEO_VARIANT_CONFIG: Record<
@@ -230,6 +225,8 @@ const ORDERED_GALLERY_FILENAMES = [
   'PV_Recruit_Manufacturing_Day_ja.mp4',
   'short-video-editor-demo.mp4',
   'poketype-checker-demo.mp4',
+  'optus.webp',
+  'banner-photo-app.jpg',
 ] as const;
 
 const galleryOrderMap = new Map<string, number>(
