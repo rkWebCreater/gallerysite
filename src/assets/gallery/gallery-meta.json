@@ -185,5 +185,27 @@
       "Python / FFmpeg",
       "広告構成設計"
     ]
+  },
+  "PV_ClearBill_Manga_PR_ja.mp4": {
+    "title": "ClearBill 漫画PR動画",
+    "category": "Web Ad / Video",
+    "year": "2026",
+    "description": "請求書AI自動照合SaaS「ClearBill」を想定した縦型漫画PR動画。月末残業への共感からAI照合UI、導入前後の時短比較、無料デモCTAまでを掛け合い構成で日英2言語展開しました。",
+    "tools": [
+      "VertiCut（自作編集ツール）",
+      "構成・絵コンテ設計",
+      "モーショングラフィックス"
+    ]
+  },
+  "PV_ClearBill_Manga_PR_en.mp4": {
+    "title": "ClearBill Manga PR Video (English Ver.)",
+    "category": "Web Ad / Video",
+    "year": "2026",
+    "description": "請求書AI自動照合SaaS「ClearBill」漫画PR動画の英語版。海外向け展開を想定し、吹き出し・UIテキスト・音声まで日本語版と同一構成でローカライズしています。",
+    "tools": [
+      "VertiCut（自作編集ツール）",
+      "構成・絵コンテ設計",
+      "モーショングラフィックス"
+    ]
   }
 }
