@@ -238,6 +238,7 @@ const ORDERED_GALLERY_FILENAMES = [
   'short-video-editor-demo.mp4',
   'poketype-checker-demo.mp4',
   'optus.webp',
+  'web-onigiri.webp',
   'banner-photo-app.jpg',
 ] as const;
 
