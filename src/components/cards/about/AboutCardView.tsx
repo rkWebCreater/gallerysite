@@ -15,7 +15,7 @@ export const AboutCardView: React.FC = () => {
           <span className={primitives.sectionTitleJa}>プロフィール・対応領域</span>
         </h2>
         <p className={primitives.sectionCaption}>
-          フルリモート対応 · 企画〜編集・実装まで一貫
+          企画・構成から編集・実装まで一貫対応
         </p>
       </div>
 
@@ -62,15 +62,6 @@ export const AboutCardView: React.FC = () => {
           </section>
         ))}
       </div>
-
-      <ul className={styles.highlightStrip} role="list" aria-label="進行スタイル">
-        {PORTFOLIO_PROFILE.remoteHighlights.map((item) => (
-          <li key={item.label} className={styles.highlightItem}>
-            <span className={styles.highlightLabel}>{item.label}</span>
-            <span className={styles.highlightText}>{item.text}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 };

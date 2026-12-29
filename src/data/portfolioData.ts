@@ -60,11 +60,6 @@ export interface CapabilityPillar {
   isPrimary?: boolean;
 }
 
-export interface RemoteHighlight {
-  label: string;
-  text: string;
-}
-
 export interface DeckSectionMeta {
   id: 'intro' | 'works' | 'gallery' | 'about' | 'contact';
   index: string;
@@ -89,11 +84,6 @@ export const PORTFOLIO_PROFILE = {
   coverScopeTags: ['9:16 Ad Video', 'React / TypeScript', 'Python / FFmpeg'],
   bioSummary:
     'Webデザインの経験を土台に、スマホ視聴に最適化した縦型Web広告動画を制作しています。視認性や導線を意識した構成設計から、Web実装・制作自動化まで一貫対応します。',
-  remoteHighlights: [
-    { label: '成果逆算', text: 'フック〜CTAまで媒体別に設計' },
-    { label: '高速量産', text: '映像と文字を分離しA/B・日英対応' },
-    { label: '非同期進行', text: '構成案・GitHub共有で手戻り最小化' },
-  ] satisfies RemoteHighlight[],
   socials: [
     { label: 'GitHub', handle: 'github.com/rkWebCreater', href: 'https://github.com/rkWebCreater/' },
   ],
@@ -110,7 +100,7 @@ export const PORTFOLIO_PROFILE = {
       'Web広告・縦型動画',
       'Web制作・UI実装',
       '日英展開・制作自動化',
-      'フルリモート採用 / 業務委託',
+      '採用・業務委託（リモート可）',
     ],
   },
 };
@@ -179,9 +169,9 @@ export const CAPABILITY_PILLARS: CapabilityPillar[] = [
   {
     id: 'automation',
     index: '03',
-    titleJa: '制作自動化・リモート進行',
-    summary: '自作ツールと非同期進行で修正・量産を高速化',
-    tags: ['VertiCut（自作）', 'Python / FFmpeg', 'Git / GitHub', '非同期テキスト進行'],
+    titleJa: '制作自動化・効率化',
+    summary: '自作ツールと自動化基盤で修正・量産を高速化',
+    tags: ['VertiCut（自作）', 'Python / FFmpeg', 'Git / GitHub', 'AIワークフロー'],
   },
 ];
 
@@ -232,7 +222,7 @@ export const SELECTED_WORKS: WorkItem[] = [
       { id: 'en', label: 'English', src: ankerVideoEn },
     ],
     challenge:
-      '専用スタジオがないリモート前提環境でも、商業品質のプロダクト訴求と多言語展開を再現できることを示す必要がありました。',
+      '専用スタジオがない環境でも、商業品質のプロダクト訴求と多言語展開を再現できることを示す必要がありました。',
     approach:
       '静止画の切り抜き・色調補正をPythonで処理し、指の動きに同期した3ポート点灯UIと瞬間反転カットを設計。同一データから3パターンを生成しました。',
     outcome:

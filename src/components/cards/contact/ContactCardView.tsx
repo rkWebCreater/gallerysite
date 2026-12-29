@@ -36,7 +36,7 @@ export const ContactCardView: React.FC = () => {
       <div className={styles.panel}>
         <h3 className={styles.headline}>制作・採用のご相談はお気軽に。</h3>
         <p className={styles.desc}>
-          フルリモートでのWeb広告動画制作・Web実装・業務委託に対応しています。{responseTime}
+          Web広告動画制作・Web実装・業務委託のご相談に対応しています。{responseTime}
         </p>
 
         <ul className={styles.topicPills} role="list" aria-label="ご相談内容">
