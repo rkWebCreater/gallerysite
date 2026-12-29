@@ -15,11 +15,6 @@ export const DeckCardFrame: React.FC<DeckCardFrameProps> = ({ section, children 
     <>
       <header className={styles.cardChrome}>
         <div className={styles.cardChromeMeta}>
-          {isCover && (
-            <span className={styles.cardChromeLogo} lang="en" aria-label="RK Portfolio">
-              {PORTFOLIO_PROFILE.monogram}
-            </span>
-          )}
           <span className={styles.cardChromeIndex}>{section.index}</span>
           <span className={styles.cardChromeDivider} aria-hidden="true">
             /
@@ -31,7 +26,10 @@ export const DeckCardFrame: React.FC<DeckCardFrameProps> = ({ section, children 
 
         {isCover ? (
           <span className={styles.cardChromeEdition} lang="en">
-            {PORTFOLIO_PROFILE.edition}
+            <span className={styles.cardChromeLogo} aria-label="RK">
+              {PORTFOLIO_PROFILE.monogram}
+            </span>
+            <span>{PORTFOLIO_PROFILE.edition}</span>
           </span>
         ) : (
           <span className={styles.cardChromeLabel}>{section.labelJa}</span>
