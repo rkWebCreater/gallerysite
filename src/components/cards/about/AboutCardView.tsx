@@ -1,6 +1,7 @@
 import React from 'react';
-import { PORTFOLIO_PROFILE } from '../../../data/portfolioData';
+import { CAPABILITY_PILLARS, PORTFOLIO_PROFILE } from '../../../data/portfolioData';
 import primitives from '../../../styles/primitives.module.css';
+import { cx } from '../../../utils/classNames';
 import styles from './AboutCardView.module.css';
 
 export const AboutCardView: React.FC = () => {
@@ -9,74 +10,67 @@ export const AboutCardView: React.FC = () => {
       <div className={primitives.sectionHeading}>
         <h2 className={primitives.sectionTitle}>
           <span className={primitives.sectionTitleEn} lang="en">
-            About {PORTFOLIO_PROFILE.nameEn}
+            Profile
           </span>
-          <span className={primitives.sectionTitleJa}>プロフィール・ツール・リモート適性</span>
+          <span className={primitives.sectionTitleJa}>プロフィール・対応領域</span>
         </h2>
+        <p className={primitives.sectionCaption}>
+          フルリモート対応 · 企画〜編集・実装まで一貫
+        </p>
       </div>
 
-      <div className={styles.aboutGrid}>
-        <div className={styles.aboutBio}>
-          <div className={styles.aboutPortrait} aria-hidden="true">
-            <span className={styles.aboutMonogram} lang="en">
-              {PORTFOLIO_PROFILE.monogram}
-            </span>
-            <div className={styles.aboutCaption}>
-              <span className={styles.aboutCaptionName}>{PORTFOLIO_PROFILE.nameJa}</span>
-              <span className={styles.aboutCaptionRole}>{PORTFOLIO_PROFILE.roleJa}</span>
-            </div>
+      <div className={styles.bioBar}>
+        <span className={styles.monogram} lang="en" aria-hidden="true">
+          {PORTFOLIO_PROFILE.monogram}
+        </span>
+        <div className={styles.bioText}>
+          <div className={styles.bioHead}>
+            <span className={styles.bioName}>{PORTFOLIO_PROFILE.nameJa}</span>
+            <span className={styles.bioRole}>{PORTFOLIO_PROFILE.roleJa}</span>
           </div>
-
-          <dl className={styles.factsGrid}>
-            {PORTFOLIO_PROFILE.profileFacts.map((fact) => (
-              <div key={fact.label} className={styles.factItem}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className={styles.aboutParagraphs}>
-            {PORTFOLIO_PROFILE.bioParagraphs.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
+          <p className={styles.bioSummary}>{PORTFOLIO_PROFILE.bioSummary}</p>
         </div>
+      </div>
 
-        <div className={styles.aboutSide}>
-          <div className={styles.panelBox}>
-            <h3 className={primitives.subEyebrow}>対応可能な技術・ツール</h3>
-            <div className={styles.toolGroups}>
-              {PORTFOLIO_PROFILE.toolGroups.map((group) => (
-                <div key={group.category} className={styles.toolGroup}>
-                  <span className={styles.toolGroupLabel}>{group.category}</span>
-                  <ul className={primitives.tagList} role="list">
-                    {group.tools.map((tool) => (
-                      <li key={tool} className={primitives.tagChip}>
-                        {tool}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+      <div className={styles.pillarGrid}>
+        {CAPABILITY_PILLARS.map((pillar) => (
+          <section
+            key={pillar.id}
+            className={cx(styles.pillarCard, pillar.isPrimary && styles.pillarCardPrimary)}
+          >
+            <div className={styles.pillarTop}>
+              <span className={styles.pillarIndex} lang="en">
+                {pillar.index}
+              </span>
+              {pillar.isPrimary && (
+                <span className={styles.primaryTag} lang="en">
+                  MAIN
+                </span>
+              )}
             </div>
-          </div>
 
-          <div className={styles.panelBox}>
-            <h3 className={primitives.subEyebrow}>フルリモートで大切にしている3つの視点</h3>
-            <ol className={styles.principlesList} role="list">
-              {PORTFOLIO_PROFILE.principles.map((item) => (
-                <li key={item.label} className={styles.principlesItem}>
-                  <span className={styles.principlesLabel} lang="en">
-                    {item.label}
-                  </span>
-                  <p className={styles.principlesText}>{item.text}</p>
+            <h3 className={styles.pillarTitle}>{pillar.titleJa}</h3>
+            <p className={styles.pillarSummary}>{pillar.summary}</p>
+
+            <ul className={cx(primitives.tagList, styles.pillarTags)} role="list">
+              {pillar.tags.map((tag) => (
+                <li key={tag} className={cx(primitives.tagChip, styles.pillarTag)}>
+                  {tag}
                 </li>
               ))}
-            </ol>
-          </div>
-        </div>
+            </ul>
+          </section>
+        ))}
       </div>
+
+      <ul className={styles.highlightStrip} role="list" aria-label="進行スタイル">
+        {PORTFOLIO_PROFILE.remoteHighlights.map((item) => (
+          <li key={item.label} className={styles.highlightItem}>
+            <span className={styles.highlightLabel}>{item.label}</span>
+            <span className={styles.highlightText}>{item.text}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

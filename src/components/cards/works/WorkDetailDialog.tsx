@@ -52,12 +52,12 @@ export const WorkDetailDialog: React.FC<WorkDetailDialogProps> = ({ work, onClos
         work && (
           <>
             <span className={styles.num} lang="en">
-              {work.number}
+              Work {work.number}
             </span>
             <span aria-hidden="true">·</span>
             <span lang="en">{work.year}</span>
             <span aria-hidden="true">·</span>
-            <span lang="en">{work.category}</span>
+            <span>{work.shortCategory}</span>
           </>
         )
       }
@@ -66,7 +66,7 @@ export const WorkDetailDialog: React.FC<WorkDetailDialogProps> = ({ work, onClos
         <>
           {variants && (
             <div className={styles.variantBar} role="group" aria-label="言語・バージョン切り替え">
-              <span className={styles.variantLabel}>言語・バージョン切替</span>
+              <span className={styles.variantLabel}>言語・バージョン</span>
               <div className={styles.variantButtons}>
                 {variants.map((variant) => {
                   const isCurrent = activeVariant?.id === variant.id;
@@ -132,74 +132,62 @@ export const WorkDetailDialog: React.FC<WorkDetailDialogProps> = ({ work, onClos
               <p className={styles.subtitle}>{work.subtitle}</p>
             </div>
 
-            <div className={styles.actionGroup}>
-              {work.url && (
-                <a
-                  href={work.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cx(primitives.button, primitives.buttonSolid, primitives.buttonSmall)}
-                >
-                  <span>サイトを開く</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {work.repoUrl && (
-                <a
-                  href={work.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cx(primitives.button, primitives.buttonGhost, primitives.buttonSmall)}
-                >
-                  <span>GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
+            {(work.url || work.repoUrl) && (
+              <div className={styles.actionGroup}>
+                {work.url && (
+                  <a
+                    href={work.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cx(primitives.button, primitives.buttonSolid, primitives.buttonSmall)}
+                  >
+                    <span>サイトを開く</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {work.repoUrl && (
+                  <a
+                    href={work.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cx(primitives.button, primitives.buttonGhost, primitives.buttonSmall)}
+                  >
+                    <span>GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           <dl className={styles.specs}>
             <div>
-              <dt lang="en">Role</dt>
+              <dt>担当範囲</dt>
               <dd>{work.role}</dd>
             </div>
             <div>
-              <dt lang="en">Period</dt>
+              <dt>制作期間</dt>
               <dd>{work.period}</dd>
             </div>
             <div>
-              <dt lang="en">Team</dt>
+              <dt>体制</dt>
               <dd>{work.team}</dd>
-            </div>
-            <div>
-              <dt lang="en">Year</dt>
-              <dd>{work.year}</dd>
             </div>
           </dl>
 
           <div className={styles.story}>
-            <section>
-              <h3>Challenge / 課題・狙い</h3>
+            <section className={styles.storyItem}>
+              <h3>課題</h3>
               <p>{work.challenge}</p>
             </section>
-            <section>
-              <h3>Approach / 設計・制作の工夫</h3>
+            <section className={styles.storyItem}>
+              <h3>工夫</h3>
               <p>{work.approach}</p>
             </section>
-            <section>
-              <h3>Outcome / 成果・運用メリット</h3>
+            <section className={styles.storyItem}>
+              <h3>成果</h3>
               <p>{work.outcome}</p>
             </section>
-            {work.points.length > 0 && (
-              <section className={styles.pointsBox}>
-                <h3>Key Points / アピールポイント</h3>
-                <ul className={styles.pointsList} role="list">
-                  {work.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
           </div>
 
           <div className={styles.deliverables}>

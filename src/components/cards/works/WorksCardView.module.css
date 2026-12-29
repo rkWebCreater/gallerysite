@@ -9,7 +9,9 @@
     min-inline-size: 0;
   }
 
-  .workFeatureCard {
+  .workCard {
+    position: relative;
+    cursor: pointer;
     padding: var(--space-3);
     border-radius: var(--radius-inner);
     border: 1px solid var(--border-hairline);
@@ -21,26 +23,34 @@
     transition:
       border-color 150ms ease-out,
       background-color 150ms ease-out,
-      box-shadow 150ms ease-out;
+      box-shadow 150ms ease-out,
+      scale 140ms ease-out;
   }
 
-  .workFeatureCard:hover {
+  .workCard:hover {
     border-color: var(--border-strong);
     background: #ffffff;
     box-shadow: 0 10px 24px -14px rgb(var(--ink-rgb) / 0.16);
+  }
+
+  .workCard:has(.workTrigger:active) {
+    scale: 0.99;
+  }
+
+  .workCard:has(.workTrigger:focus-visible) {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 3px;
   }
 
   .workMedia {
     position: relative;
     display: block;
     inline-size: 100%;
-    padding: 0;
-    aspect-ratio: 16 / 9.2;
+    aspect-ratio: 16 / 9.5;
     border-radius: 0.6rem;
     overflow: hidden;
     border: 1px solid rgb(var(--ink-rgb) / 0.08);
     background: var(--media-surface);
-    text-align: start;
   }
 
   .workMediaPortrait {
@@ -77,26 +87,20 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .workFeatureCard:hover .workMediaImgContain,
-    .workFeatureCard:hover .workMediaImgCover {
+    .workCard:hover .workMediaImgContain,
+    .workCard:hover .workMediaImgCover {
       scale: 1.03;
     }
   }
 
-  .workBadges {
-    position: absolute;
-    inset-block-start: 0.48rem;
-    inset-inline-start: 0.48rem;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-  }
-
   .mediaBadge {
-    padding: 0.12rem 0.48rem;
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    z-index: 2;
+    padding: 0.14rem 0.52rem;
     border-radius: var(--radius-pill);
-    font-size: 0.65rem;
+    font-size: 0.66rem;
     font-weight: var(--weight-bold);
     letter-spacing: 0.03em;
   }
@@ -106,102 +110,121 @@
     color: #ffffff;
   }
 
-  .mediaBadgeLight {
-    background: rgb(255 255 255 / 0.92);
-    color: var(--ink-primary);
-  }
-
-  .workYear {
-    position: absolute;
-    inset-block-start: 0.48rem;
-    inset-inline-end: 0.48rem;
-    z-index: 2;
-    padding: 0.12rem 0.48rem;
-    border-radius: var(--radius-pill);
-    background: rgb(255 255 255 / 0.9);
-    font-size: 0.66rem;
-    font-weight: var(--weight-medium);
-    color: var(--ink-primary);
+  .mediaBadgeLive {
+    background: var(--accent-blue);
+    color: #ffffff;
   }
 
   .workContent {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.48rem;
+    gap: 0.32rem;
     padding-inline: 0.15rem;
   }
 
   .workTopline {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-2);
-    font-size: 0.68rem;
-    color: var(--ink-muted);
+    gap: 0.35rem;
+    font-size: 0.7rem;
   }
 
   .workNum {
     font-weight: var(--weight-bold);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: var(--accent-blue);
+    font-variant-numeric: tabular-nums;
   }
 
-  .workPeriod {
-    font-size: 0.68rem;
-    color: var(--ink-secondary);
+  .workDot {
+    color: rgb(var(--ink-rgb) / 0.3);
+  }
+
+  .workCategory {
     font-weight: var(--weight-medium);
+    color: var(--ink-muted);
   }
 
   .workTitle {
-    font-family: var(--font-serif-ja);
-    font-size: 0.96rem;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
     font-weight: var(--weight-bold);
-    line-height: 1.38;
-    font-feature-settings: 'palt' 1;
+    line-height: 1.35;
     color: var(--ink-primary);
   }
 
+  .workTrigger {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  /* base.css の :active { scale: 0.98 } による包含ブロック変化を防ぎ、カード全体をクリック可能にする */
+  .workTrigger:active:not(:disabled) {
+    scale: none;
+  }
+
+  .workTrigger:focus-visible {
+    outline: none;
+  }
+
+  .workTrigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: var(--radius-inner);
+  }
+
   .workSubtitle {
-    font-size: 0.74rem;
-    font-weight: var(--weight-regular);
-    line-height: 1.5;
+    font-size: 0.78rem;
+    font-weight: var(--weight-light);
+    line-height: 1.48;
     color: var(--ink-secondary);
   }
 
-  .workTools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-block-start: 0.1rem;
-  }
-
-  .workToolChip {
-    padding: 0.12rem 0.46rem;
-    border-radius: var(--radius-pill);
-    background: #ffffff;
-    border: 1px solid var(--border-hairline);
-    font-size: 0.65rem;
-    font-weight: var(--weight-medium);
-    color: var(--ink-secondary);
-  }
-
-  .workActions {
+  .workFooter {
     margin-block-start: auto;
+    padding-block-start: 0.35rem;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-2);
-    padding-block-start: var(--space-2);
+    font-size: 0.72rem;
   }
 
-  .workSiteLink {
-    border-color: rgb(var(--accent-blue-rgb) / 0.35);
+  .detailHint {
+    font-weight: var(--weight-semibold);
+    color: var(--ink-muted);
+    transition:
+      color 140ms ease-out,
+      transform 140ms ease-out;
+  }
+
+  .workCard:hover .detailHint {
+    color: var(--accent-blue);
+    transform: translateX(2px);
+  }
+
+  .liveLink {
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    font-weight: var(--weight-semibold);
     color: var(--accent-blue-deep);
+    text-decoration: none;
+    border-block-end: 1px solid rgb(var(--accent-blue-rgb) / 0.35);
+    line-height: 1.25;
   }
 
-  .workSiteLink:hover {
+  .liveLink:hover {
+    color: var(--accent-blue);
     border-color: var(--accent-blue);
   }
 

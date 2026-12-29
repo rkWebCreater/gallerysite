@@ -1,128 +1,73 @@
 @layer components {
   .contactLayout {
-    justify-content: space-between;
     gap: var(--space-5);
   }
 
-  .contactHero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-5) var(--space-6);
+  .panel {
+    margin-block: auto;
+    padding: clamp(var(--space-6), 4vw, 2.5rem);
     border-radius: var(--radius-inner);
     background: var(--surface-subtle);
     border: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
   }
 
-  .contactTitle {
-    font-family: var(--font-serif-ja);
-    font-size: clamp(1.1rem, 0.95rem + 0.72vw, 1.48rem);
+  .headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.85rem);
     font-weight: var(--weight-bold);
-    line-height: 1.55;
-    font-feature-settings: 'palt' 1;
-    max-inline-size: 40ch;
-    word-break: auto-phrase;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
   }
 
-  .contactDesc {
-    font-size: 0.84rem;
-    font-weight: var(--weight-regular);
-    line-height: 1.75;
+  .desc {
+    font-size: 0.875rem;
+    font-weight: var(--weight-light);
+    line-height: 1.65;
     color: var(--ink-secondary);
-    max-inline-size: 58ch;
+    max-inline-size: 52ch;
   }
 
-  .contactActions {
+  .topicPills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .topicPill {
+    padding: 0.24rem 0.68rem;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid var(--border-hairline);
+    font-size: 0.74rem;
+    font-weight: var(--weight-medium);
+    color: var(--ink-secondary);
+  }
+
+  .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     padding-block-start: var(--space-2);
   }
 
-  .contactFooterGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-    padding-block-start: var(--space-1);
-    align-items: start;
-  }
-
-  .topicBox {
-    padding: var(--space-4);
-    border-radius: var(--radius-inner);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-hairline);
-  }
-
-  .topicList {
-    margin-block-start: var(--space-3);
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding-inline-start: 1.1rem;
-    list-style: disc;
-    font-size: 0.8rem;
-    line-height: 1.55;
-    color: var(--ink-secondary);
-  }
-
-  .socialList {
-    margin-block-start: var(--space-3);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-
-  .socialLink {
-    min-block-size: 2.5rem;
-    padding: 0.5rem 0.78rem;
-    border-radius: 0.6rem;
-    border: 1px solid var(--border-hairline);
-    background: #ffffff;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    transition:
-      border-color 150ms ease-out,
-      background-color 150ms ease-out;
-  }
-
-  .socialLink:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-subtle);
-  }
-
-  .socialName {
-    font-size: 0.8125rem;
-    font-weight: var(--weight-semibold);
-    color: var(--ink-primary);
-  }
-
-  .socialHandle {
-    font-size: 0.6875rem;
-    color: var(--ink-muted);
-  }
-
-  .colophonNote {
-    margin-block-start: var(--space-4);
-    padding: var(--space-3);
+  .devNote {
+    padding: var(--space-3) var(--space-4);
     border-radius: 0.65rem;
     border: 1px dashed var(--accent-blue);
     background: var(--card-surface-1);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
-  .colophonHint {
-    font-size: 0.72rem;
-    line-height: 1.6;
+  .devHint {
+    font-size: 0.74rem;
+    line-height: 1.55;
     color: var(--ink-secondary);
-  }
-
-  @media (max-width: 720px) {
-    .contactFooterGrid {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 }

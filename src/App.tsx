@@ -7,7 +7,6 @@ import {
   ContactCardView,
   GalleryCardView,
   IntroCardView,
-  ServiceCardView,
   WorkDetailDialog,
   WorksCardView,
 } from './components/cards';
@@ -28,8 +27,9 @@ import { prefersReducedMotion } from './utils/motion';
 function findSectionIndexByHash(hash: string): number {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
   if (!normalized) return -1;
-  // 旧ハッシュ（#capabilities）からのアクセスも後方互換で #service へ案内
-  const targetId = normalized === 'capabilities' ? 'service' : normalized;
+  // 旧ハッシュ（#service / #capabilities）からのアクセスも後方互換で #about へ案内
+  const targetId =
+    normalized === 'service' || normalized === 'capabilities' ? 'about' : normalized;
   return DECK_SECTIONS.findIndex((s) => s.id === targetId);
 }
 
@@ -118,10 +118,8 @@ export const App: React.FC = () => {
         case 'intro':
           return (
             <IntroCardView
-              onOpenWork={(work) => setSelectedWork(work)}
               onJumpToWorks={() => handleNavigateById('works')}
               onJumpToGallery={() => handleNavigateById('gallery')}
-              onJumpToAbout={() => handleNavigateById('about')}
             />
           );
         case 'works':
@@ -135,8 +133,6 @@ export const App: React.FC = () => {
           );
         case 'about':
           return <AboutCardView />;
-        case 'service':
-          return <ServiceCardView />;
         case 'contact':
           return <ContactCardView />;
       }

@@ -195,6 +195,7 @@
   .cardChromeLogo {
     display: inline-grid;
     place-items: center;
+    margin-inline-end: var(--space-1);
     min-inline-size: 1.6rem;
     min-block-size: 1.6rem;
     padding-inline: 0.32rem;
@@ -202,11 +203,11 @@
     border: 1px solid rgb(147 197 253 / 0.35);
     background: linear-gradient(135deg, var(--ink-primary-hover) 0%, var(--ink-primary) 100%);
     color: #ffffff;
-    font-family: var(--font-serif-ja);
+    font-family: var(--font-display);
     font-size: 0.8125rem;
     font-weight: var(--weight-extrabold);
     line-height: 1;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.02em;
     box-shadow:
       2px 2px 0 var(--accent-blue),
       0 3px 8px rgb(var(--ink-rgb) / 0.18);

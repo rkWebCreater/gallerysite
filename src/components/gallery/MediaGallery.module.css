@@ -110,6 +110,7 @@
   .card {
     position: relative;
     contain: layout style paint;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -119,13 +120,18 @@
     background: var(--surface-subtle);
     transition:
       background-color 140ms ease-out,
-      border-color 140ms ease-out;
+      border-color 140ms ease-out,
+      scale 140ms ease-out;
   }
 
   .card:hover {
     border-color: var(--border-strong);
     background: #ffffff;
     box-shadow: 0 8px 20px -10px rgb(var(--ink-rgb) / 0.12);
+  }
+
+  .card:has(.cardButton:active) {
+    scale: 0.985;
   }
 
   .card:has(.cardButton:focus-visible) {
@@ -147,10 +153,16 @@
     outline: none;
   }
 
+  /* base.css の :active { scale: 0.98 } が包含ブロックを作って ::after のクリック判定を外すのを防ぐ */
+  .cardButton:active:not(:disabled) {
+    scale: none;
+  }
+
   .cardButton::after {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 4;
     border-radius: var(--radius-inner);
   }
 
@@ -261,18 +273,19 @@
     flex-direction: column;
     gap: var(--space-1);
     padding-inline: var(--space-1);
+    pointer-events: none;
   }
 
   .category {
     font-size: 0.6875rem;
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-regular);
     letter-spacing: 0.06em;
     color: var(--ink-muted);
   }
 
   .title {
     font-size: 0.84rem;
-    font-weight: var(--weight-bold);
+    font-weight: var(--weight-semibold);
     line-height: 1.38;
     color: var(--ink-primary);
   }

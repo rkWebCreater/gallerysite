@@ -9,6 +9,7 @@ export const ContactCardView: React.FC = () => {
   const { email, inquiryFormUrl, responseTime, acceptableTopics } = PORTFOLIO_PROFILE.contact;
   const hasEmail = Boolean(email.trim());
   const hasFormUrl = Boolean(inquiryFormUrl.trim());
+  const hasDirectContact = hasEmail || hasFormUrl;
 
   const handleCopyEmail = async () => {
     if (!hasEmail) return;
@@ -23,104 +24,97 @@ export const ContactCardView: React.FC = () => {
 
   return (
     <div className={cx(primitives.sectionLayout, styles.contactLayout)}>
-      <div className={styles.contactHero}>
-        <span className={primitives.subEyebrow} lang="en">
-          CONTACT — {PORTFOLIO_PROFILE.nameEn}
-        </span>
-        <h2 className={styles.contactTitle}>
-          フルリモート採用・業務委託・制作のご相談をお気軽にお問い合わせください。
+      <div className={primitives.sectionHeading}>
+        <h2 className={primitives.sectionTitle}>
+          <span className={primitives.sectionTitleEn} lang="en">
+            Contact
+          </span>
+          <span className={primitives.sectionTitleJa}>お問い合わせ</span>
         </h2>
-        <p className={styles.contactDesc}>
-          Web広告動画の制作からWeb制作・自動化ツール開発まで、柔軟にご相談いただけます。{responseTime}
+      </div>
+
+      <div className={styles.panel}>
+        <h3 className={styles.headline}>制作・採用のご相談はお気軽に。</h3>
+        <p className={styles.desc}>
+          フルリモートでのWeb広告動画制作・Web実装・業務委託に対応しています。{responseTime}
         </p>
 
-        {(hasEmail || hasFormUrl) && (
-          <div className={styles.contactActions}>
-            {hasEmail && (
-              <>
-                <a
-                  href={`mailto:${email}`}
-                  className={cx(primitives.button, primitives.buttonSolid)}
-                >
-                  <span>メールで問い合わせる</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <button
-                  type="button"
-                  className={cx(primitives.button, primitives.buttonGhost)}
-                  onClick={handleCopyEmail}
-                >
-                  <span>{copied ? 'コピーしました' : `${email} をコピー`}</span>
-                </button>
-              </>
-            )}
-            {hasFormUrl && (
+        <ul className={styles.topicPills} role="list" aria-label="ご相談内容">
+          {acceptableTopics.map((topic) => (
+            <li key={topic} className={styles.topicPill}>
+              {topic}
+            </li>
+          ))}
+        </ul>
+
+        <div className={styles.actions}>
+          {hasEmail && (
+            <>
               <a
-                href={inquiryFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cx(
-                  primitives.button,
-                  hasEmail ? primitives.buttonGhost : primitives.buttonSolid
-                )}
+                href={`mailto:${email}`}
+                className={cx(primitives.button, primitives.buttonSolid)}
               >
-                <span>お問い合わせフォームを開く</span>
+                <span>メールで問い合わせる</span>
                 <span aria-hidden="true">↗</span>
               </a>
-            )}
-          </div>
-        )}
-      </div>
-
-      <div className={styles.contactFooterGrid}>
-        <div className={styles.topicBox}>
-          <h3 className={primitives.subEyebrow}>ご相談いただける内容</h3>
-          <ul className={styles.topicList} role="list">
-            {acceptableTopics.map((topic) => (
-              <li key={topic}>{topic}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className={primitives.subEyebrow} lang="en">
-            LINKS
-          </h3>
-          <ul className={styles.socialList} role="list">
-            {PORTFOLIO_PROFILE.socials.map((soc) => (
-              <li key={soc.label}>
-                <a
-                  href={soc.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.socialLink}
-                >
-                  <span className={styles.socialName} lang="en">
-                    {soc.label}
-                  </span>
-                  <span className={styles.socialHandle} lang="en">
-                    {soc.handle} ↗
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          {import.meta.env.DEV && !hasEmail && !hasFormUrl && (
-            <div className={styles.colophonNote}>
-              <h3 className={primitives.subEyebrow} lang="en">
-                DEV SETUP GUIDE
-              </h3>
-              <p className={styles.colophonHint}>
-                <code className={primitives.inlineCode}>src/data/portfolioData.ts</code> の{' '}
-                <code className={primitives.inlineCode}>contact.email</code> または{' '}
-                <code className={primitives.inlineCode}>contact.inquiryFormUrl</code>{' '}
-                を設定すると、メール送信・コピーボタン・フォームボタンが自動で表示されます（この案内は本番ビルドには出力されません）。
-              </p>
-            </div>
+              <button
+                type="button"
+                className={cx(primitives.button, primitives.buttonGhost)}
+                onClick={handleCopyEmail}
+              >
+                <span>{copied ? 'コピーしました' : 'アドレスをコピー'}</span>
+              </button>
+            </>
           )}
+
+          {hasFormUrl && (
+            <a
+              href={inquiryFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cx(
+                primitives.button,
+                hasEmail ? primitives.buttonGhost : primitives.buttonSolid
+              )}
+            >
+              <span>お問い合わせフォーム</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+
+          {PORTFOLIO_PROFILE.socials.map((soc) => (
+            <a
+              key={soc.label}
+              href={soc.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cx(
+                primitives.button,
+                hasDirectContact ? primitives.buttonGhost : primitives.buttonSolid
+              )}
+            >
+              <span>
+                {soc.label} — {soc.handle}
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
         </div>
       </div>
+
+      {import.meta.env.DEV && !hasDirectContact && (
+        <div className={styles.devNote}>
+          <span className={primitives.subEyebrow} lang="en">
+            DEV SETUP GUIDE
+          </span>
+          <p className={styles.devHint}>
+            <code className={primitives.inlineCode}>src/data/portfolioData.ts</code> の{' '}
+            <code className={primitives.inlineCode}>contact.email</code> または{' '}
+            <code className={primitives.inlineCode}>contact.inquiryFormUrl</code>{' '}
+            を設定すると、メール送信・コピー・フォームボタンが表示されます（本番ビルドには出力されません）。
+          </p>
+        </div>
+      )}
     </div>
   );
 };

@@ -221,10 +221,10 @@ const ALTERNATE_VARIANT_FILENAMES = new Set<string>(
 
 /** ギャラリーの表示順（完全固定順。新規追加ファイルは末尾にファイル名順で自動追加） */
 const ORDERED_GALLERY_FILENAMES = [
-  'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
   'PV_Anker_100W_CM_ja.mp4',
-  'PV_Botanica_Lab_Skincare_CM_ja.mp4',
   'pv-marketing-agency-ja.mp4',
+  'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
+  'PV_Botanica_Lab_Skincare_CM_ja.mp4',
   'PV_Hotel_Lume_Tokyo_City_Hotel_ja.mp4',
   'PV_Kiriya_Stay_Forest_Hotel_ja.mp4',
   'PV_Recruit_Manufacturing_Day_ja.mp4',
