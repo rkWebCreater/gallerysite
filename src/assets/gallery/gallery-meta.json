@@ -69,7 +69,7 @@
       "Figma"
     ]
   },
-  "banner-photo-app.jpg": {
+  "banner-photo-app.webp": {
     "title": "写真共有アプリ「デイフォト」広告バナー",
     "category": "Ad Banner",
     "year": "2026",
@@ -82,7 +82,7 @@
     "title": "Anker Prime 100W 縦型CM",
     "category": "Web Ad / Video",
     "year": "2026",
-    "description": "スマホ撮影素材のみ（4K動画4カット＋写真1枚）から制作した60fps縦型CM。指の動きに同期したUI演出とSE連動で質感を高め、日英・ナレ有無の3パターンへ展開しています。",
+    "description": "スマホ撮影素材のみ（4K動画4カット＋写真1枚）から制作した60fps縦型CM。指の動きに同期したUI演出とSE連動で質感を高め、日英・ナレ有無の3パターンへ展開しています。\n\n音声：VOICEVOX:玄野武宏",
     "tools": [
       "VertiCut（自作編集ツール）",
       "Python / FFmpeg",
@@ -203,6 +203,29 @@
     "category": "Web Ad / Video",
     "year": "2026",
     "description": "請求書AI自動照合SaaS「ClearBill」漫画PR動画の英語版。海外向け展開を想定し、吹き出し・UIテキスト・音声まで日本語版と同一構成でローカライズしています。",
+    "tools": [
+      "VertiCut（自作編集ツール）",
+      "構成・絵コンテ設計",
+      "モーショングラフィックス"
+    ]
+  },
+  "PV_AssetPath_NISA_Manga_HookA_ja.mp4": {
+    "title": "シサンパス 新NISA 漫画PR動画",
+    "category": "Web Ad / Video",
+    "year": "2026",
+    "description": "新NISAの積立診断サービス「シサンパス（AssetPath）」を想定した縦型漫画PR動画。口座開設後に放置してしまう悩みへの共感から、3問で無理のない積立ペースを可視化するシミュレーションUI、無料診断CTAまでを日英2言語で展開しました。\n\n音声：VOICEVOX:春日部つむぎ / VOICEVOX:青山龍星",
+    "tools": [
+      "VertiCut（自作編集ツール）",
+      "構成・絵コンテ設計",
+      "モーショングラフィックス",
+      "VOICEVOX"
+    ]
+  },
+  "PV_AssetPath_NISA_Manga_HookA_en.mp4": {
+    "title": "AssetPath New NISA Manga PR Video (English Ver.)",
+    "category": "Web Ad / Video",
+    "year": "2026",
+    "description": "新NISA積立診断サービス「シサンパス（AssetPath）」漫画PR動画の英語版。吹き出し・シミュレーションUI・ナレーションまで日本語版と同一構成でローカライズしています。",
     "tools": [
       "VertiCut（自作編集ツール）",
       "構成・絵コンテ設計",

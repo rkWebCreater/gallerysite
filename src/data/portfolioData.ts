@@ -76,12 +76,12 @@ export const PORTFOLIO_PROFILE = {
   nameJa: 'RK',
   nameEn: 'RK',
   monogram: 'RK',
-  roleEn: 'Web Ad Video Creator & Web Developer',
+  roleEn: 'Web Ad Creator',
   roleJa: 'Web広告動画制作 / Web制作・自動化ツール開発',
   edition: 'PORTFOLIO — 2026',
   headline: '成果につながるWeb広告動画と、Web・ツール開発。',
   lead: '縦型広告の企画・編集から、React / TS 実装・制作自動化まで一貫して対応いたします。',
-  coverScopeTags: ['9:16 Ad Video', 'React / TypeScript', 'Python / FFmpeg'],
+  coverScopeTags: ['9:16 Ad Video', 'UI / UX', 'React / TypeScript', 'Python / FFmpeg'],
   bioSummary:
     'Webデザインの経験を土台に、スマホ視聴に最適化した縦型Web広告動画を制作しています。視認性や導線を意識した構成設計から、Web実装・制作自動化まで一貫対応します。',
   socials: [
@@ -212,7 +212,7 @@ export const SELECTED_WORKS: WorkItem[] = [
     role: '撮影・レタッチ・モーション・編集',
     period: '約4日',
     team: '個人制作',
-    tools: ['スマホ4K撮影', 'Python / FFmpeg', 'VertiCut', 'VOICEVOX'],
+    tools: ['スマホ4K撮影', 'Python / FFmpeg', 'VertiCut', 'VOICEVOX:玄野武宏'],
     imageSrc: ankerPoster,
     isPortraitMedia: true,
     videoSrc: ankerVideoJa,
@@ -226,7 +226,7 @@ export const SELECTED_WORKS: WorkItem[] = [
     approach:
       '静止画の切り抜き・色調補正をPythonで処理し、指の動きに同期した3ポート点灯UIと瞬間反転カットを設計。同一データから3パターンを生成しました。',
     outcome:
-      '限られた素材でも構成・色調・SE同期で商品の質感を高められることを実証。日本語（ナレあり/なし）・英語版の切替再生に対応しています。',
+      '限られた素材でも構成・色調・SE同期で商品の質感を高められることを実証。日本語（ナレあり/なし）・英語版の切替再生に対応しています。（音声：VOICEVOX:玄野武宏）',
   },
   {
     id: 'verticut-editor',

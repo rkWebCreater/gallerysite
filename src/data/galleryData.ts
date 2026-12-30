@@ -216,6 +216,17 @@ const VIDEO_VARIANT_CONFIG: Record<
       },
     ],
   },
+  'pv_assetpath_nisa_manga_hooka_ja.mp4': {
+    primaryLabel: '日本語',
+    badge: '日/英',
+    alternates: [
+      {
+        id: 'en',
+        label: 'English',
+        filename: 'PV_AssetPath_NISA_Manga_HookA_en.mp4',
+      },
+    ],
+  },
 };
 
 // バリアントに統合された別ファイルは一覧の独立カードとしては除外する
@@ -231,6 +242,7 @@ const ORDERED_GALLERY_FILENAMES = [
   'pv-marketing-agency-ja.mp4',
   'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
   'PV_ClearBill_Manga_PR_ja.mp4',
+  'PV_AssetPath_NISA_Manga_HookA_ja.mp4',
   'PV_Botanica_Lab_Skincare_CM_ja.mp4',
   'PV_Hotel_Lume_Tokyo_City_Hotel_ja.mp4',
   'PV_Kiriya_Stay_Forest_Hotel_ja.mp4',
@@ -239,7 +251,7 @@ const ORDERED_GALLERY_FILENAMES = [
   'poketype-checker-demo.mp4',
   'optus.webp',
   'web-onigiri.webp',
-  'banner-photo-app.jpg',
+  'banner-photo-app.webp',
 ] as const;
 
 const galleryOrderMap = new Map<string, number>(
