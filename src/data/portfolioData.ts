@@ -76,14 +76,14 @@ export const PORTFOLIO_PROFILE = {
   nameJa: 'RK',
   nameEn: 'RK',
   monogram: 'RK',
-  roleEn: 'Web Ad Creator',
-  roleJa: 'Web広告動画制作 / Web制作・自動化ツール開発',
+  roleEn: 'Web Designer / Ad Video Creator',
+  roleJa: 'Webデザイン・フロントエンド実装 / Web広告動画制作',
   edition: 'PORTFOLIO — 2026',
-  headline: '成果につながるWeb広告動画と、Web・ツール開発。',
-  lead: '縦型広告の企画・編集から、React / TS 実装・制作自動化まで一貫して対応いたします。',
-  coverScopeTags: ['9:16 Ad Video', 'UI / UX', 'React / TypeScript', 'Python / FFmpeg'],
+  headline: '伝わるWebデザイン・実装と、成果につながる広告動画。',
+  lead: 'UIデザイン・React / TS 実装から、縦型広告の企画・編集、制作自動化まで一貫して対応いたします。',
+  coverScopeTags: ['Web Design / UI', 'React / TypeScript', '9:16 Ad Video', 'Python / FFmpeg'],
   bioSummary:
-    'Webデザインの経験を土台に、スマホ視聴に最適化した縦型Web広告動画を制作しています。視認性や導線を意識した構成設計から、Web実装・制作自動化まで一貫対応します。',
+    'Webデザイン・フロントエンド実装と、スマホ視聴に最適化した縦型Web広告動画の両軸で制作を行っています。視認性や導線を意識したUI・構成設計から、React / TS 実装、制作自動化まで一貫対応します。',
   socials: [
     { label: 'GitHub', handle: 'github.com/rkWebCreater', href: 'https://github.com/rkWebCreater/' },
   ],
@@ -152,25 +152,26 @@ export const DECK_SECTIONS: DeckSectionMeta[] = [
 /** 04 プロフィールカードに表示する対応領域・スキル（旧 About + Service を統合） */
 export const CAPABILITY_PILLARS: CapabilityPillar[] = [
   {
-    id: 'ad-video',
+    id: 'web-dev',
     index: '01',
+    titleJa: 'Webデザイン・UI実装',
+    summary: 'LP・WebサイトのUI設計からReact / TS実装まで一貫制作',
+    tags: ['UI / Webデザイン', 'Figma', 'React / TypeScript', 'HTML / CSS'],
+    isPrimary: true,
+  },
+  {
+    id: 'ad-video',
+    index: '02',
     titleJa: 'Web広告・縦型動画',
     summary: 'フック設計から60fps編集・日英量産まで一貫制作',
     tags: ['9:16 広告構成', 'モーショングラフィックス', '色調補正・SE同期', '日英・A/Bテスト'],
     isPrimary: true,
   },
   {
-    id: 'web-dev',
-    index: '02',
-    titleJa: 'Web制作・UI実装',
-    summary: 'LP・WebアプリのUI設計からフロントエンド実装まで',
-    tags: ['React / TypeScript', 'HTML / CSS', 'Vite', 'Figma'],
-  },
-  {
     id: 'automation',
     index: '03',
-    titleJa: '制作自動化・効率化',
-    summary: '自作ツールと自動化基盤で修正・量産を高速化',
+    titleJa: '制作自動化・ツール開発',
+    summary: '自作ツールと自動化基盤で制作・修正スピードを向上',
     tags: ['VertiCut（自作）', 'Python / FFmpeg', 'Git / GitHub', 'AIワークフロー'],
   },
 ];

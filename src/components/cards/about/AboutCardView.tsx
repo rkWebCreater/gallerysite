@@ -44,7 +44,7 @@ export const AboutCardView: React.FC = () => {
               </span>
               {pillar.isPrimary && (
                 <span className={styles.primaryTag} lang="en">
-                  MAIN
+                  CORE
                 </span>
               )}
             </div>
