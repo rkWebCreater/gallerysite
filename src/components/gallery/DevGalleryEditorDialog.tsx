@@ -6,6 +6,7 @@ import {
 } from '../../data/galleryData';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
+import { getCurrentYear } from '../../utils/date';
 import { ModalDialog } from '../ui/ModalDialog';
 import styles from './DevGalleryEditorDialog.module.css';
 
@@ -124,7 +125,7 @@ const MetaFormFields: React.FC<MetaFormFieldsProps> = ({
           className={styles.input}
           value={form.year}
           onChange={(e) => onChange((f) => ({ ...f, year: e.target.value }))}
-          placeholder="例: 2026"
+          placeholder={`例: ${getCurrentYear()}`}
         />
       </label>
     </div>

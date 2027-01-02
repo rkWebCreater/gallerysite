@@ -1,5 +1,6 @@
 import React from 'react';
 import { cx } from '../../utils/classNames';
+import { getCurrentYear } from '../../utils/date';
 import styles from './AmbientBackdrop.module.css';
 
 const CROSSHAIR_CORNERS = [styles.crossTL, styles.crossTR, styles.crossBL, styles.crossBR] as const;
@@ -14,7 +15,7 @@ const MARQUEE_SEGMENTS: MarqueeSegment[] = [
   { text: 'WEB DESIGN', outline: true },
   { text: 'VISUAL CRAFT' },
   { text: 'MOTION & VIDEO', outline: true },
-  { text: 'CREATIVE ARCHIVE 2026' },
+  { text: `CREATIVE ARCHIVE ${getCurrentYear()}` },
   { text: 'PRACTICAL UI', outline: true },
 ];
 

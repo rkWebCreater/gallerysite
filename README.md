@@ -155,4 +155,5 @@ git push
 | パス | 役割 |
 | --- | --- |
 | `classNames.ts` | 条件付きクラス名を結合する `cx()` ヘルパー |
+| `date.ts` | 現在の西暦年を動的に取得する `getCurrentYear()` ヘルパー |
 | `motion.ts` | OS の「視差効果を減らす（`prefers-reduced-motion`）」判定 |

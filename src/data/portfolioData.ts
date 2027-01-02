@@ -8,6 +8,7 @@ import ankerVideoJa from '../assets/gallery/videos/PV_Anker_100W_CM_ja.mp4';
 import roastLabVideo from '../assets/gallery/videos/PV_RoastLab_Coffee_Sub_Ad_ja.mp4';
 import vertiCutVideo from '../assets/gallery/videos/short-video-editor-demo.mp4';
 import ankerVideoNoNarration from '../assets/gallery/variants/PV_Anker_100W_CM_ja_no_narration.mp4';
+import { getCurrentYear } from '../utils/date';
 import type { VideoVariant } from './galleryData';
 
 export type ArtworkVariant = 'nomad-cafe-info';
@@ -76,7 +77,7 @@ export const PORTFOLIO_PROFILE = {
   monogram: 'RK',
   roleEn: 'Web Designer / Ad Video Creator',
   roleJa: 'Webデザイン・フロントエンド実装 / Web広告動画制作',
-  edition: 'PORTFOLIO — 2026',
+  edition: `PORTFOLIO — ${getCurrentYear()}`,
   headline: '伝わるWebデザイン・実装と、成果につながる広告動画。',
   lead: 'UIデザイン・React / TS 実装から、縦型広告の企画・編集、制作自動化まで一貫して対応いたします。',
   coverScopeTags: ['Web Design / UI', 'React / TypeScript', '9:16 Ad Video', 'Python / FFmpeg'],

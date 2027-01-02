@@ -1,4 +1,5 @@
 import React from 'react';
+import { getCurrentYear } from '../../utils/date';
 import styles from './EditorialArtwork.module.css';
 import { useSvgIdPrefix } from './useSvgIdPrefix';
 
@@ -214,7 +215,7 @@ export const CoverPlateArtwork: React.FC = () => {
             fontFamily="var(--font-display)"
             fontStyle="italic"
           >
-            2026
+            {getCurrentYear()}
           </text>
 
           {/* ライトスキャン：淡いアイスブルー〜白の自然な光沢が定期的に斜め横断 */}
