@@ -54,7 +54,7 @@
   }
 
   .workMediaPortrait {
-    background: #0d1729;
+    background: var(--media-surface-dark);
   }
 
   .workMediaBackdrop {

@@ -55,11 +55,15 @@ export const WorksCardView: React.FC<WorksCardViewProps> = ({ onOpenWork }) => {
                           src={work.imageSrc}
                           alt=""
                           className={styles.workMediaBackdrop}
+                          decoding="async"
+                          draggable={false}
                         />
                         <img
                           src={work.imageSrc}
                           alt=""
                           className={styles.workMediaImgContain}
+                          decoding="async"
+                          draggable={false}
                         />
                       </>
                     ) : (
@@ -67,6 +71,8 @@ export const WorksCardView: React.FC<WorksCardViewProps> = ({ onOpenWork }) => {
                         src={work.imageSrc}
                         alt=""
                         className={styles.workMediaImgCover}
+                        decoding="async"
+                        draggable={false}
                       />
                     )
                   ) : work.artwork ? (

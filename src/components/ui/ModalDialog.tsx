@@ -68,6 +68,9 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
       aria-labelledby={titleId}
       onClose={handleNativeClose}
       onPointerDown={handlePointerDown}
+      onPointerCancel={() => {
+        pointerDownOnBackdropRef.current = false;
+      }}
       onClick={handleClick}
     >
       {open && (

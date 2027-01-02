@@ -18,6 +18,7 @@ export const DeckControls: React.FC<DeckControlsProps> = ({
   onNavigate,
 }) => {
   const count = sections.length;
+  if (count === 0) return null;
   const isSingle = count <= 1;
   const prevIndex = wrapIndex(activeIndex - 1, count);
   const nextIndex = wrapIndex(activeIndex + 1, count);

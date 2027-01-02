@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import React, { useId } from 'react';
 import type { WorkItem } from '../../../data/portfolioData';
+import { useVideoVariantPlayer } from '../../../hooks/useVideoVariantPlayer';
 import primitives from '../../../styles/primitives.module.css';
 import { cx } from '../../../utils/classNames';
 import { WorkArtwork } from '../../artwork';
@@ -13,33 +14,20 @@ interface WorkDetailDialogProps {
 
 export const WorkDetailDialog: React.FC<WorkDetailDialogProps> = ({ work, onClose }) => {
   const titleId = useId();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [activeVariantId, setActiveVariantId] = useState<string | null>(null);
-  const pendingSwitchRef = useRef<{ time: number; shouldPlay: boolean } | null>(null);
-
-  const variants = work?.videoVariants && work.videoVariants.length > 1 ? work.videoVariants : null;
-  const activeVariant = variants
-    ? variants.find((v) => v.id === activeVariantId) ?? variants[0]
-    : null;
-  const effectiveVideoSrc = activeVariant?.src ?? work?.videoSrc;
-
-  useEffect(() => {
-    setActiveVariantId(null);
-    pendingSwitchRef.current = null;
-  }, [work?.id]);
-
-  const handleSelectVariant = useCallback(
-    (variantId: string) => {
-      if (!variants || activeVariant?.id === variantId) return;
-      const video = videoRef.current;
-      pendingSwitchRef.current = {
-        time: video ? video.currentTime || 0 : 0,
-        shouldPlay: video ? !video.paused : false,
-      };
-      setActiveVariantId(variantId);
-    },
-    [activeVariant?.id, variants]
-  );
+  const {
+    videoRef,
+    variants,
+    activeVariant,
+    effectiveSrc: effectiveVideoSrc,
+    effectivePoster,
+    selectVariant: handleSelectVariant,
+    handleLoadedMetadata,
+  } = useVideoVariantPlayer({
+    resetKey: work?.id,
+    baseSrc: work?.videoSrc,
+    basePoster: work?.imageSrc,
+    variants: work?.videoVariants,
+  });
 
   return (
     <ModalDialog
@@ -99,23 +87,11 @@ export const WorkDetailDialog: React.FC<WorkDetailDialogProps> = ({ work, onClos
                 key={effectiveVideoSrc}
                 className={styles.videoPlayer}
                 src={effectiveVideoSrc}
-                poster={work.imageSrc}
+                poster={effectivePoster}
                 controls
                 playsInline
                 preload="metadata"
-                onLoadedMetadata={(e) => {
-                  const pending = pendingSwitchRef.current;
-                  if (!pending) return;
-                  pendingSwitchRef.current = null;
-                  const video = e.currentTarget;
-                  const safeTime = Number.isFinite(video.duration)
-                    ? Math.min(pending.time, Math.max(0, video.duration - 0.05))
-                    : pending.time;
-                  video.currentTime = safeTime;
-                  if (pending.shouldPlay) {
-                    video.play().catch(() => {});
-                  }
-                }}
+                onLoadedMetadata={handleLoadedMetadata}
               />
             ) : work.imageSrc ? (
               <img src={work.imageSrc} alt={work.title} className={styles.imagePreview} />

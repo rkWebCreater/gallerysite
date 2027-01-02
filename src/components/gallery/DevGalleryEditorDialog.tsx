@@ -46,7 +46,7 @@ function parseToolsText(text: string): string[] {
     .filter(Boolean);
 }
 
-function formToMeta(form: FormFields): GalleryAssetMeta {
+function formToMeta(form: FormFields, preservedAlt?: string): GalleryAssetMeta {
   const tools = parseToolsText(form.toolsText);
   return {
     title: form.title.trim() || undefined,
@@ -54,6 +54,7 @@ function formToMeta(form: FormFields): GalleryAssetMeta {
     year: form.year.trim() || undefined,
     description: form.description.trim() || undefined,
     tools: tools.length > 0 ? tools : undefined,
+    alt: preservedAlt?.trim() || undefined,
   };
 }
 
@@ -251,7 +252,7 @@ export const DevGalleryEditorDialog: React.FC<DevGalleryEditorDialogProps> = ({
     const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(file.name);
     setUploadForm({
       title: formatTitleFromFilename(file.name),
-      category: isVideo ? 'Video / Motion' : 'Web Design',
+      category: isVideo ? 'Web Ad / Video' : 'Web Design',
       year: String(new Date().getFullYear()),
       description: '',
       toolsText: '',
@@ -265,7 +266,7 @@ export const DevGalleryEditorDialog: React.FC<DevGalleryEditorDialogProps> = ({
     setIsSaving(true);
     setStatusMessage(null);
     try {
-      const meta = formToMeta(editForm);
+      const meta = formToMeta(editForm, selectedItem?.alt);
       const res = await fetch('/__dev/gallery/meta', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -422,11 +423,11 @@ export const DevGalleryEditorDialog: React.FC<DevGalleryEditorDialogProps> = ({
       </div>
 
       <datalist id={categoryListId}>
+        <option value="Web Ad / Video" />
+        <option value="Web App / Demo" />
         <option value="Web Design" />
-        <option value="Graphic Design" />
-        <option value="UI / Visual" />
-        <option value="Web App / Demo Video" />
-        <option value="Video / Motion" />
+        <option value="Ad Banner" />
+        <option value="Design / Visual" />
       </datalist>
 
       {tab === 'edit' && selectedItem && (

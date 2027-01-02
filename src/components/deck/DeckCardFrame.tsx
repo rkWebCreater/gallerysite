@@ -26,9 +26,7 @@ export const DeckCardFrame: React.FC<DeckCardFrameProps> = ({ section, children 
 
         {isCover ? (
           <span className={styles.cardChromeEdition} lang="en">
-            <span className={styles.cardChromeLogo} aria-label="RK">
-              {PORTFOLIO_PROFILE.monogram}
-            </span>
+            <span className={styles.cardChromeLogo}>{PORTFOLIO_PROFILE.monogram}</span>
             <span>{PORTFOLIO_PROFILE.edition}</span>
           </span>
         ) : (

@@ -1,8 +1,8 @@
 /** 03 ギャラリー本体：用途別フィルタ、作品グリッド、ライトボックス、DEV限定編集UIを統合する */
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  formatTitleFromFilename,
-  getGalleryItems,
+  GALLERY_ITEMS,
+  applyGalleryAssetMeta,
   type GalleryAssetMeta,
   type GalleryGroup,
   type GalleryItem,
@@ -32,7 +32,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
   items,
   onLightboxOpenChange,
 }) => {
-  const baseItems = useMemo(() => items ?? getGalleryItems(), [items]);
+  const baseItems = items ?? GALLERY_ITEMS;
   const [devMetaOverrides, setDevMetaOverrides] = useState<Record<string, GalleryAssetMeta>>({});
   const [filter, setFilter] = useState<GalleryFilter>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -50,31 +50,21 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
       if (!item.assetFilename || !(item.assetFilename in devMetaOverrides)) {
         return item;
       }
-      const override = devMetaOverrides[item.assetFilename];
-      return {
-        ...item,
-        title: override.title?.trim() || formatTitleFromFilename(item.assetFilename),
-        category:
-          override.category?.trim() || (item.type === 'video' ? 'Web Ad / Video' : 'Design / Visual'),
-        year: override.year?.trim() || undefined,
-        description: override.description?.trim() || undefined,
-        tools: override.tools && override.tools.length > 0 ? override.tools : undefined,
-      };
+      return applyGalleryAssetMeta(item, devMetaOverrides[item.assetFilename]);
     });
   }, [baseItems, devMetaOverrides]);
 
-  const adVideoCount = useMemo(
-    () => allItems.filter((i) => i.group === 'ad-video').length,
-    [allItems]
-  );
-  const webAppCount = useMemo(
-    () => allItems.filter((i) => i.group === 'web-app').length,
-    [allItems]
-  );
-  const visualCount = useMemo(
-    () => allItems.filter((i) => i.group === 'visual').length,
-    [allItems]
-  );
+  const { adVideoCount, webAppCount, visualCount } = useMemo(() => {
+    let adVideo = 0;
+    let webApp = 0;
+    let visual = 0;
+    for (const item of allItems) {
+      if (item.group === 'ad-video') adVideo += 1;
+      else if (item.group === 'web-app') webApp += 1;
+      else visual += 1;
+    }
+    return { adVideoCount: adVideo, webAppCount: webApp, visualCount: visual };
+  }, [allItems]);
 
   const filterOptions: Array<{ value: GalleryFilter; label: string; count: number }> = [
     { value: 'all', label: 'すべて', count: allItems.length },
@@ -176,6 +166,7 @@ export const MediaGallery: React.FC<MediaGalleryProps> = ({
             <GalleryCardThumb
               key={item.id}
               item={item}
+              priority={idx < 6}
               isLightboxOpen={isLightboxOpen}
               onOpen={() => setLightboxIndex(idx)}
             />

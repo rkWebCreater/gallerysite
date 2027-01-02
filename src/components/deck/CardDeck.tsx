@@ -9,11 +9,17 @@ import { DeckControls } from './DeckControls';
 import {
   COMPACT_DECK_MEDIA_QUERY,
   DRAG_ROTATION_FACTOR,
+  MAX_VISIBLE_STACK,
   OUTGOING_DURATION_MS,
   formatCardTransform,
   getStackGeometry,
   wrapIndex,
 } from './deckGeometry';
+
+const STACK_DEPTHS = Array.from(
+  { length: MAX_VISIBLE_STACK },
+  (_, i) => MAX_VISIBLE_STACK - 1 - i
+);
 import { useDeckGestures } from './useDeckGestures';
 import { type OutgoingState, useDeckTransitions } from './useDeckTransitions';
 
@@ -145,15 +151,15 @@ export const CardDeck: React.FC<CardDeckProps> = ({
     dragPillRef,
   });
 
+  if (count === 0) return null;
+
   const nextSection = sections[wrapIndex(activeIndex + 1, count)];
 
   // 表示中のカードを奥から手前に並べ、アクティブなカード（depth 0）を最前面にする
-  const orderedIndices = [3, 2, 1, 0]
-    .filter((depth) => depth < count)
-    .map((depth) => ({
-      depth,
-      sectionIndex: wrapIndex(activeIndex + depth, count),
-    }));
+  const orderedIndices = STACK_DEPTHS.filter((depth) => depth < count).map((depth) => ({
+    depth,
+    sectionIndex: wrapIndex(activeIndex + depth, count),
+  }));
 
   return (
     <div ref={deckWrapperRef} className={styles.deckWrapper}>
@@ -191,7 +197,7 @@ export const CardDeck: React.FC<CardDeckProps> = ({
                 isDealIn && styles.isDealingIn
               )}
               style={cardStyle}
-              inert={!isActive ? true : undefined}
+              inert={!isActive}
               aria-label={isActive ? `${section.index} ${section.labelJa}` : undefined}
               aria-hidden={!isActive ? true : undefined}
               onPointerDown={isActive ? handlePointerDown : undefined}

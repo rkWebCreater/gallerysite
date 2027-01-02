@@ -183,7 +183,7 @@
   }
 
   .framePortrait {
-    background: #0d1729;
+    background: var(--media-surface-dark);
   }
 
   .mediaBackdrop {

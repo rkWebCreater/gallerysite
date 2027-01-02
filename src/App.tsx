@@ -20,13 +20,12 @@ import {
   type WorkItem,
 } from './data/portfolioData';
 import utilities from './styles/utilities.module.css';
-import { cx } from './utils/classNames';
 import { prefersReducedMotion } from './utils/motion';
 
 /** URLハッシュ（#works など）を DECK_SECTIONS のインデックスへ変換する */
 function findSectionIndexByHash(hash: string): number {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
-  if (!normalized) return -1;
+  if (!normalized) return 0;
   // 旧ハッシュ（#service / #capabilities）からのアクセスも後方互換で #about へ案内
   const targetId =
     normalized === 'service' || normalized === 'capabilities' ? 'about' : normalized;
@@ -144,7 +143,7 @@ export const App: React.FC = () => {
     <div className={styles.pageShell}>
       <AmbientBackdrop paused={isModalOpen} />
 
-      <a href="#main-deck" className={cx(utilities.skipLink, utilities.visuallyHidden)}>
+      <a href="#main-deck" className={utilities.skipLink}>
         メインカードへスキップ
       </a>
 

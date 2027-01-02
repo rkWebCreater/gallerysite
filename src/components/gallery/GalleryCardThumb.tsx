@@ -1,6 +1,6 @@
 /** ギャラリー一覧の1作品カード：縦長メディアはぼかし背景＋containで上下切れを防止し、ホバー時のみ動画プレビューを重ねる */
-import React, { useEffect, useRef, useState } from 'react';
-import type { GalleryItem } from '../../data/galleryData';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type { GalleryItem, GalleryMediaType } from '../../data/galleryData';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
 import { prefersReducedMotion } from '../../utils/motion';
@@ -10,15 +10,33 @@ import styles from './MediaGallery.module.css';
 interface GalleryCardThumbProps {
   item: GalleryItem;
   onOpen: () => void;
+  /** ファーストビュー付近のサムネイルは eager 読み込みにする */
+  priority?: boolean;
   /** ライトボックス表示中は一覧側 <video> のマウントを止め、同一URLのキャッシュ競合を防ぐ */
   isLightboxOpen?: boolean;
 }
 
 const HOVER_PREVIEW_DELAY_MS = 280;
+const PORTRAIT_ASPECT_RATIO = 1.15;
+const TALL_IMAGE_ASPECT_RATIO = 1.4;
+const NARROW_IMAGE_MAX_RATIO = 1.38;
+
+function classifyMediaAspect(
+  naturalWidth: number,
+  naturalHeight: number,
+  type: GalleryMediaType
+) {
+  const isPortraitMedia = naturalHeight > naturalWidth * PORTRAIT_ASPECT_RATIO;
+  const isTallImage = type === 'image' && naturalHeight > naturalWidth * TALL_IMAGE_ASPECT_RATIO;
+  const isContainImage =
+    type === 'image' && !isTallImage && naturalWidth / naturalHeight < NARROW_IMAGE_MAX_RATIO;
+  return { isPortraitMedia, isTallImage, isContainImage };
+}
 
 export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
   item,
   onOpen,
+  priority = false,
   isLightboxOpen = false,
 }) => {
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -33,6 +51,7 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
 
   const previewPoster = item.poster ?? item.thumbSrc;
   const hasPosterOverlayMode = item.type === 'video' && Boolean(item.src) && Boolean(previewPoster);
+  const imgLoading = priority ? 'eager' : 'lazy';
 
   useEffect(() => {
     setMediaError(false);
@@ -40,12 +59,10 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
     setIsVideoReady(false);
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
-      const tall = item.type === 'image' && img.naturalHeight > img.naturalWidth * 1.4;
-      const narrowForFrame =
-        item.type === 'image' && !tall && img.naturalWidth / img.naturalHeight < 1.38;
-      setIsPortraitMedia(img.naturalHeight > img.naturalWidth * 1.15);
-      setIsTallImage(tall);
-      setIsContainImage(narrowForFrame);
+      const aspect = classifyMediaAspect(img.naturalWidth, img.naturalHeight, item.type);
+      setIsPortraitMedia(aspect.isPortraitMedia);
+      setIsTallImage(aspect.isTallImage);
+      setIsContainImage(aspect.isContainImage);
     } else {
       setIsPortraitMedia(false);
       setIsTallImage(false);
@@ -53,20 +70,20 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
     }
   }, [item.src, item.type, item.poster, item.thumbSrc]);
 
-  const cancelHoverTimer = () => {
+  const cancelHoverTimer = useCallback(() => {
     if (hoverTimerRef.current !== null) {
       window.clearTimeout(hoverTimerRef.current);
       hoverTimerRef.current = null;
     }
-  };
+  }, []);
 
   useEffect(() => {
     return () => {
       cancelHoverTimer();
     };
-  }, []);
+  }, [cancelHoverTimer]);
 
-  const stopPreview = () => {
+  const stopPreview = useCallback(() => {
     cancelHoverTimer();
     const video = videoRef.current;
     if (video) {
@@ -78,22 +95,13 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
     }
     setIsHoverPreviewing(false);
     setIsVideoReady(false);
-  };
+  }, [cancelHoverTimer]);
 
   useEffect(() => {
-    if (!isLightboxOpen) return;
-    cancelHoverTimer();
-    const video = videoRef.current;
-    if (video) {
-      if (!video.paused) {
-        video.pause();
-      }
-      video.removeAttribute('src');
-      video.load();
+    if (isLightboxOpen) {
+      stopPreview();
     }
-    setIsHoverPreviewing(false);
-    setIsVideoReady(false);
-  }, [isLightboxOpen]);
+  }, [isLightboxOpen, stopPreview]);
 
   const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.pointerType !== 'mouse') return;
@@ -139,7 +147,7 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
                     src={previewPoster}
                     alt=""
                     aria-hidden="true"
-                    loading="eager"
+                    loading={imgLoading}
                     decoding="async"
                     draggable={false}
                   />
@@ -149,14 +157,19 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
                   className={cx(styles.media, isPortraitMedia && styles.mediaContain)}
                   src={previewPoster}
                   alt={item.alt || item.title}
-                  loading="eager"
+                  loading={imgLoading}
                   decoding="async"
                   draggable={false}
                   width={640}
                   height={420}
                   onLoad={(e) => {
                     const img = e.currentTarget;
-                    setIsPortraitMedia(img.naturalHeight > img.naturalWidth * 1.15);
+                    const aspect = classifyMediaAspect(
+                      img.naturalWidth,
+                      img.naturalHeight,
+                      item.type
+                    );
+                    setIsPortraitMedia(aspect.isPortraitMedia);
                   }}
                   onError={() => setMediaError(true)}
                 />
@@ -217,17 +230,20 @@ export const GalleryCardThumb: React.FC<GalleryCardThumbProps> = ({
                 )}
                 src={item.src}
                 alt={item.alt || item.title}
-                loading="eager"
+                loading={imgLoading}
                 decoding="async"
                 draggable={false}
                 width={640}
                 height={420}
                 onLoad={(e) => {
                   const img = e.currentTarget;
-                  const tall = img.naturalHeight > img.naturalWidth * 1.4;
-                  const narrowForFrame = !tall && img.naturalWidth / img.naturalHeight < 1.38;
-                  setIsTallImage(tall);
-                  setIsContainImage(narrowForFrame);
+                  const aspect = classifyMediaAspect(
+                    img.naturalWidth,
+                    img.naturalHeight,
+                    item.type
+                  );
+                  setIsTallImage(aspect.isTallImage);
+                  setIsContainImage(aspect.isContainImage);
                 }}
                 onError={() => setMediaError(true)}
               />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_PROFILE } from '../../../data/portfolioData';
 import primitives from '../../../styles/primitives.module.css';
 import { cx } from '../../../utils/classNames';
@@ -6,17 +6,32 @@ import styles from './ContactCardView.module.css';
 
 export const ContactCardView: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const { email, inquiryFormUrl, responseTime, acceptableTopics } = PORTFOLIO_PROFILE.contact;
   const hasEmail = Boolean(email.trim());
   const hasFormUrl = Boolean(inquiryFormUrl.trim());
   const hasDirectContact = hasEmail || hasFormUrl;
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleCopyEmail = async () => {
     if (!hasEmail) return;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopied(false);
+      }, 2200);
     } catch {
       setCopied(false);
     }

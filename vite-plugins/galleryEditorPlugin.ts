@@ -141,9 +141,14 @@ function readJsonBody(req: IncomingMessage, maxBytes = 1024 * 1024): Promise<unk
   });
 }
 
+function getFileStem(filename: string): string {
+  const ext = path.extname(filename);
+  return filename.slice(0, filename.length - ext.length);
+}
+
 async function resolveUniqueFilename(dir: string, filename: string): Promise<string> {
   const ext = path.extname(filename);
-  const stem = filename.slice(0, filename.length - ext.length) || 'gallery-item';
+  const stem = getFileStem(filename) || 'gallery-item';
   let candidate = `${stem}${ext}`;
   let suffix = 2;
 
@@ -357,8 +362,7 @@ async function syncAllVideoPosters(root: string, logger?: SyncLogger): Promise<v
   const isCi = Boolean(process.env.CI);
 
   for (const filename of videoFiles) {
-    const ext = path.extname(filename);
-    const stem = filename.slice(0, filename.length - ext.length);
+    const stem = getFileStem(filename);
     activeStems.add(stem.toLowerCase());
 
     const videoPath = path.join(videosDir, filename);
@@ -537,8 +541,7 @@ export function videoPosterSyncPlugin(): Plugin {
           debounceTimers.delete(key);
           void enqueue(async () => {
             const filename = path.basename(filePath);
-            const ext = path.extname(filename);
-            const stem = filename.slice(0, filename.length - ext.length);
+            const stem = getFileStem(filename);
             const posterPath = path.join(postersDir, `${stem}.jpg`);
 
             const videoStat = await fsp.stat(filePath).catch(() => null);
@@ -581,19 +584,17 @@ export function videoPosterSyncPlugin(): Plugin {
 
         void enqueue(async () => {
           const filename = path.basename(filePath);
-          const ext = path.extname(filename);
-          const stem = filename.slice(0, filename.length - ext.length);
+          const stem = getFileStem(filename);
           const lowerStem = stem.toLowerCase();
 
           let hasSiblingWithSameStem = false;
           try {
             const entries = await fsp.readdir(videosDir, { withFileTypes: true });
-            hasSiblingWithSameStem = entries.some((entry) => {
+            hasSiblingWithSameStem = entries.some((entry: fs.Dirent) => {
               if (!entry.isFile()) return false;
               const entryExt = path.extname(entry.name);
               if (!VIDEO_EXTS.has(entryExt.toLowerCase())) return false;
-              const entryStem = entry.name.slice(0, entry.name.length - entryExt.length);
-              return entryStem.toLowerCase() === lowerStem;
+              return getFileStem(entry.name).toLowerCase() === lowerStem;
             });
           } catch {
             // videos ディレクトリ削除時などは後続でポスター削除
@@ -752,7 +753,7 @@ export function galleryEditorPlugin(): Plugin {
 
           const originalStat = await fsp.stat(rawTempPath);
           const originalSize = originalStat.size;
-          const stem = sanitized.slice(0, sanitized.length - ext.length) || 'gallery-item';
+          const stem = getFileStem(sanitized) || 'gallery-item';
 
           let sourceToSave = rawTempPath;
           let targetFilename = sanitized;

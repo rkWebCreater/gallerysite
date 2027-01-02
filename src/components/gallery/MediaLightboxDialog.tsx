@@ -1,6 +1,7 @@
 /** ギャラリー詳細ライトボックス：画像の拡大/幅フィット表示、動画再生、前後ナビゲーションとキーボード操作を提供する */
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { GalleryItem } from '../../data/galleryData';
+import { useVideoVariantPlayer } from '../../hooks/useVideoVariantPlayer';
 import primitives from '../../styles/primitives.module.css';
 import { cx } from '../../utils/classNames';
 import { prefersReducedMotion } from '../../utils/motion';
@@ -30,31 +31,32 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
   const titleId = useId();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [mediaError, setMediaError] = useState(false);
   const [isMediaLoading, setIsMediaLoading] = useState(false);
   const [viewMode, setViewMode] = useState<ImageViewMode>('fit');
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [isTallImage, setIsTallImage] = useState<boolean>(false);
-  const [activeVariantId, setActiveVariantId] = useState<string | null>(null);
-  const pendingVariantSwitchRef = useRef<{ time: number; shouldPlay: boolean } | null>(null);
 
   const item = activeIndex !== null ? items[activeIndex] ?? null : null;
   const count = items.length;
   const isVideoItem = item?.type === 'video';
-  const videoVariants =
-    isVideoItem && item?.variants && item.variants.length > 1 ? item.variants : null;
-  const activeVariant = videoVariants
-    ? videoVariants.find((v) => v.id === activeVariantId) ?? videoVariants[0]
-    : null;
-  const effectiveSrc = activeVariant?.src ?? item?.src;
-
-  // 別作品へ切り替えたときのみバリアント選択と待機中のシーク状態をリセット
-  useEffect(() => {
-    setActiveVariantId(null);
-    pendingVariantSwitchRef.current = null;
-  }, [activeIndex]);
+  const {
+    videoRef,
+    variants: videoVariants,
+    activeVariant,
+    effectiveSrc,
+    effectivePoster,
+    isSwitchingVariant,
+    selectVariant: handleSelectVariant,
+    handleLoadedMetadata,
+  } = useVideoVariantPlayer({
+    resetKey: activeIndex,
+    baseSrc: item?.src,
+    basePoster: item?.poster,
+    variants: isVideoItem ? item?.variants : undefined,
+    playWhenIdleOnSwitch: () => !prefersReducedMotion(),
+  });
 
   // 作品切り替え時にズーム倍率・スクロール位置・読み込み状態を確実にリセット
   // 既にキャッシュ済みの画像/動画は即時読み込み完了扱いにし、スピナー残留を防ぐ
@@ -127,7 +129,7 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
   }, [zoomScale]);
 
   const handleZoomOut = useCallback(() => {
-    const prev = [...ZOOM_STEPS].reverse().find((step) => step < zoomScale) ?? 1;
+    const prev = ZOOM_STEPS.findLast((step) => step < zoomScale) ?? 1;
     setZoomScale(prev);
     setViewMode(prev > 1 ? 'zoom' : 'fit');
     if (prev === 1) {
@@ -196,19 +198,6 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
     }
   };
 
-  const handleSelectVariant = useCallback(
-    (variantId: string) => {
-      if (!videoVariants || activeVariant?.id === variantId) return;
-      const video = videoRef.current;
-      pendingVariantSwitchRef.current = {
-        time: video ? video.currentTime || 0 : 0,
-        shouldPlay: video ? !video.paused : !prefersReducedMotion(),
-      };
-      setActiveVariantId(variantId);
-    },
-    [activeVariant?.id, videoVariants]
-  );
-
   const showPlaceholder = !effectiveSrc || mediaError;
   const isImageScrollable = item?.type === 'image' && !showPlaceholder && viewMode !== 'fit';
   const canZoomIn = zoomScale < ZOOM_STEPS[ZOOM_STEPS.length - 1];
@@ -254,7 +243,7 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
           {!showPlaceholder && effectiveSrc && (
             <div
               className={styles.viewerToolbar}
-              role="toolbar"
+              role="group"
               aria-label={item.type === 'video' ? '動画表示・音声切り替え' : '表示サイズ調整'}
             >
               {videoVariants && (
@@ -363,27 +352,13 @@ export const MediaLightboxDialog: React.FC<MediaLightboxDialogProps> = ({
                     key={effectiveSrc}
                     className={cx(styles.media, styles.mediaVideo)}
                     src={effectiveSrc}
-                    poster={item.poster}
+                    poster={effectivePoster}
                     controls
                     playsInline
                     muted={false}
-                    autoPlay={!prefersReducedMotion() && pendingVariantSwitchRef.current === null}
+                    autoPlay={!prefersReducedMotion() && !isSwitchingVariant}
                     preload="auto"
-                    onLoadedMetadata={(e) => {
-                      const pending = pendingVariantSwitchRef.current;
-                      if (!pending) return;
-                      pendingVariantSwitchRef.current = null;
-                      const video = e.currentTarget;
-                      const safeTime = Number.isFinite(video.duration)
-                        ? Math.min(pending.time, Math.max(0, video.duration - 0.05))
-                        : pending.time;
-                      video.currentTime = safeTime;
-                      if (pending.shouldPlay) {
-                        video.play().catch(() => {});
-                      } else {
-                        video.pause();
-                      }
-                    }}
+                    onLoadedMetadata={handleLoadedMetadata}
                     // Safari や自動再生オフ環境でもローディング表示が残らないよう複数イベントで解除する
                     onLoadedData={() => setIsMediaLoading(false)}
                     onCanPlay={() => setIsMediaLoading(false)}

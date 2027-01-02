@@ -30,7 +30,7 @@ function resolveSiteUrl(): string | null {
   return null;
 }
 
-/** 公開URLが環境変数で提供されているビルド環境では OGP 画像・URL を絶対URLへ変換する */
+/** 公開URLが環境変数で提供されているビルド環境では OGP 画像・URL・canonical を絶対URLへ変換する */
 function ogMetaUrlPlugin(): Plugin {
   return {
     name: 'rk-og-meta-url',
@@ -40,18 +40,35 @@ function ogMetaUrlPlugin(): Plugin {
 
       const updatedHtml = html.replaceAll('content="/og-image.png"', `content="${siteUrl}/og-image.png"`);
       const hasOgUrl = /property=["']og:url["']/i.test(updatedHtml);
+      const hasCanonical = /rel=["']canonical["']/i.test(updatedHtml);
 
-      if (hasOgUrl) return updatedHtml;
+      const tags: Array<{
+        tag: string;
+        attrs: Record<string, string>;
+        injectTo: 'head';
+      }> = [];
+
+      if (!hasOgUrl) {
+        tags.push({
+          tag: 'meta',
+          attrs: { property: 'og:url', content: `${siteUrl}/` },
+          injectTo: 'head',
+        });
+      }
+
+      if (!hasCanonical) {
+        tags.push({
+          tag: 'link',
+          attrs: { rel: 'canonical', href: `${siteUrl}/` },
+          injectTo: 'head',
+        });
+      }
+
+      if (tags.length === 0) return updatedHtml;
 
       return {
         html: updatedHtml,
-        tags: [
-          {
-            tag: 'meta',
-            attrs: { property: 'og:url', content: `${siteUrl}/` },
-            injectTo: 'head',
-          },
-        ],
+        tags,
       };
     },
   };

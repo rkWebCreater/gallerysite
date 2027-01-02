@@ -1,5 +1,6 @@
 /** ポートフォリオ全体の静的コンテンツ定義（5セクション構成・重複なしの簡潔なコピー設計） */
 import ankerPoster from '../assets/gallery/posters/PV_Anker_100W_CM_ja.jpg';
+import ankerPosterEn from '../assets/gallery/posters/PV_Anker_100W_CM_en.jpg';
 import roastLabPoster from '../assets/gallery/posters/PV_RoastLab_Coffee_Sub_Ad_ja.jpg';
 import vertiCutPoster from '../assets/gallery/posters/short-video-editor-demo.jpg';
 import ankerVideoEn from '../assets/gallery/videos/PV_Anker_100W_CM_en.mp4';
@@ -7,14 +8,11 @@ import ankerVideoJa from '../assets/gallery/videos/PV_Anker_100W_CM_ja.mp4';
 import roastLabVideo from '../assets/gallery/videos/PV_RoastLab_Coffee_Sub_Ad_ja.mp4';
 import vertiCutVideo from '../assets/gallery/videos/short-video-editor-demo.mp4';
 import ankerVideoNoNarration from '../assets/gallery/variants/PV_Anker_100W_CM_ja_no_narration.mp4';
+import type { VideoVariant } from './galleryData';
 
 export type ArtworkVariant = 'nomad-cafe-info';
 
-export interface WorkVideoVariant {
-  id: string;
-  label: string;
-  src: string;
-}
+export type WorkVideoVariant = VideoVariant;
 
 export interface WorkItem {
   id: string;
@@ -218,9 +216,14 @@ export const SELECTED_WORKS: WorkItem[] = [
     isPortraitMedia: true,
     videoSrc: ankerVideoJa,
     videoVariants: [
-      { id: 'ja-voice', label: '日本語（ナレあり）', src: ankerVideoJa },
-      { id: 'ja-no-voice', label: '日本語（ナレなし）', src: ankerVideoNoNarration },
-      { id: 'en', label: 'English', src: ankerVideoEn },
+      { id: 'ja-voice', label: '日本語（ナレあり）', src: ankerVideoJa, poster: ankerPoster },
+      {
+        id: 'ja-no-voice',
+        label: '日本語（ナレなし）',
+        src: ankerVideoNoNarration,
+        poster: ankerPoster,
+      },
+      { id: 'en', label: 'English', src: ankerVideoEn, poster: ankerPosterEn },
     ],
     challenge:
       '専用スタジオがない環境でも、商業品質のプロダクト訴求と多言語展開を再現できることを示す必要がありました。',

@@ -50,7 +50,7 @@ git push
 | --- | --- |
 | `index.html` | HTMLの土台。タイトル・OGP・Google Fonts・ファビコンの読み込み |
 | `package.json` | 使用ライブラリ一覧と `npm run ...` コマンド定義 |
-| `vite.config.ts` | Vite ビルド設定（開発専用ギャラリープラグインの登録） |
+| `vite.config.ts` | Vite ビルド設定（OGP/canonical 絶対URL変換・動画ポスター自動同期・開発専用ギャラリープラグインの登録） |
 | `tsconfig.json` | TypeScript の型チェック設定 |
 | `.gitignore` | Git に上げないファイル（`node_modules`, `dist` 等）の指定 |
 | `public/favicon.svg` | ブラウザタブに表示されるカスタム SVG ファビコン |
@@ -66,7 +66,7 @@ git push
 ### `src/data/`（コンテンツ・データ定義 ※普段いちばん触る場所）
 | パス | 役割 |
 | --- | --- |
-| `portfolioData.ts` | プロフィール、6セクションの目次構成、制作実績（Works）、提供領域（Service）、SNSリンク |
+| `portfolioData.ts` | プロフィール、5セクションの目次構成、代表実績（Works）、対応領域（Skills）、SNSリンク |
 | `galleryData.ts` | `src/assets/gallery/` 内の画像・動画・サムネイル・`gallery-meta.json` を自動読み込みして一覧化する処理 |
 
 ### `src/assets/gallery/`（ギャラリーの実ファイル）
@@ -75,6 +75,7 @@ git push
 | `images/*.webp`, `*.png` | ギャラリーに表示される制作画像ファイル（Webデザイン・バナー等） |
 | `videos/*.mp4` | ギャラリーに表示される制作動画ファイル（PV・デモ動画等） |
 | `posters/*.jpg` | ギャラリー一覧の描画・ドラッグを軽量化するための静止画サムネイル（自動生成） |
+| `variants/*.mp4` | ギャラリー動画の別バージョン（ナレーションなし等・言語/Ver.切替で参照） |
 | `gallery-meta.json` | 各作品のタイトル・カテゴリ・制作年・説明文・使用ツール |
 | `README.md` | ギャラリー追加手順・命名ルールのメモ |
 
@@ -106,18 +107,17 @@ git push
 | `useDeckTransitions.ts` | カード切り替え時の送り出し／差し込みアニメーション状態管理 |
 | `index.ts` | フォルダの外部公開用エントリ |
 
-### `src/components/cards/`（6枚の各カード画面＋実績詳細）
+### `src/components/cards/`（5枚の各カード画面＋実績詳細）
 カードごとにサブフォルダで分けており、`.tsx` と `.module.css` がペアで入っています。
 
 | パス | 役割 |
 | --- | --- |
 | `intro/IntroCardView.*` | **01 表紙（Cover）** カード |
-| `works/WorksCardView.*` | **02 制作実績（Works）** カード |
-| `works/WorkDetailDialog.*` | 制作実績の「制作詳細を見る」クリック時に開くモーダル |
-| `gallery/GalleryCardView.*` | **03 ギャラリー（Design & Video）** カード枠 |
-| `about/AboutCardView.*` | **04 私について（About RK）** カード |
-| `service/ServiceCardView.*` | **05 領域・スキル（Service）** カード |
-| `contact/ContactCardView.*` | **06 お問い合わせ（Contact）** カード |
+| `works/WorksCardView.*` | **02 代表実績（Works）** カード |
+| `works/WorkDetailDialog.*` | 代表実績のクリック時に開く動画再生・制作詳細モーダル |
+| `gallery/GalleryCardView.*` | **03 作品一覧（Archive）** カード枠 |
+| `about/AboutCardView.*` | **04 プロフィール（Profile）** カード（経歴・対応領域・スキルを統合） |
+| `contact/ContactCardView.*` | **05 お問い合わせ（Contact）** カード |
 | `index.ts` | フォルダの外部公開用エントリ |
 
 ### `src/components/gallery/`（ギャラリー機能）
@@ -145,6 +145,11 @@ git push
 | --- | --- |
 | `ModalDialog.tsx` | ネイティブ `<dialog>` ベースの共通モーダル枠（背景クリック閉じ・Esc閉じ対応） |
 | `Icons.tsx` | 閉じる・矢印・プレースホルダーなどの共通SVGアイコン |
+
+### `src/hooks/`（共通カスタムフック）
+| パス | 役割 |
+| --- | --- |
+| `useVideoVariantPlayer.ts` | 動画の言語・バージョン切り替えと再生位置・再生状態の引き継ぎ制御 |
 
 ### `src/utils/`（小さな共通関数）
 | パス | 役割 |

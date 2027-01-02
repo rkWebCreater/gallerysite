@@ -18,11 +18,12 @@
   --accent-blue-rgb: 37 99 235;
   --accent-blue-soft: #93c5fd;
   --accent-blue-deep: #1d4ed8;
-  --accent-blue-dark: #1e3a8a;
   --accent-sky: #0284c7;
   --ink-primary-hover: #1a376b;
   --backdrop-rgb: 10 24 52;
   --media-surface: #e2ecf8;
+  --media-surface-dark: #0d1729;
+  --media-stage-dark: #0b1324;
   --media-stripe-light: #f2f7fe;
   --media-stripe-dark: #e4eefb;
 

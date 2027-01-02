@@ -72,14 +72,14 @@
     flex-shrink: 0;
     inline-size: 100%;
     aspect-ratio: auto;
-    background: #0b1324;
+    background: var(--media-stage-dark);
     display: grid;
     place-items: center;
     max-block-size: min(56dvh, 30rem);
   }
 
   .visualPortrait {
-    background: #0b1324;
+    background: var(--media-stage-dark);
   }
 
   .videoPlayer {
@@ -87,7 +87,7 @@
     inline-size: 100%;
     max-block-size: min(56dvh, 30rem);
     object-fit: contain;
-    background: #0b1324;
+    background: var(--media-stage-dark);
   }
 
   .imagePreview {

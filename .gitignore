@@ -5,3 +5,4 @@ dist-ssr
 *.tsbuildinfo
 .DS_Store
 sales_kit/
+output/

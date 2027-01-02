@@ -4,11 +4,14 @@ import galleryMetaJson from '../assets/gallery/gallery-meta.json';
 export type GalleryMediaType = 'image' | 'video';
 export type GalleryGroup = 'ad-video' | 'web-app' | 'visual';
 
-export interface GalleryMediaVariant {
+export interface VideoVariant {
   id: string;
   label: string;
   src: string;
+  poster?: string;
 }
+
+export type GalleryMediaVariant = VideoVariant;
 
 export interface GalleryItem {
   id: string;
@@ -236,11 +239,12 @@ const ALTERNATE_VARIANT_FILENAMES = new Set<string>(
   )
 );
 
-/** ギャラリーの表示順（完全固定順。新規追加ファイルは末尾にファイル名順で自動追加） */
+/** ギャラリーの表示順（完全固定順。新規追加ファイルは各グループ内の末尾にファイル名順で自動追加） */
 const ORDERED_GALLERY_FILENAMES = [
   'PV_Anker_100W_CM_ja.mp4',
   'pv-marketing-agency-ja.mp4',
   'PV_RoastLab_Coffee_Sub_Ad_ja.mp4',
+  'PV_Koma_Vessel_Plan1_Order_ja.mp4',
   'PV_ClearBill_Manga_PR_ja.mp4',
   'PV_AssetPath_NISA_Manga_HookA_ja.mp4',
   'PV_Botanica_Lab_Skincare_CM_ja.mp4',
@@ -253,6 +257,12 @@ const ORDERED_GALLERY_FILENAMES = [
   'web-onigiri.webp',
   'banner-photo-app.webp',
 ] as const;
+
+const GALLERY_GROUP_ORDER: Record<GalleryGroup, number> = {
+  'ad-video': 0,
+  'web-app': 1,
+  visual: 2,
+};
 
 const galleryOrderMap = new Map<string, number>(
   ORDERED_GALLERY_FILENAMES.map((name, idx) => [name.toLowerCase(), idx])
@@ -275,6 +285,29 @@ function inferGalleryGroup(filename: string, isVideo: boolean, category?: string
   return 'visual';
 }
 
+export function applyGalleryAssetMeta(
+  item: GalleryItem,
+  meta?: GalleryAssetMeta,
+  fallbackDescription?: string
+): GalleryItem {
+  const isVideo = item.type === 'video';
+  const defaultCategory = isVideo ? 'Web Ad / Video' : 'Design / Visual';
+  const category = meta?.category?.trim() || defaultCategory;
+  const filename = item.assetFilename ?? item.id;
+  const description = meta?.description?.trim() || fallbackDescription;
+
+  return {
+    ...item,
+    group: inferGalleryGroup(filename, isVideo, category),
+    title: meta?.title?.trim() || formatTitleFromFilename(filename),
+    category,
+    year: meta?.year?.trim() || undefined,
+    description,
+    tools: meta?.tools && meta.tools.length > 0 ? meta.tools : undefined,
+    alt: meta?.alt?.trim() || undefined,
+  };
+}
+
 const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
   .filter(([path]) => {
     const lowerFilename = getFilename(path).toLowerCase();
@@ -289,8 +322,6 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
     const lowerFilename = filename.toLowerCase();
     const baseName = stripExtension(filename);
     const meta = GALLERY_ASSET_META[filename] ?? GALLERY_ASSET_META[baseName];
-    const description = meta?.description?.trim() || sidecarDescriptions[baseName.toLowerCase()];
-    const category = meta?.category?.trim() || (isVideo ? 'Web Ad / Video' : 'Design / Visual');
     const matchedPoster = isVideo ? posterUrlMap[baseName.toLowerCase()] : undefined;
 
     let variants: GalleryMediaVariant[] | undefined;
@@ -300,15 +331,17 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
       const cfg = VIDEO_VARIANT_CONFIG[lowerFilename];
       if (cfg) {
         const resolvedAlternates: GalleryMediaVariant[] = cfg.alternates
-          .map((alt) => {
+          .map((alt): GalleryMediaVariant | null => {
             const altSrc = mediaUrlMap[alt.filename.toLowerCase()];
-            return altSrc ? { id: alt.id, label: alt.label, src: altSrc } : null;
+            if (!altSrc) return null;
+            const altPoster = posterUrlMap[stripExtension(alt.filename).toLowerCase()];
+            return { id: alt.id, label: alt.label, src: altSrc, poster: altPoster };
           })
           .filter((v): v is GalleryMediaVariant => v !== null);
 
         if (resolvedAlternates.length > 0) {
           variants = [
-            { id: 'default', label: cfg.primaryLabel, src: url },
+            { id: 'default', label: cfg.primaryLabel, src: url, poster: matchedPoster },
             ...resolvedAlternates,
           ];
           variantBadge = cfg.badge;
@@ -316,16 +349,12 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
       }
     }
 
-    return {
+    const baseItem: GalleryItem = {
       id: `auto-gallery-${index}-${path}`,
       type: isVideo ? 'video' : 'image',
-      group: inferGalleryGroup(filename, isVideo, category),
-      title: meta?.title?.trim() || formatTitleFromFilename(path),
-      category,
-      year: meta?.year?.trim() || undefined,
-      description,
-      tools: meta?.tools && meta.tools.length > 0 ? meta.tools : undefined,
-      alt: meta?.alt?.trim() || undefined,
+      group: isVideo ? 'ad-video' : 'visual',
+      title: formatTitleFromFilename(path),
+      category: isVideo ? 'Web Ad / Video' : 'Design / Visual',
       poster: matchedPoster,
       thumbSrc: matchedPoster,
       assetFilename: filename,
@@ -333,6 +362,8 @@ const autoDiscoveredItems: GalleryItem[] = Object.entries(discoveredModules)
       variants,
       variantBadge,
     };
+
+    return applyGalleryAssetMeta(baseItem, meta, sidecarDescriptions[baseName.toLowerCase()]);
   });
 
 /**
@@ -383,8 +414,7 @@ function getOrderIndex(item: GalleryItem): number {
   return galleryOrderMap.get(getAssetKey(item)) ?? Number.MAX_SAFE_INTEGER;
 }
 
-/** ギャラリー作品を完全固定順で取得する（新規追加ファイルは末尾にファイル名順で配置） */
-export function getGalleryItems(): GalleryItem[] {
+function buildGalleryItems(): GalleryItem[] {
   const realItems = [...CUSTOM_GALLERY_ITEMS, ...autoDiscoveredItems];
 
   if (realItems.length === 0) {
@@ -392,8 +422,18 @@ export function getGalleryItems(): GalleryItem[] {
   }
 
   return [...realItems].sort((a, b) => {
+    const groupDiff = GALLERY_GROUP_ORDER[a.group] - GALLERY_GROUP_ORDER[b.group];
+    if (groupDiff !== 0) return groupDiff;
     const orderDiff = getOrderIndex(a) - getOrderIndex(b);
     if (orderDiff !== 0) return orderDiff;
     return getAssetKey(a).localeCompare(getAssetKey(b), 'ja');
   });
+}
+
+/** ギャラリー作品一覧（Vite HMR でモジュール再評価された際に即時新しい参照になるよう事前計算） */
+export const GALLERY_ITEMS: GalleryItem[] = buildGalleryItems();
+
+/** ギャラリー作品を完全固定順で取得する（新規追加ファイルは各グループ末尾にファイル名順で配置） */
+export function getGalleryItems(): GalleryItem[] {
+  return [...GALLERY_ITEMS];
 }
