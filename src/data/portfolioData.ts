@@ -103,8 +103,11 @@ export const PORTFOLIO_PROFILE = {
   },
 };
 
-/** カードデッキに表示する 5 セクションの目次・見出し定義 */
-export const DECK_SECTIONS: DeckSectionMeta[] = [
+/** お問い合わせカード（05 Contact）の表示切替。true に戻すと再表示されます */
+export const SHOW_CONTACT_CARD = false;
+
+/** カードデッキに表示するセクションの目次・見出し定義 */
+const ALL_DECK_SECTIONS: DeckSectionMeta[] = [
   {
     id: 'intro',
     index: '01',
@@ -146,6 +149,10 @@ export const DECK_SECTIONS: DeckSectionMeta[] = [
     kicker: 'CONTACT',
   },
 ];
+
+export const DECK_SECTIONS: DeckSectionMeta[] = SHOW_CONTACT_CARD
+  ? ALL_DECK_SECTIONS
+  : ALL_DECK_SECTIONS.filter((section) => section.id !== 'contact');
 
 /** 04 プロフィールカードに表示する対応領域・スキル（旧 About + Service を統合） */
 export const CAPABILITY_PILLARS: CapabilityPillar[] = [

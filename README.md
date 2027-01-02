@@ -66,7 +66,7 @@ git push
 ### `src/data/`（コンテンツ・データ定義 ※普段いちばん触る場所）
 | パス | 役割 |
 | --- | --- |
-| `portfolioData.ts` | プロフィール、5セクションの目次構成、代表実績（Works）、対応領域（Skills）、SNSリンク |
+| `portfolioData.ts` | プロフィール、目次構成（現在4枚表示・`SHOW_CONTACT_CARD` で05を切替）、代表実績（Works）、対応領域（Skills）、SNSリンク |
 | `galleryData.ts` | `src/assets/gallery/` 内の画像・動画・サムネイル・`gallery-meta.json` を自動読み込みして一覧化する処理 |
 
 ### `src/assets/gallery/`（ギャラリーの実ファイル）
@@ -117,7 +117,7 @@ git push
 | `works/WorkDetailDialog.*` | 代表実績のクリック時に開く動画再生・制作詳細モーダル |
 | `gallery/GalleryCardView.*` | **03 作品一覧（Archive）** カード枠 |
 | `about/AboutCardView.*` | **04 プロフィール（Profile）** カード（経歴・対応領域・スキルを統合） |
-| `contact/ContactCardView.*` | **05 お問い合わせ（Contact）** カード |
+| `contact/ContactCardView.*` | **05 お問い合わせ（Contact）** カード（現在 `SHOW_CONTACT_CARD = false` により非表示） |
 | `index.ts` | フォルダの外部公開用エントリ |
 
 ### `src/components/gallery/`（ギャラリー機能）

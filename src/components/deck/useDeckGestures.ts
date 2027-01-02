@@ -183,10 +183,14 @@ export function useDeckGestures({
       const activeEl = activeSection ? cardRefs.current.get(activeSection.id) : undefined;
       activeEl?.classList.remove(styles.isDragging);
 
-      // 右スワイプ確定時は旧depth 0がそのままdepth 1に下がるため、
+      // 右スワイプ確定時は旧depth 0がdepth 1に、4枚以下で左スワイプ確定時は末尾(depth count-1)に下がるため、
       // transition解除前に裏の定位置へ即時スナップして二重表示の残像を防ぐ
-      if (mode === 'commit-right' && activeEl) {
-        const backingGeo = getStackGeometry(1, isCompact);
+      if (
+        activeEl &&
+        (mode === 'commit-right' || (mode === 'commit-left' && count <= MAX_VISIBLE_STACK))
+      ) {
+        const targetDepth = mode === 'commit-right' ? 1 : count - 1;
+        const backingGeo = getStackGeometry(targetDepth, isCompact);
         activeEl.style.transform = formatCardTransform(
           backingGeo.x,
           backingGeo.y,
